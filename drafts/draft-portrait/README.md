@@ -20,3 +20,4 @@ The owner's second screenshot (iPhone held sideways in Safari, deleted after rea
 
 **Rule:** the side-panel layout when the space for the game is much wider than the picture (wider than about 2 to 1); computers and ordinary windows keep today's layout and ads. Ads unchanged (none on a phone held sideways). One build for both phone layouts.
 
+**BUILT and LIVE on 2 Dec 2026** (the owner: "I need you to build and deploy them"): `packages/web/src/layout.ts`, `src/screen.ts`, the panel in `game.ts`, `reportPanel` in `ui.ts`, `public/manifest.webmanifest`; what differs from the drafts and why is in `docs/DECISIONS.md` ("The phone layouts").

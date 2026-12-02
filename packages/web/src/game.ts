@@ -4,7 +4,8 @@ import {
   type DailyState, type Question, type ReportData, type RunMode, type RunRecord, type StartRunResponse, type VRoundStart,
 } from '@minitude/core'
 import { ApiError, getDaily, sendAbandon, sendAnswer, sendMiss, sendStart, startDaily, startRun } from './api'
-import { drawLobby, drawStandings, drawVersusPanel, itemAt, lobbyItems, type LobbyItem } from './lobbyui'
+import { drawLobby, drawStandings, drawVersusPanel, itemAt, lobbyItems, ordinal, type LobbyItem } from './lobbyui'
+import { layoutFor, panelBlocks, piece, toPiece, type Layout, type Piece } from './layout'
 import { standingsSquareAt } from './standingsgeo'
 import { VersusClient } from './versus'
 import type { Assets } from './assets'
@@ -25,8 +26,8 @@ import { flashAt, shakeAmp, vignetteAt } from './impact'
 import { easeLift, extraGap, KEYBOARD_GAP, keyboardMayBeUp, liftNeeded } from './keyboard'
 import { makeMiss, newRec, pullStart, schedule, skipCard, Timeline, type Cam, type Rec } from './timeline'
 import {
-  ask, CONFIRM_BOXES, Groups, hud, hudDotsOnly, introButtons, landingLines, rail, report, REPORT_BUTTONS, reportRowBox, roll, result, scalebar, TITLE_BOXES, timeUp,
-  type AskView, type HudState, type LandingLine, type PlayBox, type ReportExtras, type TitleView,
+  ask, CONFIRM_BOXES, CONFIRM_BOXES_NARROW, Groups, hud, hudDotsOnly, introButtons, landingLines, rail, report, REPORT_BUTTONS, reportPanel, reportPanelGeo, reportRowBox, roll, result,
+  scalebar, setUiWidth, TITLE_BOXES, timeUp, type AskView, type HudState, type LandingLine, type PanelReportGeo, type PanelStandings, type PlayBox, type ReportExtras, type TitleView,
 } from './ui'
 import { clamp01, easeInOut, easeOut, smooth, type RGB } from './util'
 
@@ -140,6 +141,8 @@ export class Game {
   private mouse: { x: number; y: number } | null = null
   /** how many picture pixels the answer box (or the lobby's field) is raised so that a phone's on-screen keyboard does not cover it; 0 at rest */
   private kbLift = 0
+  /** a phone's keyboard is probably up (see stepKeyboard) */
+  private kbUp = false
   /** extra air above the keyboard on iOS (its toolbar); see keyboard.ts */
   private kbExtra = 0
   /** the on-screen read-out of what the browser says about the keyboard (only with ?kbdebug=1 in the address) */
@@ -156,6 +159,15 @@ export class Game {
   private toastAt = -9
   /** where a press on the report started (see the pointer handlers) */
   private reportDown: { x: number; y: number } | null = null
+  /**
+   * Where the game sits on the screen (layout.ts): today's layout, or on a phone the picture whole at the top (upright) or on the left (sideways)
+   * with every text part in a panel beside it. Set by main.ts from the size of the window (`applyLayout`).
+   */
+  private L: Layout = layoutFor(W, H, false)
+  /** where each text part was drawn in the panel in the last frame, to turn a touch back into its own coordinates */
+  private pieces: { logo?: Piece; buttons?: Piece; ask?: Piece; lobby?: Piece; versus?: Piece; report?: Piece } = {}
+  /** the report column's measurements in the last frame (the panel) */
+  private reportGeo: PanelReportGeo | null = null
 
   constructor(private readonly canvas: HTMLCanvasElement, private readonly input: HTMLInputElement, private readonly assets: Assets) {
     this.gl = new WorldGL(assets.scenes, assets.inners)
@@ -244,15 +256,20 @@ export class Game {
     window.addEventListener('focus', () => this.refocus())
     document.addEventListener('visibilitychange', () => { if (!document.hidden) this.refocus() })
     this.canvas.addEventListener('pointerdown', (e) => {
-      const p = this.toCanvas(e)
+      const c = this.toCanvas(e)
+      const panel = this.L.mode !== 'wide'
+      // in the phone layouts the buttons are drawn in the panel: a touch is turned back into the coordinates they were drawn in
+      const inPiece = (pc: Piece | undefined): { x: number; y: number } => (panel ? (pc && toPiece(this.L, c, pc)) || { x: -9999, y: -9999 } : c)
       this.sound.unlock()
-      if (this.phase === 'lobby') { this.lobbyPointer(p); return }
+      if (this.phase === 'lobby') { this.lobbyPointer(inPiece(this.pieces.lobby)); return }
       if (this.phase === 'title') {
+        const p = inPiece(this.pieces.buttons)
         if (near(TITLE_BOXES.primary, p, 40, 30)) void this.pressPrimary()
         else if (this.titleView().secondary && near(TITLE_BOXES.secondary, p, 30, 14)) void this.press('solo')
         else if (this.pressedAt === null && near(TITLE_BOXES.multi, p, 30, 14)) this.openLobby()
         return
       }
+      const p = c
       if (this.phase === 'report') {
         // The page can be scrolled from here, and the buttons are at the bottom where a thumb starts a swipe. So a button acts when the
         // finger or mouse is let go in the same place, not when it first touches: a swipe is taken over by the browser (pointercancel).
@@ -260,9 +277,10 @@ export class Game {
         return
       }
       if (this.confirm) {
-        const q = { x: p.x, y: p.y + this.kbLift } // the buttons are drawn raised while a keyboard is up
-        if (hit(CONFIRM_BOXES.yes, q)) this.answerConfirm('yes')
-        else if (hit(CONFIRM_BOXES.no, q)) this.answerConfirm('no')
+        const q = panel ? inPiece(this.pieces.ask) : { x: p.x, y: p.y + this.kbLift } // the buttons are drawn raised while a keyboard is up
+        const boxes = panel ? CONFIRM_BOXES_NARROW : CONFIRM_BOXES
+        if (near(boxes.yes, q, 6, 6)) this.answerConfirm('yes')
+        else if (near(boxes.no, q, 6, 6)) this.answerConfirm('no')
         return
       }
       if (this.skipActiveCard()) return
@@ -271,7 +289,7 @@ export class Game {
   }
   private toCanvas(e: PointerEvent): { x: number; y: number } {
     const r = this.canvas.getBoundingClientRect()
-    return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H }
+    return { x: ((e.clientX - r.left) / r.width) * this.L.cw, y: ((e.clientY - r.top) / r.height) * this.L.ch }
   }
   /** gives the answer box keyboard focus when a question is waiting for an answer */
   refocus(): void {
@@ -288,13 +306,25 @@ export class Game {
     const vv = typeof window !== 'undefined' ? window.visualViewport : null
     if (want && vv && keyboardMayBeUp(document.activeElement === this.input, vv.scale)) {
       const r = this.canvas.getBoundingClientRect()
-      target = liftNeeded({ top: r.top, height: r.height }, { top: vv.offsetTop, bottom: vv.offsetTop + vv.height }, window.innerHeight, want.keepBottom, want.cap, KEYBOARD_GAP + this.kbExtra)
+      // liftNeeded measures in rows of a 720-row picture; the canvas may be taller in the phone layouts, so it is told a box of the same scale
+      const box = { top: r.top, height: (r.height * H) / this.L.ch }
+      target = liftNeeded(box, { top: vv.offsetTop, bottom: vv.offsetTop + vv.height }, window.innerHeight, want.keepBottom, want.cap, KEYBOARD_GAP + this.kbExtra)
     }
     this.kbLift = easeLift(this.kbLift, target, dt)
+    // a keyboard is probably up (the phone layouts use it: sideways, the question moves to the very top while it is)
+    this.kbUp = !!vv && keyboardMayBeUp(document.activeElement === this.input, vv.scale) && window.innerHeight - (vv.offsetTop + vv.height) >= 60
     if (this.kbDebugEl) this.paintKeyboardDebug(target)
   }
   /** what must stay above the keyboard: the lowest picture row of the typing area and the most it may rise; null where nothing is typed */
   private keyboardWant(): { keepBottom: number; cap: number } | null {
+    if (this.L.mode === 'side') return null                       // sideways the question is already at the top of the column
+    if (this.L.mode === 'tall' && this.L.panel) {
+      // upright: the bottom of what is typed into (canvas units); it may rise over the picture, at most to the strip above it
+      const cap = this.L.panel.y - this.L.strip
+      if (this.phase === 'run') { const pc = this.askPiece(); return { keepBottom: this.L.panel.y + pc.ty + 724 * pc.sc, cap } }
+      if (this.phase === 'lobby' && this.lobbyHasField()) { const pc = this.lobbyPiece(); return { keepBottom: this.L.panel.y + pc.ty + 352 * pc.sc, cap } }
+      return null
+    }
     if (this.phase === 'run') return { keepBottom: H, cap: 550 }
     // the field and the button under it. 190 lifts the field to the top of the picture on a short screen, where it matters more than the heading
     if (this.phase === 'lobby' && this.lobbyHasField()) return { keepBottom: 520, cap: 190 }
@@ -433,6 +463,7 @@ export class Game {
       if (!down || this.phase !== 'report' || this.reportAt + 2.6 > this.T) return
       const p = this.toCanvas(e)
       if (Math.hypot(p.x - down.x, p.y - down.y) > 24) return          // it was dragged, not tapped
+      if (this.L.mode !== 'wide') { this.reportPanelTap(p); return }
       if (hit(REPORT_BUTTONS.share, p)) this.share()
       else if (hit(REPORT_BUTTONS.again, p)) void this.again()
       else if (hit(REPORT_BUTTONS.home, p)) this.home()
@@ -852,6 +883,7 @@ export class Game {
     r.typed = ''
     this.message = ''
     this.confirm = { text, suggestion }
+    if (this.L.mode !== 'wide') this.input.blur()
   }
   private onAnswer(r: Rec, resp: Awaited<ReturnType<typeof sendAnswer>>, text: string, confirmed = false): void {
     if (r.known) return
@@ -1097,7 +1129,8 @@ export class Game {
       if (fr) { p = poseExtra(p, fr, T); bloomPre(f, fr, T, cam) }
     } else if (showTitle && this.pressedAt !== null && T - this.pressedAt < 0.7) p.aura = 1
     const exitT = this.pressedAt === null ? 0 : PRESS_AT + (T - this.pressedAt)
-    if (showTitle) {
+    const panelMode = this.L.mode !== 'wide'
+    if (showTitle && !panelMode) {
       const aIn = smooth(0.3, 0.9, T), outK = smooth(INTRO_EXIT, INTRO_EXIT + 0.6, exitT)
       shade(f, 0, 0, W, H, [4, 7, 18], 0.56 * aIn * (1 - outK), 0.56 * aIn * (1 - outK))
     }
@@ -1119,15 +1152,15 @@ export class Game {
     const uiA = this.uiT0 === null ? 0 : easeOut((T - this.uiT0) / 0.6)
     vscrim(f, 0, 120, 0.55 * uiA, true)
     const bp = intro || rep || !r ? null : this.bottomPlan(r)
-    if (bp !== null) vscrim(f, 470, 720, 0.84 * bp)
-    if (rep) {
+    if (bp !== null && !panelMode) vscrim(f, 470, 720, 0.84 * bp)
+    if (rep && !panelMode) {
       const ra = easeOut((T - this.reportAt) / 0.6)
       shade(f, 0, 0, W, H, [4, 7, 18], 0.45 * ra, 0.45 * ra)
       shade(f, 0, 0, 800, H, [4, 7, 18], 0.80 * ra, 0.0, 1)
     }
 
     // front elements
-    if (showTitle) frontIntro(f, T, exitT, this.titleView().label)
+    if (showTitle) { if (!panelMode) frontIntro(f, T, exitT, this.titleView().label) }
     else if (!rep && !intro && r) {
       frontPull(f, r, T); frontReveal(f, this.gems, r, T); frontStamp(f, r, T)
       gates(f, this.accents, tl, r, T)
@@ -1151,7 +1184,7 @@ export class Game {
       const S: HudState = { nsq: rep ? 7 : nsq, curOpen: rep || nsq >= 7 ? -1 : nsq, sizeTxt: fmtSize(sizeOfU(cam.u)), dots, gem: cab && gemN > 0 ? { icon: this.gems.canvas(GEM_TIER, 26), found: gemN, total: Math.max(cab.total, gemN) } : null }
       this.groups.draw(f, uiA * dim, (c) => (rep ? hudDotsOnly(c, dots) : hud(c, S, cam)))
       this.groups.draw(f, uiA * dim, (c) => rail(c, tl, T, cam, r ?? this.dummy, rep))
-      if (this.inVersus && !rep) this.groups.draw(f, uiA * dim, (c) => drawVersusPanel(c, this.versus, T, this.ownReveal()))
+      if (this.inVersus && !rep && !panelMode) this.groups.draw(f, uiA * dim, (c) => drawVersusPanel(c, this.versus, T, this.ownReveal()))
     }
 
     // ---- scale bar
@@ -1171,12 +1204,12 @@ export class Game {
     }
 
     // ---- bottom block
-    if (bp !== null && r) this.bottomBlock(f, r, bp)
+    if (bp !== null && r && !panelMode) this.bottomBlock(f, r, bp)
     // a match: this player has seen their result and is waiting for the others
-    if (this.inVersus && !rep && r && r.known && T >= r.next - 0.2 && T > r.start + 3) this.waitLine(f)
+    if (this.inVersus && !rep && r && r.known && T >= r.next - 0.2 && T > r.start + 3 && !panelMode) this.waitLine(f)
 
     // ---- the multiplayer lobby
-    if (this.phase === 'lobby') {
+    if (this.phase === 'lobby' && !panelMode) {
       shade(f, 0, 0, W, H, [4, 7, 18], 0.86 * easeOut((T - this.lobbyAt) / 0.4))
       const lift = this.kbLift
       this.groups.draw(f, easeOut((T - this.lobbyAt) / 0.4), (c) => {
@@ -1188,12 +1221,12 @@ export class Game {
     }
 
     // ---- title button, report
-    if (showTitle) {
+    if (showTitle && !panelMode) {
       const tv = this.titleView()
       this.groups.draw(f, 1, (c) => introButtons(c, T, exitT, this.pressedAt, T, T, tv))
       if (this.titleError) this.errorLine(f, this.titleError)
     }
-    if (rep && this.reportData) {
+    if (rep && this.reportData && !panelMode) {
       const tr = T - this.reportAt
       const toast = T - this.toastAt < 1.4 ? 1 : 0
       const recs = tl.recs
@@ -1204,16 +1237,26 @@ export class Game {
 
     // ---- to the screen: shake, flash, fades
     const o = this.out
+    const L = this.L
     const a = intro ? 0 : shakeAmp(tl, T, cam)
+    if (panelMode) {
+      // the phone layouts: the picture in its place (it shakes inside its own frame), the panel beside or under it
+      o.fillStyle = `rgb(${INK[0]},${INK[1]},${INK[2]})`
+      o.fillRect(0, 0, L.cw, L.ch)
+      o.save()
+      o.beginPath(); o.rect(L.pic.x, L.pic.y, L.pic.w, L.pic.h); o.clip()
+      o.translate(L.pic.x, L.pic.y)
+    }
     if (a > 0.4) {
       const dx = Math.round(a * (Math.sin(T * 91.0 + 1.3) * 0.6 + Math.sin(T * 53.0) * 0.4))
       const dy = Math.round(a * (Math.sin(T * 77.0 + 4.1) * 0.6 + Math.sin(T * 37.0 + 2) * 0.4))
       shiftBlit(o, this.frame, dx, dy)
     } else o.drawImage(this.frame, 0, 0)
+    if (panelMode) { o.restore(); this.renderPanel(o, { r, rep, intro, showTitle, exitT, bp }) }
     const fl = intro || rep ? null : flashAt(tl, T)
-    if (fl) { o.fillStyle = `rgba(${fl[0][0]},${fl[0][1]},${fl[0][2]},${fl[1]})`; o.fillRect(0, 0, W, H) }
+    if (fl) { o.fillStyle = `rgba(${fl[0][0]},${fl[0][1]},${fl[0][2]},${fl[1]})`; o.fillRect(0, 0, L.cw, L.ch) }
     const fk = easeOut((T - this.fadeFrom) / 0.5)
-    if (fk < 1) { o.fillStyle = `rgba(${INK[0]},${INK[1]},${INK[2]},${1 - fk})`; o.fillRect(0, 0, W, H) }
+    if (fk < 1) { o.fillStyle = `rgba(${INK[0]},${INK[1]},${INK[2]},${1 - fk})`; o.fillRect(0, 0, L.cw, L.ch) }
     this.sound.frame(T, cam, tl, this.phase === 'lobby' ? 'title' : this.phase)
   }
 
@@ -1259,10 +1302,10 @@ export class Game {
   }
 
   /** what the report shows besides the run: the second button's name and, for a daily, its standing and the countdown */
-  private reportExtras(): ReportExtras {
+  private reportExtras(panelHover: number | null = null): ReportExtras {
     const gem = this.cabinet ? { icon: this.gems.canvas(GEM_TIER, 22), found: this.cabinet.count, total: this.cabinet.total } : null
     const on = this.answersOn()
-    const hover = on ? this.answerRowAt(this.mouse) : -1
+    const hover = on ? (panelHover ?? this.answerRowAt(this.mouse)) : -1
     this.canvas.style.cursor = hover >= 0 ? 'pointer' : ''
     const answers = on ? { hover } : null
     if (this.inVersus) return { againLabel: 'BACK TO ROOM', daily: null, gem, answers }
@@ -1323,7 +1366,7 @@ export class Game {
   }
   private bottomBlock(f: Ctx, r: Rec, v: number): void {
     const T = this.T
-    const lift = Math.round(this.kbLift)
+    const lift = this.L.mode === 'wide' ? Math.round(this.kbLift) : 0
     if (lift > 0) this.keyboardPlate(f, v, lift)
     const dy = (1 - v) * 18 - lift // raised while a phone's keyboard is up, so the player can see what they type
     if (r.miss) { this.groups.draw(f, v, (c) => timeUp(c, this.askView(r), dy)); return }
@@ -1352,11 +1395,228 @@ export class Game {
     f.restore()
   }
 
+  // ------------------------------------------------------------------ the phone layouts (layout.ts; the owner's drafts of 2 Dec 2026)
+  /** the layout chosen by main.ts from the window: the canvas gets its new size (nothing changes when it is the same) */
+  applyLayout(L: Layout): void {
+    const same = L.mode === this.L.mode && L.cw === this.L.cw && L.ch === this.L.ch && Math.abs(L.cssW - this.L.cssW) < 0.5 && Math.abs(L.cssH - this.L.cssH) < 0.5
+    if (same) return
+    this.L = L
+    if (this.canvas.width !== L.cw || this.canvas.height !== L.ch) {
+      this.canvas.width = L.cw
+      this.canvas.height = L.ch
+      this.out.imageSmoothingEnabled = false
+    }
+    if (L.mode === 'wide') { this.canvas.style.width = ''; this.canvas.style.height = '' }
+    else { this.canvas.style.width = `${L.cssW}px`; this.canvas.style.height = `${L.cssH}px` }
+    this.pieces = {}
+    this.render()
+  }
+  get layout(): Layout { return this.L }
+  /** the picture's place on the page (CSS pixels), for things that sit on it (the achievement banner) */
+  picCssRect(): { left: number; top: number; width: number; height: number } {
+    const r = this.canvas.getBoundingClientRect()
+    const k = r.width / this.L.cw
+    return { left: r.left + this.L.pic.x * k, top: r.top + this.L.pic.y * k, width: this.L.pic.w * k, height: this.L.pic.h * k }
+  }
+
+  /** the panel of the phone layouts: the title, the question and its answer, the lobby, the players and the report, at phone sizes */
+  private renderPanel(o: Ctx, st: { r: Rec | null; rep: boolean; intro: boolean; showTitle: boolean; exitT: number; bp: number | null }): void {
+    const L = this.L, P = L.panel
+    if (!P) return
+    const T = this.T
+    const { bw, bh } = panelBlocks(L)
+    const cssToBlock = 1 / (L.k * L.s)
+    const pieces: typeof this.pieces = {}
+    o.save()
+    o.translate(P.x, P.y)
+    setUiWidth(Math.min(bw - 40, 760))
+    const lift = L.mode === 'tall' ? Math.round(this.kbLift) : 0
+    const put = (name: keyof typeof this.pieces, pc: Piece, alpha: number, fn: (c: Ctx) => void): void => {
+      pieces[name] = pc
+      if (alpha <= 0.004) return
+      o.save()
+      o.translate(pc.tx, pc.ty)
+      o.scale(pc.sc, pc.sc)
+      this.groups.draw(o, alpha, fn)
+      o.restore()
+    }
+    try {
+      if (st.showTitle) {
+        // the title: the logo, then the buttons. Sideways, two rows of small buttons (sound, gems, the page links) sit above them.
+        const top0 = L.mode === 'side' ? this.sideChromeCss().top * cssToBlock : 14
+        const bottom = L.mode === 'tall' ? 44 * cssToBlock : 10
+        const need = 520
+        const sc = Math.min(L.s, (L.s * (bh - top0 - bottom)) / need, (P.w * 0.94) / 760)
+        const k = sc / L.s
+        // upright: the logo and the buttons sit in the middle of the room between the picture and the page links
+        const top = L.mode === 'tall' ? Math.max(top0, (bh - bottom - need * k) / 2) : top0
+        const tv = this.titleView()
+        put('logo', piece(L, 640, 112, bw / 2, top, sc), 1, (c) => frontIntro(c, T, st.exitT, tv.label))
+        put('buttons', piece(L, 640, 404, bw / 2, top + 236 * k, sc), 1, (c) => {
+          introButtons(c, T, st.exitT, this.pressedAt, T, T, tv)
+          if (this.titleError) this.errorLine(c, this.titleError)
+        })
+      } else if (this.phase === 'lobby') {
+        const base = this.lobbyPiece()
+        const pc = { ...base, ty: base.ty - lift }
+        if (lift > 0) this.panelPlate(o, pc.ty + 60 * pc.sc, lift)
+        const m = this.mouse ? toPiece(L, this.mouse, pc) : null
+        put('lobby', pc, easeOut((T - this.lobbyAt) / 0.4), (c) => drawLobby(c, this.versus, T, m))
+      } else if (st.rep && this.reportData) {
+        // the report: one column; after a match, everybody's standing instead of the answers
+        const tr = T - this.reportAt
+        const end = this.inVersus ? this.versus.end : null
+        const stand: PanelStandings | null = end ? this.panelStandings(end) : null
+        const top = 10
+        const geo0 = reportPanelGeo(bw, this.tl.recs.length, !!this.reportData.extraLine, stand ? stand.rows.length : 0)
+        const sc = Math.min(L.s, (L.s * bh) / (geo0.height + top))
+        const k = sc / L.s
+        const pc = { tx: 0, ty: top * L.s, sc }
+        const bwr = bw / k
+        const geo = reportPanelGeo(bwr, this.tl.recs.length, !!this.reportData.extraLine, stand ? stand.rows.length : 0)
+        this.reportGeo = geo
+        const m = this.mouse ? toPiece(L, this.mouse, pc) : null
+        // the answer row under the mouse (a match's squares have no hover band)
+        const hover = m && !stand && this.answersOn() ? geo.rows.findIndex((b) => hit(b, m)) : -1
+        const extras = this.reportExtras(hover)
+        const toast = T - this.toastAt < 1.4 ? 1 : 0
+        pieces.report = pc
+        o.save(); o.translate(pc.tx, pc.ty); o.scale(sc, sc)
+        reportPanel(o, bwr, tr, this.tl.recs, this.reportData, toast, extras, stand)
+        o.restore()
+      } else if (!st.intro && st.r) {
+        // a question: the question block at the top (it stays above a phone's keyboard), the players of a match under it
+        const r = st.r
+        const base = this.askPiece()
+        const pc = { ...base, ty: base.ty - lift }
+        pieces.ask = pc
+        if (lift > 0 && st.bp !== null) this.panelPlate(o, pc.ty, lift)
+        if (st.bp !== null) {
+          o.save(); o.translate(pc.tx, pc.ty); o.scale(pc.sc, pc.sc)
+          this.bottomBlock(o, r, st.bp)
+          o.restore()
+        }
+        if (this.inVersus && r.known && T >= r.next - 0.2 && T > r.start + 3) put('ask', pc, 1, (c) => this.waitLine(c))
+        if (this.inVersus) {
+          const between = this.versus.round?.phase === 'between'
+          const n = this.versus.room?.players.length ?? 2
+          const ph = n * (between ? 92 : 66) + 30
+          const y0 = 280
+          const sv = Math.max(0.4 * L.s, Math.min(L.s, (L.s * (bh - y0)) / ph))
+          put('versus', piece(L, 168, 112, bw / 2, y0, sv), 1, (c) => drawVersusPanel(c, this.versus, T, this.ownReveal()))
+        }
+      }
+    } finally {
+      setUiWidth(W)
+      o.restore()
+    }
+    this.pieces = pieces
+  }
+
+  /** where the question block is drawn in the panel (before any rise for the keyboard) */
+  private askPiece(): Piece {
+    // sideways with the keyboard up only a strip of the column shows: the block moves up (the category line goes off the top) so the answer fits
+    if (this.L.mode === 'side' && this.kbUp) return piece(this.L, 640, 568, panelBlocks(this.L).bw / 2, 2, this.L.s)
+    return piece(this.L, 640, 546, panelBlocks(this.L).bw / 2, 10, this.L.s)
+  }
+  /** where the lobby is drawn in the panel (before any rise for the keyboard) */
+  private lobbyPiece(): Piece {
+    const L = this.L, P = L.panel!
+    const sc = Math.min(L.s, (P.h * 0.98) / 600, (P.w * 0.97) / 660)
+    // sideways with the keyboard up there is very little height: the field goes to the top
+    const ay = L.mode === 'side' && this.kbUp && this.lobbyHasField() ? 262 : 92
+    return piece(L, 640, ay, panelBlocks(L).bw / 2, 8, sc)
+  }
+
+  /** upright, while the keyboard raises the question over the picture: a dark backing from just above it down (panel canvas units) */
+  private panelPlate(o: Ctx, top: number, lift: number): void {
+    const P = this.L.panel!
+    const a = 0.86 * Math.min(1, lift / 40)
+    const g = o.createLinearGradient(0, top - 50, 0, top)
+    g.addColorStop(0, `rgba(${INK[0]},${INK[1]},${INK[2]},0)`)
+    g.addColorStop(1, `rgba(${INK[0]},${INK[1]},${INK[2]},${a})`)
+    o.fillStyle = g
+    o.fillRect(0, top - 50, P.w, 50)
+    o.fillStyle = `rgba(${INK[0]},${INK[1]},${INK[2]},${a})`
+    o.fillRect(0, top, P.w, Math.max(0, -top + 10))
+  }
+
+  /** the end of a match, for the report's column: where this player finished, and everybody's row */
+  private panelStandings(end: NonNullable<VersusClient['end']>): PanelStandings {
+    const me = this.versus.me
+    const mine = end.standings.find((s) => s.seat === me)
+    const tied = mine ? end.standings.filter((s) => s.rank === mine.rank).length > 1 : false
+    return {
+      headline: mine ? `YOU FINISHED ${tied ? 'JOINT ' : ''}${ordinal(mine.rank)}` : 'MATCH RESULT',
+      rows: end.standings.map((s) => ({ rank: s.rank, name: s.name, total: s.total, me: s.seat === me, items: s.items.map((it) => ({ miss: it.miss, tier: it.tier })) })),
+    }
+  }
+
+  /** a tap on the report's column (the phone layouts) */
+  private reportPanelTap(c: { x: number; y: number }): void {
+    const pc = this.pieces.report, geo = this.reportGeo
+    if (!pc || !geo) return
+    const p = toPiece(this.L, c, pc)
+    if (!p) return
+    if (near(geo.share, p, 4, 6)) this.share()
+    else if (near(geo.again, p, 4, 6)) void this.again()
+    else if (near(geo.home, p, 4, 6)) this.home()
+    else if (this.answersOn()) {
+      if (this.inVersus && this.versus.end) { const sq = geo.squares.find(([, b]) => hit(b, p)); if (sq) this.openAnswers(sq[0]) }
+      else { const i = geo.rows.findIndex((b) => hit(b, p)); if (i >= 0) this.openAnswers(i) }
+    }
+  }
+
+  /**
+   * Where the small HTML buttons go in the phone layouts (CSS pixels from the top left of the page), or null in today's layout (the page's own
+   * CSS places them). Sound and the gem cabinet: the strip above the picture when upright; the top of the column on the title screen sideways,
+   * the picture's top left corner otherwise. The page links: under the title's buttons upright, under sound and gems sideways.
+   */
+  chromeSpots(): null | { mute: { x: number; y: number }; cab: { x: number; y: number; right?: boolean }; links: { x: number; y: number; w: number } | null; fs: { x: number; y: number; center?: boolean }; tip: { x: number; y: number; w: number } | null } {
+    const L = this.L
+    if (L.mode === 'wide' || !L.panel) return null
+    const r = this.canvas.getBoundingClientRect()
+    const k = r.width / L.cw
+    const onTitle = this.phase === 'title' && this.pressedAt === null
+    const picTop = r.top + L.pic.y * k, picBottom = r.top + (L.pic.y + L.pic.h) * k
+    if (L.mode === 'tall') {
+      const sy = r.top + (L.strip * k) / 2 - 12
+      const pb = (L.panel.y + L.panel.h) * k + r.top
+      return {
+        mute: { x: r.left + 10, y: sy },
+        cab: { x: r.right - 10, y: sy, right: true },
+        links: onTitle ? { x: r.left, y: pb - 36, w: r.width } : null,
+        fs: { x: r.left + 8, y: picTop + 8 },
+        tip: null,
+      }
+    }
+    const px = r.left + L.panel.x * k + 12, pw = L.panel.w * k - 24
+    if (onTitle) {
+      // the title: sound and gems at the top of the column (one under the other when it is narrow), the page links under them
+      const nar = this.sideChromeCss().narrow
+      return {
+        mute: { x: px, y: r.top + 10 },
+        cab: nar ? { x: px, y: r.top + 42 } : { x: px + pw, y: r.top + 10, right: true },
+        links: { x: px, y: r.top + (nar ? 76 : 44), w: pw },
+        fs: { x: r.left + 8, y: picTop + 8 },
+        tip: { x: px, y: r.bottom - 30, w: pw },
+      }
+    }
+    // a run and the report: sound at the picture's top left, the cabinet at its bottom left (clear of the achievement banner)
+    return { mute: { x: r.left + 8, y: picTop + 8 }, cab: { x: r.left + 8, y: picBottom - 34 }, links: null, fs: { x: r.left + 8, y: picTop + 8 }, tip: null }
+  }
+  /** sideways: the column is narrow (the buttons stack), and where the title starts under the small buttons (CSS pixels from the top) */
+  private sideChromeCss(): { narrow: boolean; top: number } {
+    const L = this.L
+    const narrow = !!L.panel && L.panel.w * L.k < 330
+    return { narrow, top: narrow ? 132 : 78 }
+  }
+
   // ------------------------------------------------------------------ test hooks (used by ?manual=1 only)
   debugState(): Record<string, unknown> {
     const r = this.tl.last()
     return {
-      T: this.T, phase: this.phase, kbLift: this.kbLift, pending: this.pending, canType: this.canType(), confirm: this.confirm ? this.confirm.suggestion : null, records: this.records.length,
+      T: this.T, phase: this.phase, layout: this.L.mode, kbLift: this.kbLift, pending: this.pending, canType: this.canType(), confirm: this.confirm ? this.confirm.suggestion : null, records: this.records.length,
       rec: r ? { i: r.i, known: r.known, miss: r.miss, start: r.start, next: r.next, card: r.card, clen: r.clen, fs: r.fs, fe: r.fe, rev: r.rev, roll: r.roll, val: r.val, chg: r.chg, chk: r.chk, dur: r.dur, ti: r.ti, cardOn: r.cardOn, dz: r.dz, fin: r.fin } : null,
       total: this.records.length ? this.records[this.records.length - 1].c1 : 0,
       q: r ? this.questions[r.i] ?? null : null,

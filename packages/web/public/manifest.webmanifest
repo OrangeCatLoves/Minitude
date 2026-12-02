@@ -1,0 +1,16 @@
+{
+  "name": "Minitude",
+  "short_name": "Minitude",
+  "description": "Answer rare. Shrink far. A pixel-art trivia game about getting very, very small.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#070b17",
+  "theme_color": "#070b17",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

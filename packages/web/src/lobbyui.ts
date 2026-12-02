@@ -279,7 +279,7 @@ export function drawVersusPanel(c: Ctx, v: VersusClient, T: number, own: OwnReve
 }
 
 // ------------------------------------------------------------------ the end: everybody's result
-const ordinal = (n: number): string => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'TH' : ['TH', 'ST', 'ND', 'RD'][n % 10 > 3 ? 0 : n % 10]}`
+export const ordinal = (n: number): string => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'TH' : ['TH', 'ST', 'ND', 'RD'][n % 10 > 3 ? 0 : n % 10]}`
 
 export function drawStandings(c: Ctx, tr: number, end: VMatchEnd, me: number): void {
   const a = clamp01((tr - 0.9) / 0.6)

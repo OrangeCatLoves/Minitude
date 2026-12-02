@@ -51,6 +51,8 @@ export class AchievementsUi {
   onChime: ((gem: boolean) => void) | null = null
   /** the gem cabinet, for its categories (set by main.ts) */
   cabinet: CabinetUi | null = null
+  /** where the picture is on the page (set by main.ts): the banner sits under its progress squares, also in the phone layouts */
+  frame: (() => { left: number; top: number; width: number }) | null = null
 
   constructor(private readonly canvas: HTMLCanvasElement) {
     this.state = this.load()
@@ -127,7 +129,7 @@ export class AchievementsUi {
   private layout(): void {
     const b = this.banner
     if (!b) return
-    const r = this.canvas.getBoundingClientRect()
+    const r = this.frame ? this.frame() : this.canvas.getBoundingClientRect()
     const s = Math.max(0.62, r.width / W)
     b.style.setProperty('--s', String(s))
     b.style.left = `${r.left + r.width / 2}px`

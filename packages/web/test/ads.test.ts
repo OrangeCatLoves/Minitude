@@ -60,3 +60,21 @@ describe('which ad layout the window gets', () => {
     expect(ADSENSE_CLIENT).toMatch(/^ca-pub-\d{16}$/)
   })
 })
+
+describe('the phone layouts (2 Dec 2026): ads stay on the title screen and 150 px clear', () => {
+  it('an upright phone tall enough for the title above the banner gets the 320 x 50 banner', () => {
+    expect(adMode(true, true, 402, 760, true)).toBe('small')                  // iPhone 16 Pro in Safari
+  })
+  it('an upright phone too short for the title and the 150 px gap gets no ad', () => {
+    expect(adMode(true, true, 375, 548, true)).toBe('off')                    // iPhone SE in Safari
+  })
+  it('a phone held sideways never gets an ad', () => {
+    expect(adMode(true, true, 874, 270, true)).toBe('off')
+    expect(adMode(true, true, 750, 381, true)).toBe('off')
+  })
+  it('a computer keeps today\'s rules, and nothing shows off the title screen or while the switch is off', () => {
+    expect(adMode(true, true, 1920, 1080, false)).toBe('wide')
+    expect(adMode(true, false, 402, 760, true)).toBe('off')
+    expect(adMode(false, true, 402, 760, true)).toBe('off')
+  })
+})

@@ -9,6 +9,12 @@
   <link rel="icon" href="/icon.svg" type="image/svg+xml" sizes="any" />
   <link rel="icon" href="/icon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <!-- added to a phone's home screen, the game opens without the browser's bars (src/screen.ts) -->
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Minitude" />
   <title>Minitude</title>
   <meta name="description" content="Answer rare. Shrink far. A pixel-art trivia game about getting very, very small." />
   <style>
@@ -59,6 +65,17 @@
     #pagelinks a:hover, #pagelinks a:focus-visible { color: #eef2ff; border-color: #eef2ff; outline: none; }
     /* on a phone the four links must fit beside the sound button (they wrap onto two lines when there is no room) */
     @media (max-width: 480px) { #pagelinks { font-size: 9px; letter-spacing: 0.12em; gap: 4px 10px; max-width: calc(100vw - 124px); } }
+    /* The phone layouts (src/layout.ts, src/screen.ts; the owner's drafts of 2 Dec 2026): the script sizes the canvas to the room there is and puts
+       the small buttons in their places; the stage keeps clear of the notch and the home bar. Without the attribute nothing here applies. */
+    html[data-layout] #stage { padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); box-sizing: border-box; }
+    html[data-layout] #game { aspect-ratio: auto; }
+    html[data-layout] #pagelinks { max-width: none; flex-wrap: wrap; font-size: 9px; letter-spacing: 0.12em; gap: 6px 12px; }
+    html[data-layout] #pagelinks a { white-space: nowrap; }
+    /* FULL SCREEN where the browser allows it (title screen only); on an iPhone held sideways in Safari, the tip for the home screen instead */
+    #fsbtn { position: fixed; z-index: 2; left: calc(var(--ad-side) + 118px + env(safe-area-inset-left, 0px)); top: calc(8px + env(safe-area-inset-top, 0px)); background: rgba(4,7,18,0.55); color: #a3b0d6; border: 1px solid rgba(163,176,214,0.4); padding: 5px 9px; font: 700 10px/1 Silkscreen, monospace; letter-spacing: 0.18em; cursor: pointer; white-space: nowrap; }
+    #fsbtn:hover, #fsbtn:focus-visible { color: #eef2ff; border-color: #eef2ff; outline: none; }
+    #fsbtn[hidden], #fstip[hidden] { display: none; }
+    #fstip { position: fixed; z-index: 2; margin: 0; font: 700 8px/1.6 Silkscreen, monospace; letter-spacing: 0.1em; color: #8190bb; text-align: center; pointer-events: none; }
   </style>
 </head>
 <body>
@@ -69,6 +86,8 @@
   <input id="answer" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="80" enterkeyhint="send" aria-label="Your answer" />
   <button id="cabbtn" type="button" hidden aria-label="Open your gem cabinet">GEM CABINET</button>
   <button id="mute" type="button" aria-label="Turn sound on or off (M)" title="Sound on/off (M)">SOUND ON</button>
+  <button id="fsbtn" type="button" hidden aria-label="Play full screen">⤢ FULL SCREEN</button>
+  <p id="fstip" hidden>TO PLAY FULL SCREEN: TAP SHARE, THEN ADD TO HOME SCREEN.<br>YOUR GEMS STAY WITH THE BROWSER YOU FOUND THEM IN.</p>
   <div id="boot">LOADING</div>
   <!-- opens under the end-of-run report: logbook, rating, ideas, footer (src/afterword.ts, styled in src/site.css) -->
   <div id="after" hidden></div>

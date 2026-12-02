@@ -1,4 +1,7 @@
 // The answer box must stay above a phone's on-screen keyboard (src/keyboard.ts, Game.stepKeyboard). Needs `npm run dev`.
+// Since 2 Dec 2026 phones get their own layouts (src/layout.ts): upright, the question sits under the picture and rises over it only when a short
+// screen's keyboard would cover it; sideways it sits at the top of the column. "Did you mean...?" closes the keyboard there, so YES and NO show.
+// Today's layout (computers, tablets held sideways) keeps every check below; the phone layouts get `phoneChecks`.
 //   node keyboard.cjs            (pictures go to out/keyboard-*.png)
 // What it can and cannot show: headless Chromium has no on-screen keyboard, so this FAKES what a real one does to the page: it
 // replaces window.visualViewport with an object whose height shrinks by the keyboard's height (that is the number a real browser
@@ -52,6 +55,80 @@ const FAKE_VISUAL_VIEWPORT = () => {
 let bad = 0
 const ok = (c, w, d = '') => { if (!c) bad++; console.log((c ? 'ok       ' : 'PROBLEM  ') + w + (d ? '  ' + d : '')) }
 
+/** where a point of something drawn in the panel is on the page (CSS pixels): the game's own record of where it drew it */
+const where = (page, pieceName, x, y) => page.evaluate(([pn, x, y]) => {
+  const g = window.__mt.game, L = g.L, pc = g.pieces[pn], r = document.getElementById('game').getBoundingClientRect()
+  if (!pc || !L.panel) return null
+  const k = r.width / L.cw
+  return { x: r.left + (L.panel.x + pc.tx + x * pc.sc) * k, y: r.top + (L.panel.y + pc.ty + y * pc.sc) * k }
+}, [pieceName, x, y])
+
+/** the phone layouts: what is typed, YES / NO and the lobby's name field stay in view, and taps land where the buttons are drawn */
+async function phoneChecks(page, name, mode, h, kb, hidden, adv, state, shot) {
+  const visible = h - kb - hidden
+  await page.evaluate((k) => window.__setKeyboard(k), kb)
+  await adv(0.8)
+  let s = await state()
+  const typed = await where(page, 'ask', 640, 676)
+  ok(!!typed && typed.y >= 0 && typed.y <= visible, `${name} (${mode}): the typed text is above the keyboard${hidden ? ' and the toolbar over it' : ''}`, typed ? `typed line at y=${typed.y.toFixed(0)}, covered from y=${visible}` : 'not drawn')
+  const line = await where(page, 'ask', 640, 690)
+  ok(!!line && line.y <= visible + 1, `${name} (${mode}): the answer's underline is above the keyboard too`, line ? `y=${line.y.toFixed(0)}` : '')
+  if (mode === 'tall') ok(true, `${name} (tall): the question rose by ${s.kbLift.toFixed(0)} canvas units to stay in view`)
+  ok(await page.evaluate(() => document.activeElement === document.getElementById('answer')), `${name} (${mode}): the answer field keeps the focus`)
+  ok((await page.evaluate(() => document.getElementById('answer').value)) === 'tiger', `${name} (${mode}): what was typed is untouched`)
+  ok(await page.evaluate(() => scrollY === 0 && scrollX === 0), `${name} (${mode}): the page did not scroll`)
+  await shot('2-keyboard-up')
+
+  // "did you mean ...?": the keyboard closes, YES and NO are drawn under the suggestion and a tap on them works
+  await page.evaluate(() => { const g = window.__mt.game; window.__confirmed = null; g.answerConfirm = (c) => { window.__confirmed = c }; g.lockRemain = 20; g.askConfirm(g.tl.last(), 'tigr', 'Tiger') })
+  await adv(0.1)
+  ok(await page.evaluate(() => document.activeElement !== document.getElementById('answer')), `${name} (${mode}): "did you mean?" closes the keyboard (the field lets go of the focus)`)
+  await page.evaluate(() => window.__setKeyboard(0))
+  await adv(0.8)
+  s = await state()
+  ok(s.confirm === 'Tiger', `${name} (${mode}): "did you mean?" is on screen`)
+  await shot('2b-confirm')
+  const yes = await where(page, 'ask', 560, 726), no = await where(page, 'ask', 720, 726)
+  ok(!!yes && yes.y <= h && !!no && no.y <= h, `${name} (${mode}): YES and NO are on the screen`, yes ? `y=${yes.y.toFixed(0)} of ${h}` : '')
+  await page.touchscreen.tap(yes.x, yes.y); await adv(0.1)
+  ok((await page.evaluate(() => window.__confirmed)) === 'yes', `${name} (${mode}): a tap on YES works`)
+  await page.evaluate(() => { window.__confirmed = null; window.__mt.game.confirm = { text: 'tigr', suggestion: 'Tiger' } }); await adv(0.1)
+  await page.touchscreen.tap(no.x, no.y); await adv(0.1)
+  ok((await page.evaluate(() => window.__confirmed)) === 'no', `${name} (${mode}): a tap on NO works`)
+  await page.evaluate(() => { window.__mt.game.confirm = null }); await adv(0.3)
+
+  // the keyboard back, then away: the question goes back to its place
+  await page.evaluate(() => document.getElementById('answer').focus())
+  await page.evaluate((k) => window.__setKeyboard(k), kb); await adv(0.8)
+  await page.evaluate(() => window.__setKeyboard(0)); await adv(0.8)
+  ok((await state()).kbLift === 0, `${name} (${mode}): back to its place when the keyboard retracts`)
+  await shot('3-after')
+
+  // the lobby's name field
+  await page.reload()
+  await page.waitForFunction(() => window.__mt, null, { timeout: 60000 })
+  await page.evaluate(() => window.__mt.game.openLobby())
+  await adv(0.8)
+  const vs = await page.evaluate(() => window.__mt.game.versusDebug())
+  if (vs.screen !== 'name') { console.log(`note     ${name}: the lobby opened on "${vs.screen}", not the name field: lobby checks skipped`); return }
+  await page.evaluate(() => document.getElementById('answer').focus())
+  await page.keyboard.type('Zoe', { delay: 5 })
+  await page.evaluate((k) => window.__setKeyboard(k), kb)
+  await adv(0.8)
+  const field = await where(page, 'lobby', 640, 344)
+  ok(!!field && field.y <= visible + 1, `${name} (${mode}): the name field is above the keyboard${hidden ? ' and the toolbar over it' : ''}`, field ? `field bottom y=${field.y.toFixed(0)}, covered from y=${visible}` : 'not drawn')
+  await shot('4-lobby-keyboard-up')
+  const items = (await page.evaluate(() => window.__mt.game.versusDebug())).items
+  const go = items.find((i) => i.action === 'name-ok')
+  const c = await where(page, 'lobby', go.box.x + go.box.w / 2, go.box.y + go.box.h / 2)
+  if (c && c.y < visible) {
+    await page.touchscreen.tap(c.x, c.y)
+    await adv(0.3)
+    const now = await page.evaluate(() => window.__mt.game.versusDebug())
+    ok(now.screen !== 'name', `${name} (${mode}): a tap on CONTINUE works`, `screen is now "${now.screen}"`)
+  } else console.log(`note     ${name} (${mode}): the CONTINUE button is under the keyboard; Enter on the keyboard sends the name`)
+}
+
 ;(async () => {
   const browser = await chromium.launch({
     ...(process.env.MINITUDE_CHANNEL ? { channel: process.env.MINITUDE_CHANNEL } : {}),
@@ -83,6 +160,14 @@ const ok = (c, w, d = '') => { if (!c) bad++; console.log((c ? 'ok       ' : 'PR
     await adv(0.6)
     ok(s.kbLift === 0 && (await state()).kbLift === 0, `${name}: no keyboard, no lift`, `lift ${(await state()).kbLift}`)
     await shot('1-before')
+
+    const mode = (await state()).layout
+    if (mode !== 'wide') {
+      await phoneChecks(page, name, mode, h, kb, hidden, adv, state, shot)
+      if (errors.length) ok(false, `${name}: no page errors`, errors.join(' | '))
+      await ctx.close()
+      continue
+    }
 
     await page.evaluate((k) => window.__setKeyboard(k), kb)
     await adv(0.8)

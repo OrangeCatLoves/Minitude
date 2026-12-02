@@ -8,18 +8,21 @@ fs.mkdirSync(OUT, { recursive: true })
 const BASE = process.env.MINITUDE_URL || 'http://127.0.0.1:5173'
 const bank = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'packages', 'server', 'data', 'questions.seed.json'), 'utf8'))
 
-/** open the game in manual-clock mode (?manual=1): time only moves when the script moves it */
-async function open(manual = true) {
+/**
+ * open the game in manual-clock mode (?manual=1): time only moves when the script moves it. `opts.phone` = { width, height } opens it as a phone
+ * (touch, mobile, the screen's own size: the phone layouts of src/layout.ts); `opts.query` adds to the address.
+ */
+async function open(manual = true, opts = {}) {
   const browser = await chromium.launch({
     // MINITUDE_CHANNEL=chrome (or msedge) uses a browser already installed on the machine instead of Playwright's own download
     ...(process.env.MINITUDE_CHANNEL ? { channel: process.env.MINITUDE_CHANNEL } : {}),
     args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'],
   })
-  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } })
+  const page = await browser.newPage(opts.phone ? { viewport: opts.phone, isMobile: true, hasTouch: true, deviceScaleFactor: 2 } : { viewport: { width: 1280, height: 720 } })
   const logs = []
   page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) logs.push(m.type() + ': ' + m.text()) })
   page.on('pageerror', (e) => logs.push('PAGEERROR: ' + e.message + '\n' + (e.stack || '')))
-  await page.goto(BASE + (manual ? '/?manual=1' : '/'))
+  await page.goto(BASE + (manual ? '/?manual=1' : '/') + (opts.query ? (manual ? '&' : '?') + opts.query : ''))
   if (manual) await page.waitForFunction(() => window.__mt, null, { timeout: 60000 })
   else await page.waitForSelector('#boot', { state: 'hidden', timeout: 60000 })
   const adv = (s, draw = false) => page.evaluate(([s, d]) => window.__mt.advance(s, d), [s, draw])

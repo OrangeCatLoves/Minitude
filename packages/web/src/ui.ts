@@ -88,10 +88,21 @@ export function scalebar(c: Ctx, L: number, label: string, flash: number): void 
 }
 
 // ------------------------------------------------------------------ bottom: one block at a time
+/**
+ * How wide the bottom block may be, centred on x = 640: the whole 1280 in today's layout; in the phone panel (layout.ts) the panel's width in block
+ * units, so the question wraps, small lines are cut and "did you mean" puts YES and NO under the answer instead of beside it. Set by the game
+ * around the panel's drawing; 1280 the rest of the time.
+ */
+let UIW = W
+export function setUiWidth(w: number): void { UIW = Math.max(320, Math.min(W, Math.round(w))) }
+export const uiWidth = (): number => UIW
+/** the panel is narrower than today's layout */
+const narrow = (): boolean => UIW < 1000
+
 function timerBar(c: Ctx, remain: number, total: number, dy = 0): void {
   const hot = remain < 8
-  const w = (W * remain) / total
-  rect(c, W / 2 - w / 2, 715 + dy, w, 3, hot ? [255, 122, 90] : [150, 162, 200])
+  const w = (UIW * remain) / total
+  rect(c, 640 - w / 2, 715 + dy, w, 3, hot ? [255, 122, 90] : [150, 162, 200])
 }
 
 export interface AskView {
@@ -113,21 +124,41 @@ export interface AskView {
   /** 0..1 the field shakes after a rejected answer */
   shake: number
 }
-/** widest a line of the question may be: the screen is 1280 wide */
-const PROMPT_MAXW = 1160
+/** widest a line of the question may be: the screen is 1280 wide (less in the phone panel) */
+const promptMaxW = (): number => Math.min(1160, UIW - 60)
 
 /** The question. 34 px, smaller when it would run off the screen, and on two lines when even 24 px is too wide. */
 export function promptLine(c: Ctx, prompt: string, dy = 0): void {
+  const maxw = promptMaxW()
+  if (narrow()) {
+    // the phone panel: big, on up to two lines; three small lines only for a very long question
+    for (let fs = 34; fs >= 22; fs -= 2) {
+      const font = PXF(fs, 500)
+      const lines = wrapText(font, prompt, maxw)
+      if (lines.length === 1) { stext(c, prompt, 640, 614 + dy, font, OFF, 0, 'c'); return }
+      if (lines.length === 2) { const gap = Math.round(fs * 0.92); lines.forEach((ln, k) => stext(c, ln, 640, 616 - gap + k * gap + dy, font, OFF, 0, 'c')); return }
+    }
+    const font = PXF(22, 500)
+    wrapText(font, prompt, maxw).slice(0, 3).forEach((ln, k) => stext(c, ln, 640, 592 + k * 21 + dy, font, OFF, 0, 'c'))
+    return
+  }
   let fs = 34
-  while (fs > 24 && textWidth(PXF(fs, 500), prompt) > PROMPT_MAXW) fs -= 2
+  while (fs > 24 && textWidth(PXF(fs, 500), prompt) > maxw) fs -= 2
   const font = PXF(fs, 500)
-  if (textWidth(font, prompt) <= PROMPT_MAXW) { stext(c, prompt, 640, 614 + dy, font, OFF, 0, 'c'); return }
-  const lines = wrapText(font, prompt, PROMPT_MAXW).slice(0, 2)
+  if (textWidth(font, prompt) <= maxw) { stext(c, prompt, 640, 614 + dy, font, OFF, 0, 'c'); return }
+  const lines = wrapText(font, prompt, maxw).slice(0, 2)
   lines.forEach((ln, k) => stext(c, ln, 640, 602 + k * 28 + dy, font, OFF, 0, 'c'))
+}
+/** a line of text made smaller until it fits `maxw` (never below `min`) */
+function fitSize(s: string, size: number, weight: number, maxw: number, min = 20): string {
+  let fs = size
+  while (fs > min && textWidth(PXF(fs, weight), s) > maxw) fs -= 2
+  return PXF(fs, weight)
 }
 
 /** one line of small text that must fit: tighter letter spacing first, then a smaller size, then cut with "…" */
 function fitSmall(s: string, maxw: number): { text: string; font: string; ls: number } {
+  maxw = Math.min(maxw, UIW - 40)
   for (const [size, ls] of [[11, 2], [11, 1], [10, 1]] as const) {
     const font = SILF(size, false)
     if (textWidth(font, s, ls) <= maxw) return { text: s, font, ls }
@@ -138,11 +169,16 @@ function fitSmall(s: string, maxw: number): { text: string; font: string; ls: nu
   return { text: cut + '…', font, ls: 1 }
 }
 
-/** the YES and NO buttons of "did you mean ...?" (right of the answer field) */
+/** the YES and NO buttons of "did you mean ...?": right of the answer field, or under it in the phone panel */
 export const CONFIRM_BOXES: { yes: PlayBox; no: PlayBox } = {
   yes: { x: 930, y: 648, w: 96, h: 40 },
   no: { x: 1038, y: 648, w: 96, h: 40 },
 }
+export const CONFIRM_BOXES_NARROW: { yes: PlayBox; no: PlayBox } = {
+  yes: { x: 640 - 150, y: 700, w: 140, h: 52 },
+  no: { x: 640 + 10, y: 700, w: 140, h: 52 },
+}
+export const confirmBoxes = (): { yes: PlayBox; no: PlayBox } => (narrow() ? CONFIRM_BOXES_NARROW : CONFIRM_BOXES)
 
 /** "did you mean ...?": the suggestion where the answer was, YES / NO, and the clock still running */
 function askConfirm(c: Ctx, v: AskView, dy: number): void {
@@ -151,10 +187,17 @@ function askConfirm(c: Ctx, v: AskView, dy: number): void {
   while (fs > 22 && textWidth(PXF(fs, 500), shown) > 500) fs -= 2
   stext(c, shown, 640, 676 + dy, PXF(fs, 500), CYAN, 0, 'c')
   rect(c, 380, 684 + dy, 520, 2, CYAN)
-  for (const [b, label] of [[CONFIRM_BOXES.yes, 'YES'], [CONFIRM_BOXES.no, 'NO']] as [PlayBox, string][]) {
+  const boxes = confirmBoxes()
+  for (const [b, label] of [[boxes.yes, 'YES'], [boxes.no, 'NO']] as [PlayBox, string][]) {
     const by = b.y + dy
     rect(c, b.x, by, b.w, 2, CYAN); rect(c, b.x, by + b.h - 2, b.w, 2, CYAN); rect(c, b.x, by, 2, b.h, CYAN); rect(c, b.x + b.w - 2, by, 2, b.h, CYAN)
-    drawText(c, label, b.x + b.w / 2, by + 26, SILF(15), CYAN, 3, 'c')
+    drawText(c, label, b.x + b.w / 2, by + b.h / 2 + 6, SILF(narrow() ? 17 : 15), CYAN, 3, 'c')
+  }
+  if (narrow()) {
+    // the phone panel: the buttons sit under the suggestion, the clock and the question under them
+    timerBar(c, v.remain, v.total, dy + 52)
+    stext(c, 'DID YOU MEAN THIS?', 640, 792 + dy, SILF(12, false), CYAN, 3, 'c')
+    return
   }
   const m = fitSmall('DID YOU MEAN THIS?   ENTER OR Y = YES   ·   ESC OR N = NO, I MEANT MINE', 1200)
   stext(c, m.text, 640, 706 + dy, m.font, CYAN, m.ls, 'c')
@@ -202,7 +245,7 @@ export function timeUp(c: Ctx, v: AskView, dy = 0): void {
 
 export function roll(c: Ctx, tl: Timeline, gems: Gems, t: number, r: Rec, dy = 0): void {
   stext(c, 'HOW RARE IS THIS ANSWER?', 640, 570 + dy, SILF(12, false), SOFT, 3, 'c')
-  stext(c, r.answer, 640, 622 + dy, PXF(44, 500), OFF, 0, 'c')
+  stext(c, r.answer, 640, 622 + dy, fitSize(r.answer, 44, 500, UIW - 40), OFF, 0, 'c')
   const p = tl.rollPos(r, t)
   const idx = Math.floor(p + 1e-6) % 6
   for (let k = 0; k < 6; k++) {
@@ -230,10 +273,11 @@ export function result(c: Ctx, gems: Gems, t: number, r: Rec, dy = 0): void {
   c.drawImage(gems.canvas(ti, sz), Math.trunc(640 - w / 2 - 22 - sz / 2), Math.trunc(570 + dy - 6 - sz / 2))
   stext(c, lab, 640 + 16, 577 + dy, f, tier.fg, 3, 'c')
   const a = easeOut(tau / 0.25)
-  stext(c, r.answer, 640, 636 + dy + (1 - a) * 14, PXF(54, 500), OFF, 0, 'c')
+  stext(c, r.answer, 640, 636 + dy + (1 - a) * 14, fitSize(r.answer, 54, 500, UIW - 40), OFF, 0, 'c')
   let desc = r.desc
   const fd = PXF(19, 400)
-  while (textWidth(fd, desc) > 700 && desc.length > 10) desc = desc.slice(0, -4).trimEnd() + '...'
+  const dmax = Math.min(700, UIW - 40)
+  while (textWidth(fd, desc) > dmax && desc.length > 10) desc = desc.slice(0, -4).trimEnd() + '...'
   stext(c, desc, 640, 676 + dy, fd, SOFT, 0, 'c')
   if (r.gem) {
     const g = r.gem, ga = easeOut((tau - 0.9) / 0.4)
@@ -428,6 +472,162 @@ function dailyPanel(c: Ctx, tr: number, d: NonNullable<ReportExtras['daily']>): 
   }
   const tail = d.newReady ? 'A NEW DAILY IS READY. RELOAD TO PLAY' : `NEXT DAILY IN ${d.countdown}${d.streak > 0 ? `  ·  STREAK ${d.streak}` : ''}`
   stext(c, tail, xr, 690, SILF(12, false), lerpc(dark, d.newReady ? AMBER : SOFT, a), 3, 'r')
+}
+
+// ------------------------------------------------------------------ the report in the phone panel (layout.ts: 'tall' and 'side')
+/**
+ * The report as one column for the phone panel, drawn in block units from the panel's top left: the size, the comparison and the points, then
+ * the seven answers (or, after a match, everybody's standing with their seven squares), then SHARE / AGAIN / HOME in one row and the Daily's line.
+ * The same measurements give the boxes a finger can press (`reportPanelGeo`), so the drawing and the pressing never disagree.
+ */
+export interface PanelReportGeo {
+  m: number
+  /** the answer rows (or the standings rows), in order */
+  rows: PlayBox[]
+  /** after a match: the seven squares of each standings row, [question, box] */
+  squares: [number, PlayBox][]
+  share: PlayBox
+  again: PlayBox
+  home: PlayBox
+  /** baseline of the line between the list and the buttons, and of the Daily's lines under the buttons */
+  hintY: number
+  dailyY: number
+  /** the whole column's height (block units) */
+  height: number
+}
+export function reportPanelGeo(bw: number, nRows: number, extra: boolean, standings: number): PanelReportGeo {
+  const m = 28
+  let y = extra ? 190 : 170
+  if (standings > 0) y += 30                                   // "YOU FINISHED 1ST"
+  const rows: PlayBox[] = [], squares: [number, PlayBox][] = []
+  const rowH = standings > 0 ? 56 : 36
+  const n = standings > 0 ? standings : nRows
+  for (let i = 0; i < n; i++) {
+    const top = y + i * rowH
+    rows.push({ x: m - 8, y: top, w: bw - 2 * m + 16, h: rowH - 2 })
+    if (standings > 0) for (let q = 0; q < 7; q++) squares.push([q, { x: m + 44 + q * 24 - 4, y: top + 32 - 4, w: 22, h: 22 }])
+  }
+  const listEnd = y + n * rowH
+  const hintY = listEnd + 24
+  const by = listEnd + 40, bh = 52, gap = 12
+  const w = (bw - 2 * m - 2 * gap) / 3
+  const share = { x: m, y: by, w, h: bh }, again = { x: m + w + gap, y: by, w, h: bh }, home = { x: m + 2 * (w + gap), y: by, w, h: bh }
+  const dailyY = by + bh + 30
+  return { m, rows, squares, share, again, home, hintY, dailyY, height: dailyY + 40 }
+}
+
+export interface PanelStandings { rows: { rank: number; name: string; total: number; me: boolean; items: { miss: boolean; tier: number | null }[] }[]; headline: string }
+
+export function reportPanel(c: Ctx, bw: number, tr: number, recs: Rec[], data: ReportData, toast: number, extras: ReportExtras, st: PanelStandings | null): void {
+  const geo = reportPanelGeo(bw, recs.length, !!data.extraLine, st ? st.rows.length : 0)
+  const { m } = geo
+  const a0 = easeOut(tr / 0.6)
+  const dark: RGB = [12, 18, 36]
+  const gold: RGB = [255, 200, 87]
+  const right = bw - m
+  stext(c, data.perfect ? 'PERFECT RUN · YOU SHRANK TO' : 'YOU SHRANK TO', m, 36, SILF(12, !!data.perfect), data.perfect ? lerpc(dark, gold, a0) : SOFT, 4)
+  let fs = 72
+  while (fs > 32 && textWidth(PXF(fs, 700), data.bigSize) > bw - 2 * m) fs -= 2
+  stext(c, data.bigSize, m - (1 - a0) * 30, 100, PXF(fs, 700), OFF)
+  let cmp = data.compare
+  const fc = PXF(21, 400)
+  while (textWidth(fc, cmp) > bw - 2 * m && cmp.length > 10) cmp = cmp.slice(0, -4).trimEnd() + '...'
+  stext(c, cmp, m, 132, fc, SOFT)
+  const sc = Math.round(data.total * easeOut((tr - 0.6) / 0.9))
+  const stage = stageOfPoints(data.total)
+  const place = stage.worldNo ? `world ${stage.worldNo} of ${N_WORLDS}` : 'unexplored'
+  const pts = fitSmall(`${sc} / ${MAX_POINTS_DISPLAY} points · ${place}`.toUpperCase(), bw - 2 * m)
+  stext(c, pts.text, m, 160, pts.font, SOFT, pts.ls)
+  if (data.extraLine) {
+    const ea = easeOut((tr - 1.1) / 0.4)
+    const ex = fitSmall(data.extraLine, bw - 2 * m)
+    stext(c, ex.text, m, 182, ex.font, lerpc(dark, AMBER, ea), ex.ls)
+  }
+  if (st) {
+    // after a match: where this player finished, then everybody's row with their seven squares (a square opens everything that counted)
+    const ha = clamp01((tr - 0.9) / 0.6)
+    const top = (data.extraLine ? 190 : 170) + 20
+    stext(c, st.headline, m, top, PXF(24, 600), lerpc(dark, st.headline.includes(' 1ST') ? AMBER : OFF, ha))
+    st.rows.forEach((s, k) => {
+      const ra = clamp01((tr - 1.1 - 0.18 * k) / 0.35)
+      if (ra <= 0) return
+      const b = geo.rows[k]
+      const col = lerpc(dark, s.me ? CYAN : OFF, ra)
+      stext(c, String(s.rank), m, b.y + 24, PXF(30, 700), lerpc(dark, s.rank === 1 ? AMBER : SOFT, ra))
+      let name = s.name
+      const f = PXF(22, 600)
+      while (name.length > 3 && textWidth(f, name) > bw - 2 * m - 140) name = name.slice(0, -2) + '…'
+      stext(c, name, m + 44, b.y + 22, f, col)
+      stext(c, String(s.total), right, b.y + 22, PXF(24, 700), col, 0, 'r')
+      s.items.forEach((it, i) => {
+        const [, q] = geo.squares[k * 7 + i]
+        rect(c, q.x + 4, q.y + 4, 14, 14, it.miss || it.tier === null ? lerpc(dark, [60, 70, 100], ra) : lerpc(dark, TIERS[it.tier].edge, ra))
+      })
+    })
+  } else {
+    recs.forEach((r, i) => {
+      const ra = easeOut((tr - 0.9 - 0.22 * i) / 0.35)
+      if (ra <= 0) return
+      const b = geo.rows[i]
+      const base = b.y + 25 + (1 - ra) * 10
+      if (extras.answers) {
+        const hv = extras.answers.hover === i
+        if (hv) rect(c, b.x, b.y, b.w, b.h, lerpc(dark, [26, 34, 66], ra))
+        const ac = lerpc(dark, hv ? OFF : [112, 126, 172], ra)
+        for (let k = 0; k < 3; k++) rect(c, right - 12 + 2 * k, base - 10 + 2 * k, 12 - 4 * k, 2, ac)
+      }
+      const xs = right - (extras.answers ? 30 : 0)
+      if (r.miss) {
+        rect(c, m, base - 15, 15, 15, lerpc(dark, [84, 98, 140], ra))
+        stext(c, 'time ran out', m + 30, base, PXF(24, 500), lerpc(dark, FAINT, ra))
+        stext(c, '0', xs, base, PXF(22, 600), lerpc(dark, FAINT, ra), 0, 'r')
+        return
+      }
+      rect(c, m, base - 15, 15, 15, lerpc(dark, TIERS[r.ti].edge, ra))
+      let nf = 24
+      while (nf > 15 && textWidth(PXF(nf, 500), r.answer) > xs - m - 110) nf--
+      let name = r.answer
+      while (name.length > 3 && textWidth(PXF(nf, 500), name) > xs - m - 110) name = name.slice(0, -2) + '…'
+      stext(c, name, m + 30, base, PXF(nf, 500), lerpc(dark, OFF, ra))
+      if (r.ti === GEM_TIER && extras.gem) {
+        c.save()
+        c.globalAlpha = ra
+        c.drawImage(extras.gem.icon, Math.round(xs - 78), Math.round(base - 21))
+        c.restore()
+      }
+      stext(c, String(TIERS[r.ti].points), xs, base, PXF(22, 600), lerpc(dark, SOFT, ra), 0, 'r')
+    })
+  }
+  // one quiet line between the list and the buttons: tap an answer, or the gems of this dive
+  const la = easeOut((tr - 2.2) / 0.5)
+  if (extras.answers) {
+    const h = fitSmall(st ? 'TAP A SQUARE TO SEE EVERYTHING THAT COUNTED' : 'TAP AN ANSWER TO SEE EVERYTHING THAT COUNTED', bw - 2 * m)
+    stext(c, h.text, m, geo.hintY, h.font, lerpc(dark, [150, 164, 204], la), h.ls)
+  } else if (extras.gem && data.gems > 0) {
+    const h = fitSmall(`${data.gems} GEM${data.gems === 1 ? '' : 'S'} FOUND IN THIS DIVE · CABINET ${extras.gem.found} / ${extras.gem.total}`, bw - 2 * m)
+    stext(c, h.text, m, geo.hintY, h.font, lerpc(dark, [214, 200, 255], la), h.ls)
+  }
+  const ba = easeOut((tr - 2.6) / 0.5)
+  if (ba > 0.01) {
+    const col = lerpc(dark, OFF, ba)
+    const again = extras.againLabel === 'PLAY AGAIN' ? 'AGAIN' : extras.againLabel === 'BACK TO ROOM' ? 'ROOM' : extras.againLabel
+    for (const [b, label] of [[geo.share, toast > 0 ? 'COPIED' : 'SHARE'], [geo.again, again], [geo.home, 'HOME']] as [PlayBox, string][]) {
+      rect(c, b.x, b.y, b.w, 2, col); rect(c, b.x, b.y + b.h - 2, b.w, 2, col); rect(c, b.x, b.y, 2, b.h, col); rect(c, b.x + b.w - 2, b.y, 2, b.h, col)
+      let lf = 16
+      while (lf > 10 && textWidth(SILF(lf), label, 3) > b.w - 14) lf--
+      drawText(c, label, b.x + b.w / 2, b.y + b.h / 2 + 6, SILF(lf), col, 3, 'c')
+    }
+  }
+  if (extras.daily) {
+    const d = extras.daily
+    const da = easeOut((tr - 1.4) / 0.6)
+    const first = d.lines.length ? `DAILY #${d.number} · ${d.lines.join(' · ')}` : `DAILY #${d.number} · SAVING YOUR RESULT`
+    const l1 = fitSmall(first.toUpperCase(), bw - 2 * m)
+    stext(c, l1.text, m, geo.dailyY, l1.font, lerpc(dark, SOFT, da), l1.ls)
+    const tail = d.newReady ? 'A NEW DAILY IS READY. RELOAD TO PLAY' : `NEXT DAILY IN ${d.countdown}${d.streak > 0 ? ' · STREAK ' + d.streak : ''}`
+    const l2 = fitSmall(tail, bw - 2 * m)
+    stext(c, l2.text, m, geo.dailyY + 22, l2.font, lerpc(dark, d.newReady ? AMBER : SOFT, da), l2.ls)
+  }
 }
 
 export const lerpN = lerp

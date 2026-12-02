@@ -8,6 +8,7 @@ import { CabinetUi } from './cabinet'
 import { AchievementsUi } from './achievements'
 import { AnswersUi } from './answers'
 import { trackVisit } from './visit'
+import { bindFullscreen, measure, placeChrome } from './screen'
 import './site.css'
 
 const boot = document.getElementById('boot') as HTMLElement
@@ -48,6 +49,29 @@ async function main(): Promise<void> {
   }
   const ansEl = document.getElementById('answers')
   if (ansEl) game.answers = new AnswersUi(ansEl)
+  if (game.achievements) game.achievements.frame = () => game.picCssRect()
+
+  // the layout (layout.ts): today's, or on a phone the picture whole with a panel for the text beside or under it (the owner's drafts of
+  // 2 Dec 2026). Measured again whenever the room for the game changes: the window, the phone turning, an ad's room appearing.
+  const stage = document.getElementById('stage')
+  if (stage) {
+    const relayout = (): void => {
+      const L = measure(stage)
+      // a phone's keyboard must not switch the layout while the player types (Android makes the window shorter for it)
+      if (document.activeElement === input && L.mode !== game.layout.mode) return
+      if (L.mode === 'wide') delete document.documentElement.dataset.layout
+      else document.documentElement.dataset.layout = L.mode
+      game.applyLayout(L)
+    }
+    relayout()
+    if (typeof ResizeObserver === 'function') new ResizeObserver(relayout).observe(stage)
+    window.addEventListener('resize', relayout)
+    window.addEventListener('orientationchange', () => setTimeout(relayout, 120))
+  }
+  bindFullscreen()
+  // the small HTML buttons follow the layout every frame (cheap: nothing is touched when nothing moved)
+  const chrome = (): void => { placeChrome(game.chromeSpots(), document.documentElement.hasAttribute('data-title')); requestAnimationFrame(chrome) }
+  requestAnimationFrame(chrome)
 
   const params = new URLSearchParams(location.search)
   // the visit count (src/visit.ts, docs/TRAFFIC.md): not in the test modes

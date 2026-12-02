@@ -60,3 +60,7 @@ AdSense wants real content around a game (the game itself is a picture). `/how-t
 - Do not bring an ad closer than 150 px to the game, its corner buttons or the title links, and never hold PLAY back for an ad (Google's rules, `docs/ADSENSE.md`).
 - Keep `ADS_ENABLED` false until the owner says go AND items 1 to 5 above are done.
 - Any change to the `--ad-*` numbers in `index.html` must keep `ads.test.ts` and `tools/browser-test/ads.cjs` passing.
+
+## Phones (2 Dec 2026)
+
+With the phone layouts (`src/layout.ts`): an upright phone gets the 320 x 50 banner on the title screen only when the panel under the picture keeps at least 240 px for the title after the banner's room (`TALL_TITLE_MIN` in `src/ads.ts`; 150 px stay clear of every button because the banner's room is taken off the stage, and the panel lives in the stage); a phone held sideways never gets one. Nothing else changed, and the ads are still off.

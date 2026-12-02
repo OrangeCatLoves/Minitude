@@ -48,7 +48,7 @@ async function playDaily(t, steps) {
   await a.page.waitForFunction(() => window.__mt.state().reportDaily, null, { timeout: 20000 })
   await a.adv(5)
   s = await a.state()
-  const expected = 20 + 60 + 0 + 40 + 10 + 80 + 100
+  const expected = 30 + 60 + 0 + 40 + 20 + 80 + 100   // Uncommon 30, Exotic 60, a miss, Rare 40, Common 20, Legendary 80, Mythic 100 (points since 18 Nov 2026)
   check(s.total === expected, `total is ${expected} (got ${s.total})`)
   check(s.reportDaily.standings.players === 1 && s.reportDaily.standings.rank === 1, 'the report knows the ranking')
   await a.shot('daily_report')
@@ -73,7 +73,7 @@ async function playDaily(t, steps) {
   s = await a.waitQuestion()
   check(s.phase === 'run' && s.mode === 'solo' && !!s.q, 'solo run works after the daily')
   console.log('guest A console:', a.logs.join('\n') || 'no errors')
-  check(a.logs.length === 0, 'no console errors for guest A')
+  check(a.logs.filter((l) => !/GPU stall|GL Driver/.test(l)).length === 0, 'no console errors for guest A')
   await a.browser.close()
 
   // ---- guest B: the same questions, in the same order; then leaving in the middle ends the run

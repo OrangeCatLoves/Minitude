@@ -51,8 +51,19 @@ export function gameSize(width: number, height: number, side: number, bottom: nu
 }
 
 /** which layout the window gets; `onTitle` is false whenever a run, the lobby, the report or an overlay is up */
-export function adMode(enabled: boolean, onTitle: boolean, width: number, height: number): AdMode {
+/**
+ * The upright phone layout (layout.ts 'tall'; the owner's drafts of 2 Dec 2026): the strip for the corner buttons, then the picture at the full
+ * width, then the panel with the title. The 320 x 50 banner fits only when the panel still has this much height (CSS pixels) for the title after
+ * the banner's room (150 px clear of every button) is taken; otherwise no ad.
+ */
+export const TALL_TITLE_MIN = 240
+export const TALL_STRIP = 40
+
+export function adMode(enabled: boolean, onTitle: boolean, width: number, height: number, touch = false): AdMode {
   if (!enabled || !onTitle) return 'off'
+  if (touch && width < height) return height - ROOM.small.bottom - TALL_STRIP - (width * 9) / 16 >= TALL_TITLE_MIN ? 'small' : 'off'
+  // a phone held sideways (the side column) has no room for an ad that keeps 150 px from the game
+  if (touch && width / height >= 1.85) return 'off'
   if (gameSize(width, height, ROOM.wide.side, ROOM.wide.bottom).w >= WIDE_MIN_GAME_WIDTH) return 'wide'
   const normal = gameSize(width, height, 0, 0).w
   if (gameSize(width, height, ROOM.small.side, ROOM.small.bottom).w >= Math.min(normal, SMALL_MIN_GAME_WIDTH)) return 'small'
@@ -82,7 +93,8 @@ export class AdFrame {
   get current(): AdMode { return this.mode }
 
   private apply(): void {
-    const m = adMode(this.enabled, this.onTitle, window.innerWidth, window.innerHeight)
+    const touch = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
+    const m = adMode(this.enabled, this.onTitle, window.innerWidth, window.innerHeight, touch)
     if (m === this.mode) return
     this.mode = m
     if (m === 'off') delete this.root.dataset.ads
