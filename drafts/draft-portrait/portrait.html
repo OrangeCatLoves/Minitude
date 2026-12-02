@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minitude on an upright phone (draft)</title>
+<style>
+@font-face { font-family: 'Silkscreen'; src: url('../../packages/web/public/fonts/Silkscreen-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Silkscreen'; src: url('../../packages/web/public/fonts/Silkscreen-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: 'Pixelify'; src: url('../../packages/web/public/fonts/PixelifyFix-400.ttf'); font-weight: 400; }
+@font-face { font-family: 'Pixelify'; src: url('../../packages/web/public/fonts/PixelifyFix-600.ttf'); font-weight: 600; }
+:root { --ink: #070b17; --panel: #0b1122; --line: rgba(110,124,170,.32); --off: #eef2ff; --body: #d3daf0; --soft: #a3b0d6; --faint: #8190bb; --gold: #ffd866; --cyan: #4fc3ff;
+  --px: 'Silkscreen', monospace; --tx: 'Pixelify', system-ui, sans-serif; }
+* { box-sizing: border-box; }
+/* a little letter spacing keeps the pixel font from joining "fi" into one wrong letter (the game draws letter by letter) */
+.prompt, .tag, .answer, .name, .desc, .dym .q, .rep .cmp, .rows div, .ach span, .players span, .pic .size { letter-spacing: 0.02em; }
+body { margin: 0; background: #03050c; color: var(--body); font: 15px/1.55 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+main { max-width: 1420px; margin: 0 auto; padding: 26px 22px 60px; }
+h1 { margin: 0 0 6px; font: 700 22px/1.2 var(--px); letter-spacing: .08em; color: var(--off); }
+.lead { margin: 6px 0 4px; max-width: 980px; color: var(--soft); }
+.grid { display: grid; grid-template-columns: repeat(3, 402px); gap: 40px 52px; justify-content: center; margin-top: 26px; }
+.cell h2 { margin: 0 0 4px; font: 700 13px/1.3 var(--px); letter-spacing: .12em; color: var(--off); text-transform: uppercase; }
+.cell p.note { margin: 10px 2px 0; font-size: 13.5px; line-height: 1.5; color: var(--soft); }
+
+/* ---------- the phone: iPhone 16 Pro, 402 x 874 CSS pixels */
+.phone { position: relative; width: 402px; height: 874px; border-radius: 52px; overflow: hidden; background: var(--ink); box-shadow: 0 0 0 9px #1a1d26, 0 0 0 10px #3a3f4c; font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
+.status { position: absolute; top: 0; left: 0; right: 0; height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 6px 34px 0 46px; color: #fff; font: 600 16px/1 system-ui, sans-serif; z-index: 9; }
+.island { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 124px; height: 36px; border-radius: 20px; background: #000; z-index: 10; }
+.sbar { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); width: 360px; height: 54px; display: flex; align-items: center; gap: 8px; z-index: 9; }
+.sbar i { flex: none; width: 54px; height: 54px; border-radius: 27px; background: rgba(40,44,58,.72); border: 1px solid rgba(255,255,255,.12); }
+.sbar b { flex: 1; height: 54px; border-radius: 27px; background: rgba(40,44,58,.72); border: 1px solid rgba(255,255,255,.12); display: grid; place-items: center; color: #fff; font: 500 17px/1 system-ui, sans-serif; }
+.kb { position: absolute; left: 0; right: 0; bottom: 0; height: 336px; background: linear-gradient(#2c2f38, #24272f); z-index: 8; padding: 52px 4px 0; }
+.kb::before { content: 'golden    gold    goldfish'; position: absolute; top: 0; left: 0; right: 0; height: 44px; display: grid; place-items: center; color: #e8e8ea; font: 400 16px/1 system-ui, sans-serif; word-spacing: 40px; border-bottom: 1px solid #3a3d47; }
+.kb .row { display: flex; justify-content: center; gap: 6px; margin: 0 0 12px; }
+.kb .row span { width: 33px; height: 42px; border-radius: 6px; background: #4a4d57; color: #fff; display: grid; place-items: center; font: 400 21px/1 system-ui, sans-serif; }
+.kb .row span.w { width: 172px; font-size: 15px; }
+.kb .row span.m { width: 86px; font-size: 15px; background: #34373f; }
+
+/* ---------- the game inside the phone */
+.top { position: absolute; top: 58px; left: 12px; right: 12px; height: 26px; display: flex; align-items: center; justify-content: space-between; z-index: 5; }
+.btn-s { padding: 5px 8px; background: rgba(4,7,18,.55); color: var(--soft); border: 1px solid rgba(163,176,214,.4); font: 700 9px/1 var(--px); letter-spacing: .16em; white-space: nowrap; }
+.btn-s.gem { color: #d6c8ff; border-color: rgba(196,176,255,.5); }
+.links { position: absolute; top: 90px; left: 0; right: 0; display: flex; justify-content: center; gap: 14px; font: 700 9px/1 var(--px); letter-spacing: .14em; z-index: 5; }
+.links a { color: var(--soft); text-decoration: none; border-bottom: 1px solid rgba(163,176,214,.4); padding-bottom: 3px; }
+.squares { display: flex; gap: 5px; }
+.squares i { width: 11px; height: 11px; background: #26305a; }
+.squares i.on { background: transparent; outline: 2px solid var(--off); outline-offset: -2px; }
+.pic { position: absolute; left: 0; width: 402px; height: 226px; overflow: hidden; }
+.pic img.w { position: absolute; inset: 0; width: 402px; height: 226px; image-rendering: pixelated; }
+.pic img.ex { position: absolute; image-rendering: pixelated; }
+.pic .size { position: absolute; right: 10px; top: 8px; text-align: right; color: var(--off); font: 700 20px/1 var(--tx); text-shadow: 0 2px 0 #070b17; }
+.pic .size small { display: block; margin-top: 4px; font: 700 7px/1 var(--px); letter-spacing: .16em; color: var(--soft); }
+.pic .scale { position: absolute; left: 216px; top: 192px; width: 110px; border-top: 1px solid var(--off); color: var(--off); font: 700 9px/1 var(--px); }
+.pic .scale::before, .pic .scale::after { content: ''; position: absolute; top: -4px; width: 1px; height: 8px; background: var(--off); }
+.pic .scale::before { left: 0; } .pic .scale::after { right: 0; }
+.pic .scale span { position: absolute; left: 118px; top: -5px; white-space: nowrap; }
+.depth { position: absolute; left: 12px; right: 12px; height: 3px; background: #1c2444; }
+.depth i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #4fc3ff, #b583ff, #ff5fb0); }
+.depth b { position: absolute; top: -3px; width: 2px; height: 9px; background: var(--off); }
+.block { position: absolute; left: 18px; right: 18px; text-align: center; }
+.cat { font: 700 9px/1 var(--px); letter-spacing: .2em; color: var(--soft); }
+.prompt { margin-top: 10px; font: 600 23px/1.25 var(--tx); color: var(--off); }
+.answer { margin: 16px auto 0; width: 330px; padding: 6px 0 8px; border-bottom: 2px solid #5a6a9a; font: 400 24px/1.2 var(--tx); color: var(--off); }
+.answer .ph { color: #6f7fa8; }
+.answer .caret { display: inline-block; width: 2px; height: 22px; background: var(--off); vertical-align: -3px; margin-left: 2px; }
+.timer { margin: 12px auto 0; width: 330px; display: flex; align-items: center; gap: 10px; font: 700 10px/1 var(--px); letter-spacing: .12em; color: var(--soft); }
+.timer i { flex: 1; height: 4px; background: #1c2444; position: relative; }
+.timer i::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 70%; background: var(--off); }
+.hint { margin-top: 8px; font: 700 8px/1 var(--px); letter-spacing: .2em; color: var(--faint); }
+
+/* title */
+.logo { font: 700 46px/1 var(--px); letter-spacing: .02em; color: var(--gold); text-shadow: 0 3px 0 #8a5a14, 0 5px 0 #2a1a06; }
+.tag { margin-top: 10px; font: 400 17px/1.2 var(--tx); color: var(--off); }
+.daily { margin-top: 8px; font: 700 8px/1 var(--px); letter-spacing: .2em; color: var(--soft); }
+.big { display: block; margin: 16px auto 0; width: 300px; padding: 14px 0 12px; border: 2px solid var(--off); background: rgba(7,11,23,.6); color: var(--off); font: 700 13px/1 var(--px); letter-spacing: .3em; }
+.pair { display: flex; justify-content: center; gap: 10px; margin-top: 10px; }
+.pair span { width: 145px; padding: 10px 0 9px; border: 1px solid var(--soft); color: var(--soft); font: 700 10px/1 var(--px); letter-spacing: .22em; }
+.small { margin-top: 10px; font: 700 7px/1.4 var(--px); letter-spacing: .14em; color: var(--faint); }
+.clear { position: absolute; left: 0; right: 0; background: repeating-linear-gradient(135deg, rgba(255,216,102,.07) 0 6px, transparent 6px 12px); border-top: 1px dashed rgba(255,216,102,.45); border-bottom: 1px dashed rgba(255,216,102,.45); display: grid; place-items: center; color: rgba(255,216,102,.85); font: 700 8px/1.4 var(--px); letter-spacing: .14em; text-align: center; z-index: 4; }
+.ad { position: absolute; left: 41px; width: 320px; height: 50px; border: 1px dashed #8190bb; background: rgba(16,24,49,.7); display: grid; place-items: center; color: var(--faint); font: 700 9px/1 var(--px); letter-spacing: .16em; z-index: 4; }
+
+/* reveal */
+.rare { position: absolute; left: 0; right: 0; top: 18px; text-align: center; font: 700 40px/1 var(--px); color: #bdf0ff; text-shadow: 0 3px 0 #0c2a52, 0 0 14px rgba(79,195,255,.7); }
+.ring { position: absolute; border-radius: 50%; border: 2px solid rgba(120,220,255,.75); box-shadow: 0 0 14px rgba(79,195,255,.6), inset 0 0 14px rgba(79,195,255,.35); }
+.chip { display: inline-flex; align-items: center; gap: 8px; font: 700 11px/1 var(--px); letter-spacing: .2em; color: #9ad8ff; }
+.chip img { width: 16px; height: 16px; image-rendering: pixelated; }
+.name { margin-top: 10px; font: 600 40px/1.1 var(--tx); color: var(--off); }
+.desc { margin-top: 10px; font: 400 15px/1.35 var(--tx); color: var(--soft); }
+.stamp { position: absolute; padding: 4px 8px; border: 2px solid #9ad8ff; color: #9ad8ff; font: 700 14px/1 var(--px); letter-spacing: .1em; transform: rotate(-6deg); background: rgba(7,11,23,.5); }
+
+/* did you mean */
+.dym { margin: 16px auto 0; width: 330px; padding: 14px 14px 16px; background: var(--panel); border: 1px solid var(--line); }
+.dym .q { font: 400 18px/1.3 var(--tx); color: var(--off); }
+.dym .q b { color: #ffe9a0; font-weight: 600; }
+.dym .yn { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
+.dym .yn span { width: 120px; padding: 10px 0 9px; border: 2px solid var(--off); color: var(--off); font: 700 11px/1 var(--px); letter-spacing: .25em; }
+.dym .yn span.no { border-color: var(--soft); color: var(--soft); border-width: 1px; }
+
+/* report */
+.rep { position: absolute; left: 20px; right: 20px; }
+.rep .k { font: 700 8px/1 var(--px); letter-spacing: .24em; color: var(--soft); }
+.rep .v { margin-top: 6px; font: 700 48px/1 var(--tx); color: var(--off); }
+.rep .cmp { margin-top: 6px; font: 400 16px/1.3 var(--tx); color: var(--soft); }
+.rep .pts { margin-top: 8px; font: 700 8px/1 var(--px); letter-spacing: .2em; color: var(--soft); }
+.rows { margin-top: 12px; }
+.rows div { display: flex; align-items: center; gap: 10px; height: 29px; border-bottom: 1px solid rgba(110,124,170,.18); font: 400 17px/1 var(--tx); color: var(--off); }
+.rows i { width: 11px; height: 11px; flex: none; }
+.rows span { flex: 1; }
+.rows em { font-style: normal; color: var(--soft); width: 34px; text-align: right; }
+.rows u { text-decoration: none; color: var(--faint); font-size: 11px; width: 12px; text-align: right; }
+.three { display: flex; gap: 8px; margin-top: 14px; }
+.three span { flex: 1; padding: 12px 0 11px; text-align: center; border: 2px solid var(--off); color: var(--off); font: 700 10px/1 var(--px); letter-spacing: .2em; }
+.ach { position: absolute; left: 10px; width: 290px; height: 46px; display: flex; align-items: center; gap: 10px; padding: 0 10px; background: #0c2a52; border: 2px solid #4fc3ff; box-shadow: 0 0 14px rgba(79,195,255,.5); z-index: 6; }
+.ach b { display: block; font: 700 7px/1 var(--px); letter-spacing: .2em; color: #4fc3ff; }
+.ach span { display: block; margin-top: 4px; font: 600 14px/1 var(--tx); color: var(--off); }
+.ach i { width: 30px; height: 30px; border: 2px solid #4fc3ff; background: #0c2a52; flex: none; display: grid; place-items: center; }
+.ach i img { width: 18px; height: 18px; image-rendering: pixelated; }
+
+/* multiplayer */
+.players { position: absolute; left: 10px; right: 10px; display: flex; gap: 6px; }
+.players div { flex: 1; padding: 6px 6px 5px; background: var(--panel); border: 1px solid var(--line); }
+.players b { display: block; font: 700 8px/1 var(--px); letter-spacing: .12em; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.players span { display: block; margin-top: 5px; font: 600 15px/1 var(--tx); color: var(--off); }
+.players em { display: block; margin-top: 4px; font: 700 7px/1 var(--px); letter-spacing: .14em; font-style: normal; }
+.players div.me { border-color: var(--soft); }
+
+.sum { margin: 40px auto 0; max-width: 1000px; padding: 16px 20px; background: #0b1122; border: 1px solid var(--line); color: var(--soft); font-size: 14.5px; }
+.sum h3 { margin: 0 0 8px; font: 700 12px/1.3 var(--px); letter-spacing: .14em; color: var(--off); }
+.sum ul { margin: 0 0 12px 18px; padding: 0; }
+.sum li { margin-bottom: 5px; }
+.sum b { color: var(--off); }
+</style>
+</head>
+<body>
+<main>
+  <h1>MINITUDE ON AN UPRIGHT PHONE · DRAFT</h1>
+  <p class="lead">The layout you picked: <b>the world picture whole, at the full width of the phone, at the top</b>, and everything else laid out for a phone underneath. Drawn at the real size of an iPhone 16 Pro (402 x 874), with its status bar, Safari's bottom bar and, where it is open, the keyboard. The pictures are the game's own. Nothing here is in the game yet.</p>
+  <div class="grid">
+
+    <!-- 1 TITLE -->
+    <section class="cell">
+      <h2>1 · Title screen</h2>
+      <div class="phone">
+        <div class="island"></div><div class="status"><span>4:20</span><span>5G ▮</span></div>
+        <div class="top"><span class="btn-s">SOUND ON</span><span class="btn-s gem">GEM CABINET 0 / 1000</span></div>
+        <nav class="links"><a>HOW TO PLAY</a><a>FIELD GUIDE</a><a>ABOUT</a><a>PRIVACY</a></nav>
+        <div class="pic" style="top:112px"><img class="w" src="../../packages/web/public/assets/world/i0.png" alt=""><img class="ex" src="../../packages/web/public/assets/explorer0.png" style="left:250px;top:116px;width:26px;height:62px" alt=""></div>
+        <div class="block" style="top:356px">
+          <div class="logo">MINITUDE</div>
+          <div class="tag">Answer rare. Shrink far.</div>
+          <div class="daily">DAILY #28 · NEXT ONE IN 07:12:44</div>
+          <span class="big">PLAY DAILY</span>
+          <div class="pair"><span>SOLO RUN</span><span>MULTIPLAYER</span></div>
+          <div class="small">ONE ATTEMPT A DAY. CLOSING THE PAGE ENDS YOUR RUN.</div>
+        </div>
+        <div class="clear" style="top:606px;height:150px">150 PX KEPT CLEAR<br>BETWEEN THE BUTTONS AND THE AD</div>
+        <div class="ad" style="top:756px">AD 320 x 50</div>
+        <div class="sbar"><i></i><b>minitude.io</b><i></i></div>
+      </div>
+      <p class="note">The picture is whole and three times bigger than today. The logo, the buttons and the Daily's countdown move under it, at sizes made for a thumb. The two corner buttons sit together at the top, the four page links under them. <b>The ad</b> is your 320 x 50 banner, at the bottom, with the 150 px gap kept clear of every button and just above Safari's bar. On shorter phones, where the gap does not fit, no ad is shown (as on a phone held sideways today). The yellow stripes are only on this draft.</p>
+    </section>
+
+    <!-- 2 QUESTION -->
+    <section class="cell">
+      <h2>2 · A question, keyboard open</h2>
+      <div class="phone">
+        <div class="island"></div><div class="status"><span>4:21</span><span>5G ▮</span></div>
+        <div class="top"><span class="btn-s">SOUND ON</span><span class="squares"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span style="width:76px"></span></div>
+        <div class="pic" style="top:92px"><img class="w" src="../../packages/web/public/assets/world/i0.png" alt=""><img class="ex" src="../../packages/web/public/assets/explorer0.png" style="left:250px;top:116px;width:26px;height:62px" alt="">
+          <div class="size">1.7 m<small>1 · THE ROOM</small></div><div class="scale"><span>2 m</span></div></div>
+        <div class="depth" style="top:324px"><i style="width:2%"></i><b style="left:2%"></b></div>
+        <div class="block" style="top:344px">
+          <div class="cat">MOVIES &amp; TV</div>
+          <div class="prompt">Name a Pixar feature film.</div>
+          <div class="answer">golden retr<span class="caret"></span></div>
+          <div class="timer"><i></i><span>21 S</span></div>
+          <div class="hint">ENTER TO SEND</div>
+        </div>
+        <div class="kb"><div class="row"><span>q</span><span>w</span><span>e</span><span>r</span><span>t</span><span>y</span><span>u</span><span>i</span><span>o</span><span>p</span></div><div class="row"><span>a</span><span>s</span><span>d</span><span>f</span><span>g</span><span>h</span><span>j</span><span>k</span><span>l</span></div><div class="row"><span>z</span><span>x</span><span>c</span><span>v</span><span>b</span><span>n</span><span>m</span></div><div class="row"><span class="m">123</span><span class="w">space</span><span class="m">send</span></div></div>
+      </div>
+      <p class="note">The question, the answer box and the timer sit right under the picture, so all of it stays in view above the keyboard: no more lifting the answer box over the picture. The seven progress squares move to the top bar, the size and the world's name stay on the picture, and the depth rail on the right becomes a thin bar under it (how far you are from Planck Foam).</p>
+    </section>
+
+    <!-- 3 REVEAL -->
+    <section class="cell">
+      <h2>3 · The reveal</h2>
+      <div class="phone">
+        <div class="island"></div><div class="status"><span>4:21</span><span>5G ▮</span></div>
+        <div class="top"><span class="btn-s">SOUND ON</span><span class="squares"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span style="width:76px"></span></div>
+        <div class="pic" style="top:92px"><img class="w" src="../../packages/web/public/assets/world/i0.png" alt="">
+          <div class="ring" style="left:176px;top:64px;width:150px;height:150px"></div><div class="ring" style="left:146px;top:34px;width:210px;height:210px;opacity:.55"></div>
+          <img class="ex" src="../../packages/web/public/assets/explorer0.png" style="left:250px;top:116px;width:26px;height:62px;filter:drop-shadow(0 0 4px #4fc3ff)" alt="">
+          <img class="ex" src="../../packages/web/public/assets/gem2.png" style="left:248px;top:84px;width:30px;height:30px" alt="">
+          <div class="rare">RARE!</div>
+          <div class="size">1.7 m<small>1 · THE ROOM</small></div></div>
+        <div class="depth" style="top:324px"><i style="width:2%"></i><b style="left:2%"></b></div>
+        <div class="block" style="top:356px">
+          <div class="chip"><img src="../../packages/web/public/assets/gem2.png" alt="">RARE · +40</div>
+          <div class="name">Soul</div>
+          <div class="desc">A jazz teacher in the afterlife (2020).</div>
+        </div>
+        <div class="stamp" style="left:286px;top:500px">÷ 20</div>
+        <div class="sbar"><i></i><b>minitude.io</b><i></i></div>
+      </div>
+      <p class="note">The rarity word, the glow and the burst stay on the picture, where they are today; the rarity, the points and the answer get the space under it, large. The dive's stamp (÷ 20 for a Rare) sits under the picture. World cards, hints ("Something is getting closer."), the gem's pull and the finale play over the picture as now; the full-screen flashes still fill the whole phone.</p>
+    </section>
+
+    <!-- 4 DID YOU MEAN -->
+    <section class="cell">
+      <h2>4 · "Did you mean…?"</h2>
+      <div class="phone">
+        <div class="island"></div><div class="status"><span>4:22</span><span>5G ▮</span></div>
+        <div class="top"><span class="btn-s">SOUND ON</span><span class="squares"><i style="background:#4fc3ff"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><span style="width:76px"></span></div>
+        <div class="pic" style="top:92px"><img class="w" src="../../packages/web/public/assets/world/i1.png" alt=""><img class="ex" src="../../packages/web/public/assets/explorer0.png" style="left:250px;top:116px;width:26px;height:62px" alt="">
+          <div class="size">17 cm<small>2 · THE BOOKSHELF</small></div></div>
+        <div class="depth" style="top:324px"><i style="width:6%"></i><b style="left:6%"></b></div>
+        <div class="block" style="top:344px">
+          <div class="cat">PLACES</div>
+          <div class="prompt">Name a river.</div>
+          <div class="dym"><div class="q">Did you mean <b>Moa River</b>?</div><div class="yn"><span>YES</span><span class="no">NO</span></div></div>
+          <div class="timer"><i></i><span>14 S</span></div>
+        </div>
+        <div class="kb"><div class="row"><span>q</span><span>w</span><span>e</span><span>r</span><span>t</span><span>y</span><span>u</span><span>i</span><span>o</span><span>p</span></div><div class="row"><span>a</span><span>s</span><span>d</span><span>f</span><span>g</span><span>h</span><span>j</span><span>k</span><span>l</span></div><div class="row"><span>z</span><span>x</span><span>c</span><span>v</span><span>b</span><span>n</span><span>m</span></div><div class="row"><span class="m">123</span><span class="w">space</span><span class="m">send</span></div></div>
+      </div>
+      <p class="note">The question takes the answer box's place, with big YES and NO buttons for a thumb; the clock keeps running underneath, as it does today.</p>
+    </section>
+
+    <!-- 5 REPORT -->
+    <section class="cell">
+      <h2>5 · The report</h2>
+      <div class="phone">
+        <div class="island"></div><div class="status"><span>4:26</span><span>5G ▮</span></div>
+        <div class="top"><span class="btn-s">SOUND ON</span><span class="squares"><i style="background:#4fc3ff"></i><i style="background:#b583ff"></i><i style="background:#9aa6bf"></i><i style="background:#ff5fb0"></i><i style="background:#46d078"></i><i style="background:#ffb23f"></i><i style="background:#4fc3ff"></i></span><span class="btn-s gem">GEMS 0</span></div>
+        <div class="pic" style="top:92px"><img class="w" src="../../packages/web/public/assets/world/i13.png" alt=""><img class="ex" src="../../packages/web/public/assets/explorer0.png" style="left:250px;top:116px;width:26px;height:62px" alt="">
+          <div class="size">790 fm<small>14 · THE GREAT EMPTY</small></div></div>
+        <div class="ach" style="top:104px"><i><img src="../../packages/web/public/assets/gem2.png" alt=""></i><div><b>ACHIEVEMENT · RARE</b><span>Rare Find</span></div></div>
+        <div class="rep" style="top:334px">
+          <div class="k">YOU SHRANK TO</div>
+          <div class="v">790 fm</div>
+          <div class="cmp">Hundreds of times smaller than an atom.</div>
+          <div class="pts">370 / 840 POINTS · WORLD 14 OF 21</div>
+          <div class="rows">
+            <div><i style="background:#4fc3ff"></i><span>Soul</span><em>40</em><u>▾</u></div>
+            <div><i style="background:#b583ff"></i><span>Halma</span><em>60</em><u>▾</u></div>
+            <div><i style="background:#9aa6bf"></i><span>Switzerland</span><em>20</em><u>▾</u></div>
+            <div><i style="background:#ff5fb0"></i><span>Tamtam</span><em>100</em><u>▾</u></div>
+            <div><i style="background:#46d078"></i><span>Hera</span><em>30</em><u>▾</u></div>
+            <div><i style="background:#ffb23f"></i><span>Époisses</span><em>80</em><u>▾</u></div>
+            <div><i style="background:#4fc3ff"></i><span>Pork pie hat</span><em>40</em><u>▾</u></div>
+          </div>
+          <div class="three"><span>SHARE</span><span>PLAY AGAIN</span><span>HOME</span></div>
+        </div>
+        <div class="sbar"><i></i><b>minitude.io</b><i></i></div>
+      </div>
+      <p class="note">The big size, the comparison and the seven answers each get a full-width line; tapping a line opens everything that counted, as today. The three buttons sit in one row a thumb can reach, and the logbook, rating and idea box still follow when you scroll down. The achievement banner slides over the top of the picture, never over the answers. No ad here (your rule).</p>
+    </section>
+
+    <!-- 6 MULTIPLAYER -->
+    <section class="cell">
+      <h2>6 · Multiplayer, a question</h2>
+      <div class="phone">
+        <div class="island"></div><div class="status"><span>4:30</span><span>5G ▮</span></div>
+        <div class="top"><span class="btn-s">SOUND ON</span><span class="squares"><i style="background:#9aa6bf"></i><i style="background:#46d078"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span style="width:76px"></span></div>
+        <div class="pic" style="top:92px"><img class="w" src="../../packages/web/public/assets/world/i2.png" alt=""><img class="ex" src="../../packages/web/public/assets/explorer0.png" style="left:250px;top:116px;width:26px;height:62px" alt="">
+          <div class="size">1.7 cm<small>3 · THE PILE</small></div></div>
+        <div class="players" style="top:326px">
+          <div class="me"><b>YOU</b><span>50</span><em style="color:#a3b0d6">TYPING…</em></div>
+          <div><b>ANNA</b><span>90</span><em style="color:#4fc3ff">RARE +40</em></div>
+          <div><b>KAI</b><span>60</span><em style="color:#46d078">UNCOMMON</em></div>
+          <div><b>MEI</b><span>40</span><em style="color:#8190bb">…</em></div>
+        </div>
+        <div class="block" style="top:388px">
+          <div class="cat">FOOD</div>
+          <div class="prompt">Name a cheese.</div>
+          <div class="answer"><span class="ph">type your answer</span></div>
+          <div class="timer"><i></i><span>18 S</span></div>
+        </div>
+        <div class="kb"><div class="row"><span>q</span><span>w</span><span>e</span><span>r</span><span>t</span><span>y</span><span>u</span><span>i</span><span>o</span><span>p</span></div><div class="row"><span>a</span><span>s</span><span>d</span><span>f</span><span>g</span><span>h</span><span>j</span><span>k</span><span>l</span></div><div class="row"><span>z</span><span>x</span><span>c</span><span>v</span><span>b</span><span>n</span><span>m</span></div><div class="row"><span class="m">123</span><span class="w">space</span><span class="m">send</span></div></div>
+      </div>
+      <p class="note">The players panel, on the left side today, becomes one row of up to four cards between the picture and the question: name, total, and each player's rarity once their roll is over (the same rules as today). The lobby screens (create, join, the room list) become simple stacked lists.</p>
+    </section>
+  </div>
+
+  <div class="sum">
+    <h3>How it would work</h3>
+    <ul>
+      <li><b>When:</b> whenever the window is taller than it is wide (any upright phone, an upright tablet). A phone held sideways, and every computer, keep today's layout exactly.</li>
+      <li><b>Every screen</b> gets the upright layout, as you chose: the title, questions and "Did you mean…?", the reveal and the dive, the world cards and hints, the gem's pull and the finale, the report, the lobby and the multiplayer panels. The gem cabinet, the screen of accepted answers, the page under the report and the text pages are already built for phones and stay as they are.</li>
+      <li><b>The picture is never cut:</b> each world is shown whole, at the full width of the phone. Nothing about the worlds, their movement, the scoring or the sounds changes.</li>
+      <li><b>Ads:</b> the title screen only, as today: one 320 x 50 banner at the bottom, 150 px clear of every button and the game, above Safari's bar; no ad when the phone is too short for the gap. Nothing during a run, on the report, in the lobby or over the cabinet.</li>
+    </ul>
+    <h3>To decide</h3>
+    <ul>
+      <li>Anything to move, enlarge or drop on any of the six screens.</li>
+      <li>Upright tablets (iPad): the same upright layout (my suggestion), or keep today's layout there?</li>
+    </ul>
+  </div>
+</main>
+</body>
+</html>

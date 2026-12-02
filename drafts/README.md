@@ -11,6 +11,7 @@ Every draft folder lives here. A draft is something the owner reviews (pictures,
 | `draft-favicon/` | Six drafts of the tab icon. | decided and LIVE (16 Nov 2026; the pixel M over the scale bar) |
 | `sound-lab/` | Sound experiments. 212 MB, **not in git** (ignored). | closed on 5 Nov 2026, unused |
 | `draft-field-guide/` | A field guide to the very small: a hub and one page per world (22 entries, about 4,500 words, the game's pictures, a comparison table each), written because AdSense said "low value content". Open `review.html`. | approved and LIVE on 2 Dec 2026 (`/field-guide`; the text now lives in `packages/web/fieldguide/`) |
+| `draft-portrait/` | The game on phones: upright (the world picture whole at the top, everything else below; `portrait.html`) and sideways (the picture on the left, a column on the right, plus full screen; `landscape.html`), six screens each at iPhone 16 Pro size. | upright APPROVED 2 Dec 2026; sideways DRAFT, waiting for the owner |
 
 Running a script from a draft: use the folder itself as the working folder (`cd drafts/draft-world-motion/tools`). A draft script reaches the repo with **three** `..` from its `tools/` folder (`require('../../../tools/browser-test/node_modules/playwright')`, `path.join(__dirname, '..', '..', '..', 'packages', ...)`); they were rewritten when the folders moved here on 18 Nov 2026 and the world-motion golden file was regenerated identical to check it. Scripts that read the answer lists read `C:\Users\weibi\minitude\list-build\` (a folder next to the repo, not in git).
 
