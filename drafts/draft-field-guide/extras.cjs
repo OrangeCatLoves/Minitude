@@ -11,7 +11,7 @@ exports.hub = {
   ],
   scale: [
     ['metre (m)', 'about one long step'],
-    ['centimetre (cm)', 'a hundredth of a metre: a fingernail\'s width'],
+    ['centimetre (cm)', 'a hundredth of a metre: about the width of a pea'],
     ['millimetre (mm)', 'a thousandth of a metre: a grain of sand'],
     ['micrometre (µm)', 'a millionth of a metre: a bacterium is one or two'],
     ['nanometre (nm)', 'a billionth of a metre: a few atoms side by side'],

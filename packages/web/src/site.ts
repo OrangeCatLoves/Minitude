@@ -27,12 +27,13 @@ export function footerLinks(site: typeof SITE = SITE, withPrivacy = true): Foote
   const mail = (to: string, subject: string) => `mailto:${to}?subject=${encodeURIComponent(subject)}`
   if (site.contactEmail) out.push({ label: 'contact us', href: mail(site.contactEmail, 'Minitude: bug or feedback'), external: false })
   if (site.instagramUrl) out.push({ label: 'instagram', href: site.instagramUrl, external: true })
+  out.push({ label: 'field guide', href: '/field-guide', external: true })
   if (withPrivacy) out.push({ label: 'privacy', href: '/privacy', external: true })
   return out
 }
 
 /**
- * The footer as DOM nodes: "found a bug? lost your streak? contact us · instagram · privacy", then the copyright line.
+ * The footer as DOM nodes: "found a bug? lost your streak? contact us · instagram · field guide · privacy", then the copyright line.
  * The question is shown only when there is a "contact us" to answer it.
  */
 export function buildFooter(doc: Document, site: typeof SITE = SITE, withPrivacy = true): HTMLElement {

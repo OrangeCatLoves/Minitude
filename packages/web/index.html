@@ -57,7 +57,7 @@
     html[data-title] #pagelinks { display: flex; }
     #pagelinks a { color: #a3b0d6; text-decoration: none; padding: 5px 0; border-bottom: 1px solid rgba(163,176,214,0.4); }
     #pagelinks a:hover, #pagelinks a:focus-visible { color: #eef2ff; border-color: #eef2ff; outline: none; }
-    /* on a phone the three links must fit on one line beside the sound button */
+    /* on a phone the four links must fit beside the sound button (they wrap onto two lines when there is no room) */
     @media (max-width: 480px) { #pagelinks { font-size: 9px; letter-spacing: 0.12em; gap: 4px 10px; max-width: calc(100vw - 124px); } }
   </style>
 </head>
@@ -65,7 +65,7 @@
   <div id="stage"><canvas id="game" width="1280" height="720"></canvas></div>
   <!-- room for ads, on the title screen only (src/ads.ts, styled in src/site.css). Empty and not shown unless the ad layout is on (docs/ADS.md) -->
   <div id="ads" aria-hidden="true"><div class="ad ad-left"></div><div class="ad ad-right"></div><div class="ad ad-bottom"></div></div>
-  <nav id="pagelinks" aria-label="About this game"><a href="/how-to-play" target="_blank" rel="noopener">HOW TO PLAY</a><a href="/about" target="_blank" rel="noopener">ABOUT</a><a href="/privacy" target="_blank" rel="noopener">PRIVACY</a></nav>
+  <nav id="pagelinks" aria-label="About this game"><a href="/how-to-play" target="_blank" rel="noopener">HOW TO PLAY</a><a href="/field-guide" target="_blank" rel="noopener">FIELD GUIDE</a><a href="/about" target="_blank" rel="noopener">ABOUT</a><a href="/privacy" target="_blank" rel="noopener">PRIVACY</a></nav>
   <input id="answer" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="80" enterkeyhint="send" aria-label="Your answer" />
   <button id="cabbtn" type="button" hidden aria-label="Open your gem cabinet">GEM CABINET</button>
   <button id="mute" type="button" aria-label="Turn sound on or off (M)" title="Sound on/off (M)">SOUND ON</button>

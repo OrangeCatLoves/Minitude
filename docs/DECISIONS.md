@@ -332,3 +332,7 @@ The owner picked four of the six in `drafts/draft-achievements/six.html` and the
 
 The same release carries the fix for the cabinet flashing while scrolled fast (`tools/browser-test/cabinet-scroll.cjs`, `docs/TESTING.md`): a solid backdrop for the cabinet and the screen of accepted answers, every gem and achievement picture drawn once and shown as a plain image, and the game not drawn while either screen covers it.
 
+## The field guide (2 Dec 2026)
+
+AdSense said "low value content". The owner approved a field guide (one page per world) and said: one ad space per page, the link as proposed, "please deploy them to the live site straight away". Choices I made: the address `/field-guide/<slug>`; the hub lists the worlds with the game's pictures; the header button on the guide pages says "Play the game" (the other text pages say "Back to the game", because they are opened from it); "field guide" joins every footer, between the contact link and privacy; two words were changed after approval because the test that keeps gem answers off the plain pages matched them inside longer words ("fingernail" holds the gem "Nail"): "then a sugar cube" and "about the width of a pea". The how to play and about pages got a line each pointing to the guide, and their date moved to 2 December 2026.
+

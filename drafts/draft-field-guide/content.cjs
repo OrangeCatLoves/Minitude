@@ -29,7 +29,7 @@ module.exports = [
     lede: 'Book spines stand like tall walls, with gold lettering on every one.',
     body: [
       ['What is here', [
-        'At the size of a pencil, then a thumb, then a fingernail, a shelf of books becomes a street of buildings. A spine 3 centimetres wide is now as broad as a house, and the gold letters of a title are signs taller than you.',
+        'At the size of a pencil, then a thumb, then a sugar cube, a shelf of books becomes a street of buildings. A spine 3 centimetres wide is now as broad as a house, and the gold letters of a title are signs taller than you.',
         'This is the world of small animals. A mouse is about 8 centimetres long without its tail, a sparrow about 15, a honeybee about 1.5. Everything they live with, from a stair step to a raindrop, is large to them in the way the room is large to you.',
       ]],
       ['How small is that?', [

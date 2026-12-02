@@ -4,14 +4,14 @@ import { footerLinks, SITE } from '../src/site'
 const site = (over: Partial<typeof SITE> = {}) => ({ ...SITE, contactEmail: '', instagramUrl: '', ...over })
 
 describe('the footer links', () => {
-  it('with no addresses set shows only the privacy page: a link is never shown without somewhere to go', () => {
-    expect(footerLinks(site()).map((l) => l.label)).toEqual(['privacy'])
+  it('with no addresses set shows only the field guide and the privacy page: a link is never shown without somewhere to go', () => {
+    expect(footerLinks(site()).map((l) => l.label)).toEqual(['field guide', 'privacy'])
   })
 
-  it('shows each link as soon as its address is set, in the order contact, instagram, privacy', () => {
+  it('shows each link as soon as its address is set, in the order contact, instagram, field guide, privacy', () => {
     const all = footerLinks(site({ contactEmail: 'a@example.com', instagramUrl: 'https://www.instagram.com/x' }))
-    expect(all.map((l) => l.label)).toEqual(['contact us', 'instagram', 'privacy'])
-    expect(footerLinks(site({ instagramUrl: 'https://www.instagram.com/x' })).map((l) => l.label)).toEqual(['instagram', 'privacy'])
+    expect(all.map((l) => l.label)).toEqual(['contact us', 'instagram', 'field guide', 'privacy'])
+    expect(footerLinks(site({ instagramUrl: 'https://www.instagram.com/x' })).map((l) => l.label)).toEqual(['instagram', 'field guide', 'privacy'])
     expect(all.map((l) => l.label)).not.toContain('business inquiries')
   })
 
@@ -29,14 +29,14 @@ describe('the footer links', () => {
   })
 
   it('leaves the privacy link out on the privacy page itself', () => {
-    expect(footerLinks(site({ contactEmail: 'a@example.com' }), false).map((l) => l.label)).toEqual(['contact us'])
-    expect(footerLinks(site(), false)).toEqual([])
+    expect(footerLinks(site({ contactEmail: 'a@example.com' }), false).map((l) => l.label)).toEqual(['contact us', 'field guide'])
+    expect(footerLinks(site(), false).map((l) => l.label)).toEqual(['field guide'])
   })
 
   it('ships with real contact details (one address, and no separate business link: the owner chose that on 14 Nov 2026) and no Instagram link yet', () => {
     expect(SITE.contactEmail).toMatch(/^[^@\s]+@[^@\s]+\.[^@\s]+$/)
     expect(SITE.contactEmail).not.toMatch(/example\./)          // never a made-up address
     expect(SITE.instagramUrl).toBe('')
-    expect(footerLinks().map((l) => l.label)).toEqual(['contact us', 'privacy'])
+    expect(footerLinks().map((l) => l.label)).toEqual(['contact us', 'field guide', 'privacy'])
   })
 })

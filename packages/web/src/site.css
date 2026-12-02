@@ -247,6 +247,29 @@ button.cab-slot:hover, button.cab-slot:focus-visible, .cab-slot.on { border-colo
   .doc h1, .doc h2, .doc h3, .doc strong, .doc-lede { color: #000; }
 }
 
+/* ------------------------------------------------------------------ the field guide (/field-guide and its world pages; tools/field-guide.cjs) */
+.fg-kicker { margin: 0 0 10px; font: 700 11px/1.4 var(--pixel); letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
+.fg-kicker a { color: var(--soft) !important; }
+.fg-pic { margin: 0 0 18px; }
+.fg-pic img { display: block; width: 100%; height: auto; image-rendering: pixelated; border: 1px solid var(--line); }
+.fg-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 8px; }
+.fg-facts div { padding: 10px 12px; background: var(--panel); border: 1px solid var(--line); }
+.fg-facts dt { margin-bottom: 4px; font: 700 10px/1.2 var(--pixel); letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
+.fg-facts dd { margin: 0; font-size: 15px; line-height: 1.45; color: var(--off); }
+.doc .fg-table { min-width: 0; }
+.doc .fg-table td:last-child { color: var(--off); }
+.fg-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 44px 0 0; padding-top: 22px; border-top: 1px solid var(--line); font-size: 15px; }
+.fg-nav .fg-all { font: 700 10px/1 var(--pixel); letter-spacing: 0.14em; text-transform: uppercase; }
+.fg-list { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; max-width: none; }
+.fg-list li { margin: 0; }
+.fg-list a { display: grid; grid-template-columns: 80px 1fr; grid-template-rows: auto auto auto; column-gap: 12px; align-items: center; padding: 10px; height: 100%; background: var(--panel); border: 1px solid var(--line); text-decoration: none; }
+.fg-list a:hover, .fg-list a:focus-visible { border-color: var(--cyan); }
+.fg-list img { grid-row: 1 / 4; width: 80px; height: 45px; image-rendering: pixelated; border: 1px solid var(--line); }
+.fg-list .fg-n { font: 700 9px/1.3 var(--pixel); letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
+.fg-list .fg-name { font: 700 13px/1.3 var(--pixel); letter-spacing: 0.06em; color: var(--off); }
+.fg-list .fg-size { font-size: 13px; line-height: 1.35; color: var(--soft); }
+@media (max-width: 560px) { .fg-facts { grid-template-columns: 1fr; } .fg-nav { flex-wrap: wrap; } }
+
 /* ------------------------------------------------------------------ room for ads (src/ads.ts, docs/ADS.md): the title screen only, switched off by default */
 /* The game gives up the room in index.html (data-ads on <html>); these are the slots in that room. Empty and not shown without the attribute. */
 #ads { position: fixed; inset: 0; z-index: 1; pointer-events: none; }

@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join, resolve } from 'node:path'
 import { serve } from '@hono/node-server'
@@ -66,8 +66,11 @@ if (existsSync(join(dist, 'index.html'))) {
     else c.header('cache-control', 'public, max-age=86400')
   })
   root.use('/*', serveStatic({ root: './' + join('..', 'web', 'dist').replace(/\\/g, '/') }))
-  // the plain pages live at /privacy, /how-to-play and /about (the built files are privacy.html and so on); every other unknown address is the game
-  for (const page of ['privacy', 'how-to-play', 'about']) {
+  // the plain pages live at /privacy, /how-to-play, /about and /field-guide (the built files are privacy.html and so on), and the field guide's
+  // world pages at /field-guide/<slug> (field-guide/<slug>.html); every other unknown address is the game
+  const guideDir = join(dist, 'field-guide')
+  const guide = existsSync(guideDir) ? readdirSync(guideDir).filter((f) => /^[a-z0-9-]+\.html$/.test(f)).map((f) => 'field-guide/' + f.slice(0, -5)) : []
+  for (const page of ['privacy', 'how-to-play', 'about', 'field-guide', ...guide]) {
     const served = serveStatic({ path: './' + join('..', 'web', 'dist', page + '.html').replace(/\\/g, '/') })
     root.get('/' + page, served)
     root.get('/' + page + '/', served)
