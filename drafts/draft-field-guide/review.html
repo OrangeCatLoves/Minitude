@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Guide to the very small (draft)</title>
+<style>
+@font-face { font-family: 'Silkscreen'; src: url('../../packages/web/public/fonts/Silkscreen-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Silkscreen'; src: url('../../packages/web/public/fonts/Silkscreen-Bold.ttf'); font-weight: 700; }
+:root { --ink: #070b17; --panel: #0b1122; --line: rgba(110,124,170,.32); --off: #eef2ff; --body: #d3daf0; --soft: #a3b0d6; --faint: #8190bb; --pixel: 'Silkscreen', monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ink); color: var(--body); font: 17px/1.65 Georgia, 'Times New Roman', serif; }
+main { max-width: 760px; margin: 0 auto; padding: 30px 22px 80px; }
+.draft { padding: 12px 14px; border: 1px dashed #ffd866; color: #ffe9a0; font: 14px/1.5 system-ui, sans-serif; margin-bottom: 26px; }
+h1 { font: 700 24px/1.25 var(--pixel); letter-spacing: .05em; color: var(--off); margin: 0 0 12px; }
+h2 { font: 700 20px/1.2 var(--pixel); letter-spacing: .06em; color: var(--off); margin: 4px 0 14px; }
+h3 { font: 700 13px/1.3 var(--pixel); letter-spacing: .12em; text-transform: uppercase; color: var(--soft); margin: 22px 0 6px; }
+p { margin: 0 0 12px; }
+.lede { font-size: 19px; color: var(--off); font-style: italic; }
+.kicker { font: 700 11px/1.3 var(--pixel); letter-spacing: .12em; color: var(--faint); }
+.pic { width: 100%; height: auto; image-rendering: pixelated; border: 1px solid var(--line); margin: 4px 0 14px; display: block; }
+.entry { padding: 30px 0 26px; border-top: 1px solid var(--line); }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 8px; font: 14px/1.4 system-ui, sans-serif; }
+.facts div { background: var(--panel); border: 1px solid var(--line); padding: 8px 10px; }
+.facts dt { font: 700 10px/1.2 var(--pixel); letter-spacing: .1em; color: var(--faint); text-transform: uppercase; margin-bottom: 4px; }
+.facts dd { margin: 0; color: var(--off); }
+@media (max-width: 640px) { .facts { grid-template-columns: 1fr; } }
+table { border-collapse: collapse; width: 100%; font: 15px/1.4 system-ui, sans-serif; }
+td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td:last-child { color: var(--off); white-space: nowrap; text-align: right; }
+.nav { margin-top: 16px; font: 14px/1.4 system-ui, sans-serif; color: var(--faint); }
+.toc { background: var(--panel); border: 1px solid var(--line); padding: 14px 18px; font: 15px/1.6 system-ui, sans-serif; }
+.toc ol { margin: 6px 0 0; padding-left: 22px; }
+.toc span { color: var(--faint); font-size: 13px; }
+.units td:first-child { white-space: nowrap; color: var(--off); }
+.units td:last-child { white-space: normal; text-align: left; color: var(--body); }
+</style></head>
+<body><main>
+<div class="draft"><b>DRAFT for review, 2026-12-02.</b> Everything on this one page would become 23 pages on the site: a hub at <b>minitude.io/field-guide</b> and one page per world (the address of each is under its number). About 4,486 words of text, plus a comparison table per world. Read for facts, tone and anything you would cut or add. Nothing here is live.</div>
+<h1>A FIELD GUIDE TO THE VERY SMALL</h1>
+<p class="lede">Minitude shrinks you from human height to the Planck length, the smallest distance physics can talk about. This guide walks the same road, one world at a time, and tells you what is really down there and how we know.</p>
+<p>Each world in the game is one power of ten. You enter it at one size and leave it ten times smaller. Twenty such steps take you from 1.7 metres, the height of an adult, to 0.000 000 000 000 000 000 017 metres, the smallest scale any experiment has explored. After that come fifteen more powers of ten that nobody has seen into at all, and then the Planck length.</p>
+<p>Along the way the tools change. For the first five worlds your own eyes are enough. Then come the light microscope, the electron microscope, X-ray diffraction and the scanning tunnelling microscope, each one opening a few more powers of ten. Below the size of an atom nothing can be seen in the everyday sense: sizes are measured by firing particles at things and watching how they bounce, and the smaller the detail, the more energy it takes, which is why the deepest worlds need the largest machines on Earth.</p>
+<p>Every entry gives the size range of the world, what lives or exists at that size, a few real things to compare it with, and the experiment or instrument that tells us. The pictures are the ones you see in the game. Each one carries an honesty label in the game, so you always know whether a world was seen, measured, or is only theory.</p>
+<h3>The units in this guide</h3>
+<table class="units"><tr><td>metre (m)</td><td>about one long step</td></tr><tr><td>centimetre (cm)</td><td>a hundredth of a metre: a fingernail's width</td></tr><tr><td>millimetre (mm)</td><td>a thousandth of a metre: a grain of sand</td></tr><tr><td>micrometre (µm)</td><td>a millionth of a metre: a bacterium is one or two</td></tr><tr><td>nanometre (nm)</td><td>a billionth of a metre: a few atoms side by side</td></tr><tr><td>picometre (pm)</td><td>a thousandth of a nanometre: an atom is about 100 to 300</td></tr><tr><td>femtometre (fm)</td><td>a thousandth of a picometre: a proton is about 1.7 across</td></tr></table>
+<h3>The worlds</h3>
+<nav class="toc"><ol><li><a href="#the-room">World 1: The Room</a> <span>1.7 metres to 17 centimetres</span></li>
+<li><a href="#the-bookshelf">World 2: The Bookshelf</a> <span>17 centimetres to 1.7 centimetres</span></li>
+<li><a href="#the-pile">World 3: The Pile</a> <span>1.7 centimetres to 1.7 millimetres</span></li>
+<li><a href="#yarn-ropes">World 4: Yarn Ropes</a> <span>1.7 millimetres to 170 micrometres</span></li>
+<li><a href="#thread-forest">World 5: Thread Forest</a> <span>170 micrometres to 17 micrometres</span></li>
+<li><a href="#droplet-world">World 6: Droplet World</a> <span>17 micrometres to 1.7 micrometres</span></li>
+<li><a href="#bacteria-garden">World 7: Bacteria Garden</a> <span>1.7 micrometres to 170 nanometres</span></li>
+<li><a href="#germ-reef">World 8: Germ Reef</a> <span>170 nanometres to 17 nanometres</span></li>
+<li><a href="#protein-factory">World 9: Protein Factory</a> <span>17 nanometres to 1.7 nanometres</span></li>
+<li><a href="#dna-forest">World 10: DNA Forest</a> <span>1.7 nanometres to 170 picometres</span></li>
+<li><a href="#crystal-lattice">World 11: Crystal Lattice</a> <span>170 picometres to 17 picometres</span></li>
+<li><a href="#electron-clouds">World 12: Electron Clouds</a> <span>17 picometres to 1.7 picometres</span></li>
+<li><a href="#gamma-sea">World 13: Gamma Sea</a> <span>1.7 picometres to 170 femtometres</span></li>
+<li><a href="#the-great-empty">World 14: The Great Empty</a> <span>170 femtometres to 17 femtometres</span></li>
+<li><a href="#nucleus-city">World 15: Nucleus City</a> <span>17 femtometres to 1.7 femtometres</span></li>
+<li><a href="#inside-the-proton">World 16: Inside the Proton</a> <span>1.7 femtometres to 0.17 femtometres</span></li>
+<li><a href="#first-quarks">World 17: First Quarks</a> <span>0.17 femtometres to 0.017 femtometres</span></li>
+<li><a href="#short-reach">World 18: Short Reach</a> <span>1.7 × 10⁻¹⁷ metres to 1.7 × 10⁻¹⁸ metres</span></li>
+<li><a href="#ripple-sea">World 19: Ripple Sea</a> <span>1.7 × 10⁻¹⁸ metres to 1.7 × 10⁻¹⁹ metres</span></li>
+<li><a href="#collision-hall">World 20: Collision Hall</a> <span>1.7 × 10⁻¹⁹ metres to 1.7 × 10⁻²⁰ metres</span></li>
+<li><a href="#unexplored">Unexplored</a> <span>1.7 × 10⁻²⁰ metres to 1.7 × 10⁻³⁵ metres</span></li>
+<li><a href="#planck-foam">Planck Foam</a> <span>about 1.7 × 10⁻³⁵ metres</span></li></ol></nav>
+
+<article class="entry" id="the-room">
+  <div class="kicker">World 1 of 21 · /field-guide/the-room</div>
+  <h2>The Room</h2>
+  <img class="pic" src="../../packages/web/public/assets/world/i0.png" width="320" height="180" alt="The The Room world in Minitude">
+  <p class="lede">Start here. A quiet evening room, and you at normal size.</p>
+  <dl class="facts">
+    <div><dt>Your size</dt><dd>1.7 metres down to 17 centimetres</dd></div>
+    <div><dt>In the game</dt><dd>0 to 29 points</dd></div>
+    <div><dt>How it is seen</dt><dd>Your own eyes</dd></div>
+  </dl>
+  <h3>What is here</h3>
+  <p>Every dive in Minitude begins in an ordinary room, at an ordinary human height of 1.7 metres. Chairs, a lamp, a window, a shelf of books: nothing here needs explaining, and that is the point. This is the scale our bodies, our language and our sense of distance were made for.</p>
+  <p>By the bottom of this world you are 17 centimetres tall, about the height of a pencil standing on its end, or a small bird. A chair seat is now a roof above you, and the gap under a door is a doorway of its own.</p>
+  <h3>How small is that?</h3>
+  <p>Each world in the game is one power of ten: you leave it ten times smaller than you entered. Ten steps like this take you from your own height to a bacterium; twenty take you further than any experiment has looked. Our everyday intuition is good across a few powers of ten, from about a millimetre up to a few kilometres. The rest of this guide is about the many powers of ten below that.</p>
+  <h3>How we know</h3>
+  <p>No instrument is needed here. A human eye can make out details of about a tenth of a millimetre at reading distance, so everything in this world, and the next three, can be seen directly.</p>
+  <h3>Sizes for comparison</h3>
+  <table><tr><td>An adult person</td><td>about 1.7 m tall</td></tr><tr><td>A dining chair seat</td><td>about 45 cm high</td></tr><tr><td>A house cat</td><td>about 25 cm at the shoulder</td></tr><tr><td>A pencil</td><td>about 17 cm long</td></tr></table>
+  <p class="nav">The Bookshelf →</p>
+</article>
+
+<article class="entry" id="the-bookshelf">
+  <div class="kicker">World 2 of 21 · /field-guide/the-bookshelf</div>
+  <h2>The Bookshelf</h2>
+  <img class="pic" src="../../packages/web/public/assets/world/i1.png" width="320" height="180" alt="The The Bookshelf world in Minitude">
+  <p class="lede">Book spines stand like tall walls, with gold lettering on every one.</p>
+  <dl class="facts">
+    <div><dt>Your size</dt><dd>17 centimetres down to 1.7 centimetres</dd></div>
+    <div><dt>In the game</dt><dd>30 to 59 points</dd></div>
+    <div><dt>How it is seen</dt><dd>Your own eyes</dd></div>
+  </dl>
+  <h3>What is here</h3>
+  <p>At the size of a pencil, then a thumb, then a fingernail, a shelf of books becomes a street of buildings. A spine 3 centimetres wide is now as broad as a house, and the gold letters of a title are signs taller than you.</p>
+  <p>This is the world of small animals. A mouse is about 8 centimetres long without its tail, a sparrow about 15, a honeybee about 1.5. Everything they live with, from a stair step to a raindrop, is large to them in the way the room is large to you.</p>
+  <h3>How small is that?</h3>
+  <p>By the bottom of this world you are 1.7 centimetres tall, about the width of a fingertip. A standard paperclip is 3 centimetres long, nearly twice your height. A grain of rice, about 6 millimetres long, would reach your waist.</p>
+  <p>Being small changes how the world behaves. Air feels thicker, falls hurt less (an ant can drop from any height and walk away), and surface tension starts to matter: water clings and beads instead of splashing.</p>
+  <h3>How we know</h3>
+  <p>Still the naked eye. You can read a book spine from across a room, and the paper fibres on its edge are only just at the limit of what you can see up close.</p>
+  <h3>Sizes for comparison</h3>
+  <table><tr><td>A paperback book</td><td>about 18 cm tall</td></tr><tr><td>A house mouse</td><td>about 8 cm, without its tail</td></tr><tr><td>A standard paperclip</td><td>about 3 cm long</td></tr><tr><td>A honeybee</td><td>about 1.5 cm long</td></tr></table>
+  <p class="nav">← The Room · The Pile →</p>
+</article>
+
+<article class="entry" id="the-pile">
+  <div class="kicker">World 3 of 21 · /field-guide/the-pile</div>
+  <h2>The Pile</h2>
+  <img class="pic" src="../../packages/web/public/assets/world/i2.png" width="320" height="180" alt="The The Pile world in Minitude">
+  <p class="lede">Each carpet tuft is a tower, and a crumb lies like a fallen log.</p>
+  <dl class="facts">
+    <div><dt>Your size</dt><dd>1.7 centimetres down to 1.7 millimetres</dd></div>
+    <div><dt>In the game</dt><dd>60 to 89 points</dd></div>
+    <div><dt>How it is seen</dt><dd>Your own eyes</dd></div>
+  </dl>
+  <h3>What is here</h3>
+  <p>Down at the floor, the carpet is a forest. A typical carpet pile is between half a centimetre and two and a half centimetres deep, so for most of this world the tufts stand taller than you. Each tuft is made of many twisted fibres, and the spaces between them hold crumbs, grit, hair and skin flakes.</p>
+  <p>Small animals live here for real. Dust mites, about a quarter of a millimetre long, feed on shed skin in carpets and bedding. Springtails and the larvae of carpet beetles share the same little forest.</p>
+  <h3>How small is that?</h3>
+  <p>By the bottom of this world you are 1.7 millimetres tall: about the size of a flea, or the thickness of a coin. A grain of table salt, about half a millimetre across, would come up to your knee. A crumb of bread is a boulder.</p>
+  <h3>How we know</h3>
+  <p>The eye still works, though only just for the smallest things here. A magnifying glass, one of the oldest optical instruments, makes everything in this world easy to see. Lenses for reading were already in use in Italy in the late thirteenth century.</p>
+  <h3>Sizes for comparison</h3>
+  <table><tr><td>A thick carpet pile</td><td>about 1 to 2.5 cm deep</td></tr><tr><td>A coin</td><td>about 1.5 to 2 mm thick</td></tr><tr><td>A flea</td><td>about 1.5 to 3 mm long</td></tr><tr><td>A grain of table salt</td><td>about 0.3 to 0.5 mm across</td></tr></table>
+  <p class="nav">← The Bookshelf · Yarn Ropes →</p>
+</article>
+
+<article class="entry" id="yarn-ropes">
+  <div class="kicker">World 4 of 21 · /field-guide/yarn-ropes</div>
+  <h2>Yarn Ropes</h2>
+  <img class="pic" src="../../packages/web/public/assets/world/i3.png" width="320" height="180" alt="The Yarn Ropes world in Minitude">
+  <p class="lede">Strands of yarn rise as thick twisted ropes. A dust ball rolls past.</p>
+  <dl class="facts">
+    <div><dt>Your size</dt><dd>1.7 millimetres down to 170 micrometres</dd></div>
+    <div><dt>In the game</dt><dd>90 to 119 points</dd></div>
+    <div><dt>How it is seen</dt><dd>Your own eyes</dd></div>
+  </dl>
+  <h3>What is here</h3>
+  <p>A strand of knitting yarn is a few millimetres thick. At this size it is a rope as thick as you are tall, and you can see that it is itself made of smaller twisted strands, which are made of fibres. This twisting, from fibre to strand to yarn, is what makes thread strong: friction between the fibres holds the whole together.</p>
+  <p>Dust balls form when hair, fibres and lint tangle together and roll along a floor in the draught. At this size they are tumbleweeds as big as a car.</p>
+  <h3>How small is that?</h3>
+  <p>You start this world as tall as a flea and finish it at 170 micrometres (thousandths of a millimetre). That is about twice the width of a human hair, which is between 50 and 100 micrometres across. A dust mite would now look you in the eye.</p>
+  <h3>How we know</h3>
+  <p>Things this small are visible without help, but only as specks. The first great book of things seen through a microscope, Robert Hooke's Micrographia (1665), showed a flea, a louse and the point of a needle at this scale, and amazed its readers with how much detail was hiding there.</p>
+  <h3>Sizes for comparison</h3>
+  <table><tr><td>A strand of knitting yarn</td><td>about 2 to 5 mm thick</td></tr><tr><td>A dust mite</td><td>about 0.25 mm long</td></tr><tr><td>The tip of a sewing needle</td><td>about 0.2 mm across</td></tr><tr><td>A human hair</td><td>about 0.05 to 0.1 mm wide</td></tr></table>
+  <p class="nav">← The Pile · Thread Forest →</p>
+</article>
+
+<article class="entry" id="thread-forest">
+  <div class="kicker">World 5 of 21 · /field-guide/thread-forest</div>
+  <h2>Thread Forest</h2>
+  <img class="pic" src="../../packages/web/public/assets/world/i4.png" width="320" height="180" alt="The Thread Forest world in Minitude">
+  <p class="lede">Fabric fibres rise like cables. Specks of dust drift by like moons.</p>
+  <dl class="facts">
+    <div><dt>Your size</dt><dd>170 micrometres down to 17 micrometres</dd></div>
+    <div><dt>In the game</dt><dd>120 to 149 points</dd></div>
+    <div><dt>How it is seen</dt><dd>Your own eyes, at the very limit</dd></div>
+  </dl>
+  <h3>What is here</h3>
+  <p>Inside a piece of fabric, single fibres are the trees. A cotton fibre is about 12 to 20 micrometres wide; a fine wool fibre about 15 to 25; a polyester fibre about 10 to 20. Each one is a smooth or ridged cable, and they cross and wind around each other in every direction.</p>
+  <p>Floating dust particles are the moons of this world. Much household dust is between 10 and 100 micrometres across: skin flakes, fibre fragments, pollen grains (often 20 to 50 micrometres) and bits of soil.</p>
+  <h3>How small is that?</h3>
+  <p>At the top of this world you are twice the width of a hair. At the bottom you are 17 micrometres tall, about the size of a large pollen grain, and a little more than twice the width of a red blood cell.</p>
+  <h3>How we know</h3>
+  <p>This is the edge of human sight. Under good light the eye can just make out a single hair or a speck of dust, about a tenth of a millimetre, at reading distance; anything much smaller blurs into its surroundings. Below this world, seeing needs a microscope.</p>
+  <h3>Sizes for comparison</h3>
+  <table><tr><td>A human hair</td><td>about 70 µm wide</td></tr><tr><td>A cotton fibre</td><td>about 12 to 20 µm wide</td></tr><tr><td>A grain of pollen</td><td>often 20 to 50 µm across</td></tr><tr><td>A red blood cell</td><td>about 7 to 8 µm across</td></tr></table>
+  <p class="nav">← Yarn Ropes · Droplet World →</p>
+</article>
+
+<article class="entry" id="droplet-world">
+  <div class="kicker">World 6 of 21 · /field-guide/droplet-world</div>
+  <h2>Droplet World</h2>
+  <img class="pic" src="../../packages/web/public/assets/world/i5.png" width="320" height="180" alt="The Droplet World world in Minitude">
+  <p class="lede">One drop of water, as big as a hill, with tiny life swimming inside.</p>
+  <dl class="facts">
+    <div><dt>Your size</dt><dd>17 micrometres down to 1.7 micrometres</dd></div>
+    <div><dt>In the game</dt><dd>150 to 179 points</dd></div>
+    <div><dt>How it is seen</dt><dd>The light microscope</dd></div>
+  </dl>
+  <h3>What is here</h3>
+  <p>A single drop of pond water is a few millimetres across. At this size it is a hill of water, and it is full of life: single-celled algae, protists that swim with hair-like cilia, and the occasional rotifer, a tiny many-celled animal that sweeps food into its mouth with a crown of beating hairs.</p>
+  <p>Your own body is built at this scale too. A red blood cell is about 7 to 8 micrometres across, and most human cells are between 10 and 30.</p>
+  <h3>How small is that?</h3>
+  <p>You end this world at 1.7 micrometres, about the length of a typical bacterium. A red blood cell is now a disc four times your height.</p>
+  <h3>How we know</h3>
+  <p>In the 1670s the Dutch draper Antonie van Leeuwenhoek ground tiny glass lenses that magnified more than two hundred times, and looked at drops of rain and pond water. In letters to the Royal Society in London he described &quot;animalcules&quot; swimming in them: the first time anyone had seen single-celled life.</p>
+  <p>A light microscope cannot show details much smaller than about 0.2 micrometres, roughly half the wavelength of visible light. This limit, worked out by Ernst Abbe in 1873, is why the next world is the last one ordinary microscopes can reach.</p>
+  <h3>Sizes for comparison</h3>
+  <table><tr><td>A paramecium (a swimming protist)</td><td>about 100 to 300 µm long</td></tr><tr><td>A typical human cell</td><td>about 10 to 30 µm across</td></tr><tr><td>A red blood cell</td><td>about 7 to 8 µm across</td></tr><tr><td>An E. coli bacterium</td><td>about 2 µm long</td></tr></table>
+  <p class="nav">← Thread Forest · Bacteria Garden →</p>
+</article>
+
+<article class="entry" id="bacteria-garden">
+  <div class="kicker">World 7 of 21 · /field-guide/bacteria-garden</div>
+  <h2>Bacteria Garden</h2>
+  <img class="pic" src="../../packages/web/public/assets/world/i6.png" width="320" height="180" alt="The Bacteria Garden world in Minitude">
+  <p class="lede">Rod-shaped cells lie like logs, and whip-like tails wave through the water.</p>
+  <dl class="facts">
+    <div><dt>Your size</dt><dd>1.7 micrometres down to 170 nanometres</dd></div>
+    <div><dt>In the game</dt><dd>180 to 209 points</dd></div>
+    <div><dt>How it is seen</dt><dd>The light microscope</dd></div>
+  </dl>
+  <h3>What is here</h3>
+  <p>Bacteria are the commonest living things on Earth. Many, like Escherichia coli from the human gut, are rods about 2 micrometres long and half a micrometre wide. Others are spheres, spirals or commas. A teaspoon of garden soil holds on the order of a billion of them.</p>
+  <p>Many bacteria swim with flagella: thin whip-like tails, each driven at its base by a rotating motor made of proteins. The motor can spin at tens of thousands of turns per minute, and it was one of the first rotary motors found in nature.</p>
+  <h3>How small is that?</h3>
+  <p>You start this world as tall as a bacterium and finish it at 170 nanometres (millionths of a millimetre). A flagellum is only about 20 nanometres thick, so even at the bottom of this world it is a cable much thinner than you, while being many times longer.</p>
+  <h3>How we know</h3>
+  <p>Bacteria were first seen by van Leeuwenhoek in 1676, but their shapes only became clear with better lenses and with stains. In the 1880s Hans Christian Gram found a staining method, still used every day in hospitals, that sorts bacteria into two great groups by the structure of their walls.</p>
+  <p>Flagella are too thin to see with ordinary light; they show up in light microscopes only when coated with stains that thicken them. This world is the edge of what light can show.</p>
+  <h3>Sizes for comparison</h3>
+  <table><tr><td>An E. coli bacterium</td><td>about 2 µm long, 0.5 µm wide</td></tr><tr><td>A mitochondrion (a cell's power plant)</td><td>about 0.5 to 1 µm across</td></tr><tr><td>The finest detail a light microscope shows</td><td>about 0.2 µm</td></tr><tr><td>A bacterial flagellum</td><td>about 20 nm thick</td></tr></table>
+  <p class="nav">← Droplet World · Germ Reef →</p>
+</article>
+
+<article class="entry" id="germ-reef">
+  <div class="kicker">World 8 of 21 · /field-guide/germ-reef</div>
+  <h2>Germ Reef</h2>
+  <img class="pic" src="../../packages/web/public/assets/world/i7.png" width="320" height="180" alt="The Germ Reef world in Minitude">
+  <p class="lede">Bacteria loom like islands. Viruses drift past like landers.</p>
+  <dl class="facts">
+    <div><dt>Your size</dt><dd>170 nanometres down to 17 nanometres</dd></div>
+    <div><dt>In the game</dt><dd>210 to 239 points</dd></div>
+    <div><dt>How it is seen</dt><dd>The electron microscope</dd></div>
+  </dl>
+  <h3>What is here</h3>
+  <p>Viruses live at this scale. A flu virus is a roughly round particle about 100 nanometres across, and so is the coronavirus behind COVID-19, studded with the spike proteins that gave it its name. A bacterium, two thousand nanometres long, is an island beside them.</p>
+  <p>Some viruses that infect bacteria, called bacteriophages, look strangely like spacecraft: a geometric head holding their DNA, a hollow tail, and spindly legs that grip the bacterium's surface before the tail injects the DNA inside. The well-studied phage T4 is about 200 nanometres from head to foot.</p>
+  <h3>How small is that?</h3>
+  <p>At the bottom of this world you are 17 nanometres tall, smaller than most viruses and about the size of a ribosome, the machine you will meet in the next world.</p>
+  <h3>How we know</h3>
+  <p>Viruses are too small for light microscopes. In 1931 Ernst Ruska and Max Knoll built the first electron microscope, which uses a beam of electrons instead of light: electrons have far shorter wavelengths, so far finer details can be seen. The first pictures of a virus, the tobacco mosaic virus, were taken with one in 1939. Ruska shared the Nobel Prize in Physics in 1986.</p>
+  <h3>Sizes for comparison</h3>
+  <table><tr><td>Bacteriophage T4</td><td>about 200 nm from head to foot</td></tr><tr><td>A flu virus</td><td>about 100 nm across</td></tr><tr><td>A coronavirus particle</td><td>about 60 to 140 nm across</td></tr><tr><td>A bacterial ribosome</td><td>about 20 nm across</td></tr></table>
+  <p class="nav">← Bacteria Garden · Protein Factory →</p>
+</article>
+
+<article class="entry" id="protein-factory">
+  <div class="kicker">World 9 of 21 · /field-guide/protein-factory</div>
+  <h2>Protein Factory</h2>
+  <img class="pic" src="../../packages/web/public/assets/world/i8.png" width="320" height="180" alt="The Protein Factory world in Minitude">
+  <p class="lede">Ribosomes bob along a chain of beads, building proteins.</p>
+  <dl class="facts">
+    <div><dt>Your size</dt><dd>17 nanometres down to 1.7 nanometres</dd></div>
+    <div><dt>In the game</dt><dd>240 to 269 points</dd></div>
+    <div><dt>How it is seen</dt><dd>The electron microscope</dd></div>
+  </dl>
+  <h3>What is here</h3>
+  <p>Every living cell is crowded with molecular machines, and the ribosome is one of the most important. It reads a messenger RNA, a long chain copied from a gene, three letters at a time, and joins amino acids in the order it reads, building a protein. A bacterial ribosome is about 20 nanometres across; a human one about 25 to 30. A busy cell has millions of them.</p>
+  <p>The proteins they make fold into shapes a few nanometres across. Haemoglobin, which carries oxygen in your blood, is about 5 nanometres wide; an antibody about 10 to 15 nanometres from tip to tip.</p>
+  <h3>How small is that?</h3>
+  <p>You finish this world at 1.7 nanometres, a little less than the width of a DNA molecule. A single water molecule is about 0.3 nanometres across, so you are now only a few water molecules tall.</p>
+  <h3>How we know</h3>
+  <p>The ribosome's detailed structure was worked out by X-ray crystallography, which earned Venkatraman Ramakrishnan, Thomas Steitz and Ada Yonath the Nobel Prize in Chemistry in 2009. Since about 2013, cryo-electron microscopy, in which molecules are frozen fast in thin ice and photographed with electrons, has shown thousands of these machines in near-atomic detail; it won the Nobel Prize in Chemistry in 2017.</p>
+  <h3>Sizes for comparison</h3>
+  <table><tr><td>A human ribosome</td><td>about 25 to 30 nm across</td></tr><tr><td>An antibody</td><td>about 10 to 15 nm tip to tip</td></tr><tr><td>A haemoglobin molecule</td><td>about 5 nm across</td></tr><tr><td>A DNA double helix</td><td>about 2 nm wide</td></tr></table>
+  <p class="nav">← Germ Reef · DNA Forest →</p>
+</article>
+
+<article class="entry" id="dna-forest">
+  <div class="kicker">World 10 of 21 · /field-guide/dna-forest</div>
+  <h2>DNA Forest</h2>
+  <img class="pic" src="../../packages/web/public/assets/world/i9.png" width="320" height="180" alt="The DNA Forest world in Minitude">
+  <p class="lede">Spiral towers with coloured rungs fill the horizon.</p>
+  <dl class="facts">
+    <div><dt>Your size</dt><dd>1.7 nanometres down to 170 picometres</dd></div>
+    <div><dt>In the game</dt><dd>270 to 299 points</dd></div>
+    <div><dt>How it is seen</dt><dd>X-ray diffraction</dd></div>
+  </dl>
+  <h3>What is here</h3>
+  <p>DNA is a double helix: two long strands wound around each other, joined across the middle by pairs of bases, the letters A, T, G and C. The helix is about 2 nanometres wide and makes one full turn every 3.4 nanometres, with about ten base pairs in each turn, stacked 0.34 nanometres apart like the rungs of a twisted ladder.</p>
+  <p>The helix is thin but astonishingly long. The DNA in one human cell, stretched out, would be about two metres long, folded into a nucleus a few micrometres wide.</p>
+  <h3>How small is that?</h3>
+  <p>At the top of this world you are as tall as the helix is wide. At the bottom you are 170 picometres (thousandths of a nanometre): about the size of a single atom. One rung of the ladder is now twice your height.</p>
+  <h3>How we know</h3>
+  <p>No microscope of the time could see DNA. Instead, a beam of X-rays was shone through fibres of it, and the way the rays scattered, recorded on film, revealed the repeating shape. The famous Photo 51, taken in 1952 by Raymond Gosling in Rosalind Franklin's laboratory at King's College London, showed the tell-tale X of a helix. James Watson and Francis Crick published the double helix model in 1953.</p>
+  <h3>Sizes for comparison</h3>
+  <table><tr><td>One turn of the DNA helix</td><td>about 3.4 nm long</td></tr><tr><td>A DNA double helix</td><td>about 2 nm wide</td></tr><tr><td>The gap between DNA base pairs</td><td>about 0.34 nm</td></tr><tr><td>A water molecule</td><td>about 0.3 nm across</td></tr></table>
+  <p class="nav">← Protein Factory · Crystal Lattice →</p>
+</article>
+
+<article class="entry" id="crystal-lattice">
+  <div class="kicker">World 11 of 21 · /field-guide/crystal-lattice</div>
+  <h2>Crystal Lattice</h2>
+  <img class="pic" src="../../packages/web/public/assets/world/i10.png" width="320" height="180" alt="The Crystal Lattice world in Minitude">
+  <p class="lede">As small as an atom. You stand on one, in a glowing grid.</p>
+  <dl class="facts">
+    <div><dt>Your size</dt><dd>170 picometres down to 17 picometres</dd></div>
+    <div><dt>In the game</dt><dd>300 to 329 points</dd></div>
+    <div><dt>How it is seen</dt><dd>The scanning tunnelling microscope</dd></div>
+  </dl>
+  <h3>What is here</h3>
+  <p>Atoms are a few tenths of a nanometre across: between about 60 and 500 picometres, depending on the element. In a crystal they sit in a regular grid. In table salt, sodium and chlorine atoms alternate in a cube pattern, about 280 picometres apart; that tiny cube, repeated trillions of times, is why salt grains are little cubes too.</p>
+  <p>In a metal, the atoms stand in a lattice while some of their electrons wander freely between them. Those wandering electrons are why metals shine and carry electricity.</p>
+  <h3>How small is that?</h3>
+  <p>You enter this world about as tall as one atom and leave it at 17 picometres, a tenth of that. A carbon atom is now a hill about ten times your height.</p>
+  <h3>How we know</h3>
+  <p>In 1981 Gerd Binnig and Heinrich Rohrer at IBM in Zurich built the scanning tunnelling microscope. A needle sharpened to a single atom at its tip is held a hair's breadth above a surface, and a tiny electric current leaks across the gap; as the needle sweeps across, the current maps the bumps of individual atoms. It won them the Nobel Prize in Physics in 1986. In 1989 IBM scientists used one to spell the company's name with 35 xenon atoms.</p>
+  <h3>Sizes for comparison</h3>
+  <table><tr><td>The distance between sodium and chlorine in salt</td><td>about 280 pm</td></tr><tr><td>A carbon atom</td><td>about 150 pm across</td></tr><tr><td>A hydrogen atom</td><td>about 100 pm across</td></tr><tr><td>A helium atom</td><td>about 60 pm across</td></tr></table>
+  <p class="nav">← DNA Forest · Electron Clouds →</p>
+</article>
+
+<article class="entry" id="electron-clouds">
+  <div class="kicker">World 12 of 21 · /field-guide/electron-clouds</div>
+  <h2>Electron Clouds</h2>
+  <img class="pic" src="../../packages/web/public/assets/world/i11.png" width="320" height="180" alt="The Electron Clouds world in Minitude">
+  <p class="lede">Glowing lobes of probability float over a flat platform.</p>
+  <dl class="facts">
+    <div><dt>Your size</dt><dd>17 picometres down to 1.7 picometres</dd></div>
+    <div><dt>In the game</dt><dd>330 to 359 points</dd></div>
+    <div><dt>How it is seen</dt><dd>Measured, not seen</dd></div>
+  </dl>
+  <h3>What is here</h3>
+  <p>An atom is a tiny heavy nucleus surrounded by electrons. But the electrons do not travel round it on neat orbits like planets. Quantum mechanics says an electron is spread out: we can only say how likely it is to be found at each place. Those likelihoods form clouds, called orbitals, with shapes that range from simple spheres to dumbbells and four-leaf lobes.</p>
+  <p>The size of the simplest one, the hydrogen atom's, is set by the Bohr radius: about 53 picometres. That is three times your height at the top of this world, and thirty times your height at the bottom.</p>
+  <h3>How small is that?</h3>
+  <p>You finish this world at 1.7 picometres. The electron itself has no size that anyone has ever measured: experiments treat it as a point, and show that if it has any size at all, it is far smaller than anything in this guide so far.</p>
+  <h3>How we know</h3>
+  <p>Niels Bohr explained the light given off by hydrogen in 1913 with a model in which the electron could only sit at certain distances, the smallest being the radius now named after him. In 1926 Erwin Schrödinger's wave equation replaced the orbits with clouds, and its predictions have matched experiments ever since. Orbitals are calculated and measured through the light atoms absorb and give off, not photographed directly.</p>
+  <h3>Sizes for comparison</h3>
+  <table><tr><td>The Bohr radius (hydrogen's electron cloud)</td><td>about 53 pm</td></tr><tr><td>A helium atom's radius</td><td>about 31 pm</td></tr><tr><td>The wavelength of a gamma ray from caesium-137</td><td>about 1.9 pm</td></tr></table>
+  <p class="nav">← Crystal Lattice · Gamma Sea →</p>
+</article>
+
+<article class="entry" id="gamma-sea">
+  <div class="kicker">World 13 of 21 · /field-guide/gamma-sea</div>
+  <h2>Gamma Sea</h2>
+  <img class="pic" src="../../packages/web/public/assets/world/i12.png" width="320" height="180" alt="The Gamma Sea world in Minitude">
+  <p class="lede">Gamma rays from radioactive atoms have waves about as long as you are tall.</p>
+  <dl class="facts">
+    <div><dt>Your size</dt><dd>1.7 picometres down to 170 femtometres</dd></div>
+    <div><dt>In the game</dt><dd>360 to 389 points</dd></div>
+    <div><dt>How it is seen</dt><dd>Measured, not seen</dd></div>
+  </dl>
+  <h3>What is here</h3>
+  <p>Light is a wave, and its colour is set by the length of the wave. Visible light has wavelengths of about 400 to 700 nanometres. X-rays are about a thousand times shorter. Gamma rays, given off by atomic nuclei, are shorter still.</p>
+  <p>One well-known source is caesium-137, a radioactive form of caesium with a half-life of about 30 years, used to check radiation instruments and, in the past, to treat cancer. Its decay gives off gamma rays with an energy of 662 kiloelectronvolts and a wavelength of about 1.9 picometres: about as long as you are tall at the top of this world.</p>
+  <h3>How small is that?</h3>
+  <p>You end this world at 170 femtometres (thousandths of a picometre). A whole atom is now hundreds of times your height, and the nucleus at its centre is still too small to make out.</p>
+  <h3>How we know</h3>
+  <p>Gamma rays were discovered by Paul Villard in 1900 while he studied radium. Their energy is measured with detectors that turn each ray into a pulse of light or electric charge whose size depends on the energy; the wavelength follows from the energy through one of the most tested relations in physics.</p>
+  <h3>Sizes for comparison</h3>
+  <table><tr><td>The wavelength of a gamma ray from caesium-137</td><td>about 1.9 pm</td></tr><tr><td>The wavelength of a gamma ray from cobalt-60</td><td>about 1 pm</td></tr><tr><td>The width of a uranium nucleus</td><td>about 15 fm</td></tr></table>
+  <p class="nav">← Electron Clouds · The Great Empty →</p>
+</article>
+
+<article class="entry" id="the-great-empty">
+  <div class="kicker">World 14 of 21 · /field-guide/the-great-empty</div>
+  <h2>The Great Empty</h2>
+  <img class="pic" src="../../packages/web/public/assets/world/i13.png" width="320" height="180" alt="The The Great Empty world in Minitude">
+  <p class="lede">Faint orbits sweep around a speck of a nucleus, far away.</p>
+  <dl class="facts">
+    <div><dt>Your size</dt><dd>170 femtometres down to 17 femtometres</dd></div>
+    <div><dt>In the game</dt><dd>390 to 419 points</dd></div>
+    <div><dt>How it is seen</dt><dd>Measured, not seen</dd></div>
+  </dl>
+  <h3>What is here</h3>
+  <p>Almost nothing. An atom is mostly empty space: its electron clouds are tens of thousands of times wider than the nucleus at its centre. If a gold atom were a football stadium, its nucleus would be a small marble on the centre spot, and nearly all the atom's mass would be in that marble.</p>
+  <p>In this world you are between the two sizes: far smaller than the atom around you, but still larger than the nucleus. All you would see is a vast, faint haze of electron cloud, with a speck of nucleus somewhere far away.</p>
+  <h3>How small is that?</h3>
+  <p>You finish this world at 17 femtometres, about the width of the largest atomic nuclei, such as uranium's, which is around 15 femtometres across.</p>
+  <h3>How we know</h3>
+  <p>Between 1909 and 1911, Hans Geiger and Ernest Marsden, working with Ernest Rutherford in Manchester, fired alpha particles at a sheet of gold foil only about a thousand atoms thick. Most went straight through, as if the foil were barely there. But about one in eight thousand bounced back. Rutherford said it was &quot;as if you fired a fifteen-inch shell at a piece of tissue paper and it came back and hit you&quot;. In 1911 he explained it: all the atom's positive charge and nearly all its mass sit in a tiny, dense nucleus.</p>
+  <h3>Sizes for comparison</h3>
+  <table><tr><td>A gold atom</td><td>about 290 pm across (290,000 fm)</td></tr><tr><td>A gold nucleus</td><td>about 14 fm across</td></tr><tr><td>A uranium nucleus</td><td>about 15 fm across</td></tr></table>
+  <p class="nav">← Gamma Sea · Nucleus City →</p>
+</article>
+
+<article class="entry" id="nucleus-city">
+  <div class="kicker">World 15 of 21 · /field-guide/nucleus-city</div>
+  <h2>Nucleus City</h2>
+  <img class="pic" src="../../packages/web/public/assets/world/i14.png" width="320" height="180" alt="The Nucleus City world in Minitude">
+  <p class="lede">A tight cluster of particles packs together like a city block.</p>
+  <dl class="facts">
+    <div><dt>Your size</dt><dd>17 femtometres down to 1.7 femtometres</dd></div>
+    <div><dt>In the game</dt><dd>420 to 449 points</dd></div>
+    <div><dt>How it is seen</dt><dd>Measured, not seen</dd></div>
+  </dl>
+  <h3>What is here</h3>
+  <p>A nucleus is a tight cluster of protons and neutrons, held together by the strong nuclear force, which at these distances is far stronger than the electric push of the protons against each other. Nuclei range from a single proton (hydrogen) to more than two hundred particles packed into a ball about 15 femtometres across.</p>
+  <p>Nuclear matter is the densest ordinary matter there is. A teaspoon of it would weigh about a billion tonnes. Neutron stars, the collapsed cores of large stars, are made of it: a whole star's worth of mass in a ball the size of a city.</p>
+  <h3>How small is that?</h3>
+  <p>You enter this world as wide as a uranium nucleus and leave it at 1.7 femtometres: about the width of a single proton. A helium nucleus, two protons and two neutrons, is now about your height.</p>
+  <h3>How we know</h3>
+  <p>In the 1950s Robert Hofstadter at Stanford fired fast electrons at nuclei and measured how they scattered. The pattern showed how the charge is spread inside a nucleus, and that the radius grows with the cube root of the number of particles: as if the protons and neutrons were packed marbles. He shared the Nobel Prize in Physics in 1961.</p>
+  <h3>Sizes for comparison</h3>
+  <table><tr><td>A uranium nucleus</td><td>about 15 fm across</td></tr><tr><td>An iron nucleus</td><td>about 9 fm across</td></tr><tr><td>A helium nucleus</td><td>about 3.4 fm across</td></tr><tr><td>A proton</td><td>about 1.7 fm across</td></tr></table>
+  <p class="nav">← The Great Empty · Inside the Proton →</p>
+</article>
+
+<article class="entry" id="inside-the-proton">
+  <div class="kicker">World 16 of 21 · /field-guide/inside-the-proton</div>
+  <h2>Inside the Proton</h2>
+  <img class="pic" src="../../packages/web/public/assets/world/i15.png" width="320" height="180" alt="The Inside the Proton world in Minitude">
+  <p class="lede">Three quarks, tied together by glowing strings.</p>
+  <dl class="facts">
+    <div><dt>Your size</dt><dd>1.7 femtometres down to 0.17 femtometres</dd></div>
+    <div><dt>In the game</dt><dd>450 to 479 points</dd></div>
+    <div><dt>How it is seen</dt><dd>Measured, not seen</dd></div>
+  </dl>
+  <h3>What is here</h3>
+  <p>A proton is not a solid ball. It holds three quarks, two &quot;up&quot; and one &quot;down&quot;, inside a seething field of gluons, the carriers of the strong force. Its charge radius is about 0.84 femtometres.</p>
+  <p>The strong force behaves strangely: it does not weaken as quarks move apart. Pull two quarks away from each other and the field between them stretches into a tube, like an elastic string, until there is enough energy in it to make new quarks instead. That is why nobody has ever seen a quark on its own.</p>
+  <h3>How small is that?</h3>
+  <p>At the top of this world you are as tall as a proton. At the bottom you are a tenth of that, standing inside one, among the quarks.</p>
+  <p>Most of a proton's mass does not come from its quarks at all, which weigh only about one percent of it. Nearly all of it is the energy of the moving quarks and gluons, turned into mass in the way Einstein's E = mc² describes.</p>
+  <h3>How we know</h3>
+  <p>The proton's size is measured with electron scattering, and by the way it slightly shifts the energy levels of hydrogen. In 2010 a measurement using muonic hydrogen, in which a heavier cousin of the electron orbits the proton, gave a radius about four percent smaller than older results. The &quot;proton radius puzzle&quot; took a decade of new experiments to settle, and most now agree on the smaller value.</p>
+  <h3>Sizes for comparison</h3>
+  <table><tr><td>A proton</td><td>charge radius about 0.84 fm</td></tr><tr><td>A neutron</td><td>about the same size as a proton</td></tr><tr><td>The range of the strong force between protons</td><td>about 1 to 3 fm</td></tr></table>
+  <p class="nav">← Nucleus City · First Quarks →</p>
+</article>
+
+<article class="entry" id="first-quarks">
+  <div class="kicker">World 17 of 21 · /field-guide/first-quarks</div>
+  <h2>First Quarks</h2>
+  <img class="pic" src="../../packages/web/public/assets/world/i16.png" width="320" height="180" alt="The First Quarks world in Minitude">
+  <p class="lede">Fast electrons bounce off tiny hard points inside a proton.</p>
+  <dl class="facts">
+    <div><dt>Your size</dt><dd>0.17 femtometres down to 0.017 femtometres</dd></div>
+    <div><dt>In the game</dt><dd>480 to 509 points</dd></div>
+    <div><dt>How it is seen</dt><dd>Measured, not seen</dd></div>
+  </dl>
+  <h3>What is here</h3>
+  <p>If a proton were a smooth blob, fast particles fired into it would pass through with small nudges. In fact, some bounce off sharply, as if they hit small hard points inside. Those points are the quarks: as far as any experiment can tell, they have no size at all.</p>
+  <p>Six kinds of quark are known, called up, down, strange, charm, bottom and top. Only the up and down quarks are found in ordinary matter; the others appear briefly in high-energy collisions and decay within a tiny fraction of a second.</p>
+  <h3>How small is that?</h3>
+  <p>You finish this world at 0.017 femtometres, or 1.7 × 10⁻¹⁷ metres: a hundred times smaller than a proton. To see detail this fine, the probe has to carry great energy, because the smaller the detail, the shorter the wavelength needed.</p>
+  <h3>How we know</h3>
+  <p>In 1968 physicists from SLAC and MIT used the new three-kilometre linear accelerator at Stanford to fire electrons at protons with energies up to about 20 billion electronvolts. The way they scattered showed point-like parts inside, which Richard Feynman called &quot;partons&quot; and which proved to be the quarks proposed a few years earlier by Murray Gell-Mann and George Zweig. Jerome Friedman, Henry Kendall and Richard Taylor shared the Nobel Prize in Physics in 1990.</p>
+  <h3>Sizes for comparison</h3>
+  <table><tr><td>The detail resolved by SLAC in 1968</td><td>roughly 0.1 fm</td></tr><tr><td>A quark</td><td>no measured size: a point, as far as we know</td></tr><tr><td>An electron</td><td>no measured size: a point, as far as we know</td></tr></table>
+  <p class="nav">← Inside the Proton · Short Reach →</p>
+</article>
+
+<article class="entry" id="short-reach">
+  <div class="kicker">World 18 of 21 · /field-guide/short-reach</div>
+  <h2>Short Reach</h2>
+  <img class="pic" src="../../packages/web/public/assets/world/i17.png" width="320" height="180" alt="The Short Reach world in Minitude">
+  <p class="lede">The weak force reaches only about 1/700th of a proton.</p>
+  <dl class="facts">
+    <div><dt>Your size</dt><dd>1.7 × 10⁻¹⁷ metres down to 1.7 × 10⁻¹⁸ metres</dd></div>
+    <div><dt>In the game</dt><dd>510 to 539 points</dd></div>
+    <div><dt>How it is seen</dt><dd>Measured, not seen</dd></div>
+  </dl>
+  <h3>What is here</h3>
+  <p>Nature has four known forces: gravity, electromagnetism, the strong force and the weak force. The weak force is the one that lets a neutron turn into a proton, which is how some radioactive atoms decay, and how the Sun begins turning hydrogen into helium. Without it the Sun would not shine.</p>
+  <p>The weak force is carried by very heavy particles, the W and Z bosons, each nearly a hundred times heavier than a proton. Heavy carriers cannot travel far, so the weak force only acts across about 2.5 × 10⁻¹⁸ metres: roughly a seven-hundredth of a proton's width, and about your height in this world.</p>
+  <h3>How small is that?</h3>
+  <p>You end this world at 1.7 × 10⁻¹⁸ metres, a thousand times smaller than a proton. At these sizes, all of everyday chemistry and biology are far above you, built from distances millions of times larger.</p>
+  <h3>How we know</h3>
+  <p>The W and Z bosons were found at CERN in 1983, by the UA1 and UA2 experiments, using a collider that smashed protons into antiprotons. Carlo Rubbia and Simon van der Meer shared the Nobel Prize in Physics in 1984. The mass of the W boson, now measured to within about one part in ten thousand, fixes the range of the force.</p>
+  <h3>Sizes for comparison</h3>
+  <table><tr><td>The range of the weak force</td><td>about 2.5 × 10⁻¹⁸ m</td></tr><tr><td>A proton, for comparison</td><td>about 1.7 × 10⁻¹⁵ m across</td></tr></table>
+  <p class="nav">← First Quarks · Ripple Sea →</p>
+</article>
+
+<article class="entry" id="ripple-sea">
+  <div class="kicker">World 19 of 21 · /field-guide/ripple-sea</div>
+  <h2>Ripple Sea</h2>
+  <img class="pic" src="../../packages/web/public/assets/world/i18.png" width="320" height="180" alt="The Ripple Sea world in Minitude">
+  <p class="lede">A passing gravitational wave stretched LIGO's arms by about two of you.</p>
+  <dl class="facts">
+    <div><dt>Your size</dt><dd>1.7 × 10⁻¹⁸ metres down to 1.7 × 10⁻¹⁹ metres</dd></div>
+    <div><dt>In the game</dt><dd>540 to 569 points</dd></div>
+    <div><dt>How it is seen</dt><dd>Measured, not seen</dd></div>
+  </dl>
+  <h3>What is here</h3>
+  <p>Einstein's general relativity predicted in 1916 that moving masses send out ripples in space itself: gravitational waves. As one passes, distances stretch a little in one direction and squeeze in the other, then swap, over and over.</p>
+  <p>On 14 September 2015 a gravitational wave from two black holes merging about 1.3 billion light years away passed through the Earth. It changed the length of each four-kilometre arm of the LIGO detectors in the United States by about 4 × 10⁻¹⁸ metres: a few thousandths of the width of a proton, and about twice your height at the top of this world.</p>
+  <h3>How small is that?</h3>
+  <p>You finish this world at 1.7 × 10⁻¹⁹ metres. The change LIGO measured, on an arm four kilometres long, is like measuring the distance to the nearest star to within the width of a human hair.</p>
+  <h3>How we know</h3>
+  <p>LIGO splits a laser beam down two long arms at right angles and brings the beams back together. If the arms change length by even a tiny amount, the way the light waves overlap changes. Mirrors hung on special suspensions, a vacuum system among the largest on Earth and very careful noise reduction make the measurement possible. Rainer Weiss, Barry Barish and Kip Thorne shared the Nobel Prize in Physics in 2017.</p>
+  <h3>Sizes for comparison</h3>
+  <table><tr><td>LIGO's arm change from the first gravitational wave</td><td>about 4 × 10⁻¹⁸ m</td></tr><tr><td>LIGO's arms</td><td>4 km long</td></tr></table>
+  <p class="nav">← Short Reach · Collision Hall →</p>
+</article>
+
+<article class="entry" id="collision-hall">
+  <div class="kicker">World 20 of 21 · /field-guide/collision-hall</div>
+  <h2>Collision Hall</h2>
+  <img class="pic" src="../../packages/web/public/assets/world/i19.png" width="320" height="180" alt="The Collision Hall world in Minitude">
+  <p class="lede">The LHC reaches this small. Quarks still show no parts inside.</p>
+  <dl class="facts">
+    <div><dt>Your size</dt><dd>1.7 × 10⁻¹⁹ metres down to 1.7 × 10⁻²⁰ metres</dd></div>
+    <div><dt>In the game</dt><dd>570 to 599 points</dd></div>
+    <div><dt>How it is seen</dt><dd>Measured, not seen</dd></div>
+  </dl>
+  <h3>What is here</h3>
+  <p>This is the smallest scale that experiments have explored. The Large Hadron Collider at CERN, a ring 27 kilometres round under the French and Swiss border, smashes protons together at a combined energy of 13.6 trillion electronvolts. The collisions briefly make particles that do not exist in everyday matter, including the Higgs boson, found there in 2012.</p>
+  <p>Physicists use the collisions to ask whether quarks and electrons are made of smaller parts. If they were, the way particles scatter at the highest energies would change. So far nothing has: down to roughly the size of this world, quarks and electrons still behave like points.</p>
+  <h3>How small is that?</h3>
+  <p>You end this world at 1.7 × 10⁻²⁰ metres. That is about one hundred thousandth of a proton's width, and the last place in this guide where any measurement has been made.</p>
+  <h3>How we know</h3>
+  <p>The smaller a detail, the more energy it takes to probe it: the energy of a particle sets its wavelength, and a wave can only show details about as large as itself. That is why studying the smallest things takes the largest machines. The LHC first ran in 2008 and has run at 13.6 trillion electronvolts since 2022.</p>
+  <h3>Sizes for comparison</h3>
+  <table><tr><td>The scale probed by the LHC</td><td>roughly 10⁻¹⁹ to 10⁻²⁰ m</td></tr><tr><td>The LHC's ring</td><td>27 km round</td></tr><tr><td>The collision energy</td><td>13.6 TeV</td></tr></table>
+  <p class="nav">← Ripple Sea · Unexplored →</p>
+</article>
+
+<article class="entry" id="unexplored">
+  <div class="kicker">Between worlds 20 and 21 · /field-guide/unexplored</div>
+  <h2>Unexplored</h2>
+  <img class="pic" src="../../packages/web/public/assets/world/i20.png" width="320" height="180" alt="The Unexplored world in Minitude">
+  <p class="lede">No experiment has looked this small. Nothing is known to exist here.</p>
+  <dl class="facts">
+    <div><dt>Your size</dt><dd>1.7 × 10⁻²⁰ metres down to 1.7 × 10⁻³⁵ metres</dd></div>
+    <div><dt>In the game</dt><dd>600 to 699 points</dd></div>
+    <div><dt>How it is seen</dt><dd>No data: nothing has been measured here</dd></div>
+  </dl>
+  <h3>What is here</h3>
+  <p>Nobody knows. Below the smallest scale the LHC can reach lie fifteen more powers of ten before the Planck length, and no experiment has looked into any of them. That is a bigger stretch than the whole journey from your own height down to the inside of an atom.</p>
+  <p>Physicists have ideas about what might be here. Theories that join the strong, weak and electromagnetic forces into one (&quot;grand unification&quot;) suggest the three would become equally strong at around 10⁻³¹ or 10⁻³² metres. Some theories add tiny extra dimensions, curled up too small to notice. None of these has been tested.</p>
+  <h3>How small is that?</h3>
+  <p>In the game this stretch is shown in dark pictures, because there is nothing honest to draw. You cross one power of ten every six or seven points, and the edging hints tell you when Planck Foam is getting closer.</p>
+  <h3>How we know</h3>
+  <p>We do not. Reaching even the middle of this stretch directly would take collisions with energies about ten million times larger than the LHC's. What we can do is look for indirect traces: some unification theories predict that protons should decay, very slowly, and huge underground detectors such as Super-Kamiokande in Japan have watched enormous tanks of water for decades. No proton has been seen to decay; their lifetime is at least about 10³⁴ years.</p>
+  <h3>Sizes for comparison</h3>
+  <table><tr><td>Where the three forces may unite (theory)</td><td>roughly 10⁻³¹ to 10⁻³² m</td></tr><tr><td>The proton's lifetime, if it decays at all</td><td>at least about 10³⁴ years</td></tr></table>
+  <p class="nav">← Collision Hall · Planck Foam →</p>
+</article>
+
+<article class="entry" id="planck-foam">
+  <div class="kicker">World 21 of 21 · /field-guide/planck-foam</div>
+  <h2>Planck Foam</h2>
+  <img class="pic" src="../../packages/web/public/assets/world/i35.png" width="320" height="180" alt="The Planck Foam world in Minitude">
+  <p class="lede">About the Planck length, where physicists expect today's theories to stop working.</p>
+  <dl class="facts">
+    <div><dt>Your size</dt><dd>about 1.7 × 10⁻³⁵ metres</dd></div>
+    <div><dt>In the game</dt><dd>700 and above points</dd></div>
+    <div><dt>How it is seen</dt><dd>Theory: the Planck length</dd></div>
+  </dl>
+  <h3>What is here</h3>
+  <p>The Planck length is about 1.6 × 10⁻³⁵ metres. It is built from three of nature's basic constants: the speed of light, the strength of gravity and the quantum of action (Planck's constant). Max Planck noticed in 1899 that these combine into natural units of length, time and mass that do not depend on any human choice.</p>
+  <p>At this scale, quantum mechanics and gravity should both matter at once, and our two best theories, which work beautifully apart, give answers that do not make sense together. In 1955 John Wheeler suggested that space itself might be a churning &quot;quantum foam&quot; here, with its very shape flickering. Whether that is true is unknown.</p>
+  <h3>How small is that?</h3>
+  <p>If an atom were blown up to the size of the observable universe, a Planck length would be about as long as a football pitch. In the game you reach Planck Foam at 1.7 × 10⁻³⁵ metres, because you started at 1.7 metres and every step divides by ten; that is close to the true Planck length.</p>
+  <p>Seven Mythic answers make exactly 700 points, the score that reaches it.</p>
+  <h3>How we know</h3>
+  <p>We do not, yet. No experiment comes close to this scale; the Planck length comes from theory, as the place where a theory that joins quantum mechanics and gravity would be needed. Several candidates exist, including string theory and loop quantum gravity, but none has been confirmed. Minitude stops here because physics, as far as anyone knows, stops here too.</p>
+  <h3>Sizes for comparison</h3>
+  <table><tr><td>The Planck length</td><td>about 1.6 × 10⁻³⁵ m</td></tr><tr><td>Planck Foam in the game</td><td>about 1.7 × 10⁻³⁵ m</td></tr></table>
+  <p class="nav">← Unexplored</p>
+</article>
+</main></body></html>
