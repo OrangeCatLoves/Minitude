@@ -1,481 +1,10 @@
 {
- "_about": "The 500 SINGULARITY gems: one very obscure answer per question (the first 200 chosen and approved by the owner on 14 Nov 2026; 50 more for Batch 5 on 16 Nov 2026; 100 more for Batches 6 and 7 on 17 Nov 2026; 150 more for Batches 8 to 13 on 18 Nov 2026). Import with: npm run cli -- gems import",
+ "_about": "The 380 SINGULARITY gems of the bank of 10 Dec 2026: one very obscure answer per question, for the 320 General questions and the 60 For Singaporeans :) questions (general: 0, not played until the genre picker exists). The overhaul (src/expand/overhaul.ts) stored them; check with: npm run cli -- gems audit",
  "gems": [
   {
-   "question": "animals-dog-breed",
-   "answer": "Sertanejo Dog",
-   "description": "A regional dog landrace native to northeastern Brazil, traditionally used for hunting and cattle work.",
-   "tier": 5
-  },
-  {
-   "question": "animals-horse-breed",
-   "answer": "Merlerault horse",
-   "description": "A formerly common breed of horse that originated in the canton of Le Merlerault.",
-   "tier": 5
-  },
-  {
-   "question": "animals-shark-species",
-   "answer": "Shortbelly catshark",
-   "description": "A shark of the family Pentanchidae, the deepwater catsharks.",
-   "tier": 5
-  },
-  {
-   "question": "food-cocktail",
-   "answer": "Ouzini",
-   "description": "A cocktail invented by the novelist Michael Paraskos as an alternative national drink of Cyprus.",
-   "tier": 5
-  },
-  {
-   "question": "food-cheese-type",
-   "answer": "Government cheese",
-   "description": "Processed cheese given to welfare beneficiaries, food stamp recipients and the elderly in the United States.",
-   "tier": 5
-  },
-  {
-   "question": "food-bread-type",
-   "answer": "everything bagel",
-   "description": "A type of bagel baked with a mix of toppings.",
-   "tier": 5
-  },
-  {
-   "question": "games-board-game",
-   "answer": "Pasang",
-   "description": "A two-player abstract strategy board game from Brunei.",
-   "tier": 5
-  },
-  {
-   "question": "games-video-game",
-   "answer": "Tactical Ops: Assault on Terror",
-   "description": "A 2002 first-person shooter video game developed by Kamehan Studios and published by Infogrames as a MicroProse title.",
-   "tier": 5
-  },
-  {
-   "question": "games-pokemon",
-   "answer": "Passimian",
-   "description": "A Pokémon species introduced in the seventh generation of the franchise (Pokémon Sun and Moon).",
-   "tier": 5,
-   "note": "no article of its own: it redirects to the list of generation VII Pokémon"
-  },
-  {
-   "question": "history-emperor",
-   "answer": "Lü Long",
-   "description": "The last ruler of the Di-led Chinese Later Liang dynasty.",
-   "tier": 5
-  },
-  {
-   "question": "history-deity",
-   "answer": "Yin Jiao",
-   "description": "A Chinese god of Tai Sui and a character in Fengshen Yanyi.",
-   "tier": 5
-  },
-  {
-   "question": "history-battle",
-   "answer": "Battle of Port Republic",
-   "description": "Fought on 9 June 1862 in Virginia during Stonewall Jackson's Shenandoah Valley campaign of the American Civil War.",
-   "tier": 5
-  },
-  {
-   "question": "places-country",
-   "answer": "Saint Vincent and the Grenadines",
-   "description": "An archipelagic country in the Caribbean.",
-   "tier": 5
-  },
-  {
-   "question": "places-capital-city",
-   "answer": "Ciudad de la Paz",
-   "description": "The official capital city of Equatorial Guinea, though it is still being built.",
-   "tier": 5
-  },
-  {
-   "question": "places-island",
-   "answer": "Cheung Chau",
-   "description": "An outlying island of Hong Kong, located 10 km southwest of Hong Kong Island.",
-   "tier": 5
-  },
-  {
-   "question": "science-mineral",
-   "answer": "otwayite",
-   "description": "A hydrated nickel carbonate mineral.",
-   "tier": 5
-  },
-  {
-   "question": "science-nobel-laureate",
-   "answer": "Fred Ramsdell",
-   "description": "An American immunologist and Nobel Prize laureate.",
-   "tier": 5
-  },
-  {
-   "question": "science-dinosaur",
-   "answer": "Eopinacosaurus",
-   "description": "An extinct genus of ankylosaurid armored dinosaur known from the Late Cretaceous Bayan Mandahu Formation of China.",
-   "tier": 5
-  },
-  {
-   "question": "movies-movie",
-   "answer": "The Science of Sleep",
-   "description": "A 2006 surrealistic science fantasy comedy film written and directed by Michel Gondry.",
-   "tier": 5
-  },
-  {
-   "question": "movies-tv-series",
-   "answer": "Tweenies",
-   "description": "A British live action puppet children's television series created by Will Brenton and Iain Lauchlan.",
-   "tier": 5
-  },
-  {
-   "question": "movies-simpsons-character",
-   "answer": "Señor Spielbergo",
-   "description": "A character in the Simpsons episode \"A Star Is Burns\".",
-   "tier": 5,
-   "note": "no article of its own: it redirects to the article on the episode \"A Star Is Burns\""
-  },
-  {
-   "question": "music-instrument",
-   "answer": "servant bell",
-   "description": "A bell used to call the attention of a servant.",
-   "tier": 5
-  },
-  {
-   "question": "music-rock-band",
-   "answer": "Moheener Ghoraguli",
-   "description": "An Indian rock group from Kolkata, established in 1975.",
-   "tier": 5
-  },
-  {
-   "question": "music-beatles-song",
-   "answer": "Etcetera",
-   "description": "An unreleased song Paul McCartney recorded as a demo on 20 August 1968, during a session for The Beatles.",
-   "tier": 5
-  },
-  {
-   "question": "sports-sport",
-   "answer": "Balle à la main",
-   "description": "A traditional Picard sport.",
-   "tier": 5
-  },
-  {
-   "question": "sports-f1-driver",
-   "answer": "Tommy Hinnershitz",
-   "description": "An American racing driver, active in the 1930s, 1940s and 1950s on dirt, asphalt and board tracks.",
-   "tier": 5
-  },
-  {
-   "question": "sports-football-club",
-   "answer": "Pembroke Athleta F.C.",
-   "description": "A Maltese football club from the town of Pembroke, which currently plays in the Maltese National Amateur League.",
-   "tier": 5
-  },
-  {
-   "question": "transport-car-brand",
-   "answer": "Karosseriebau Autenrieth",
-   "description": "A coachbuilding company in Darmstadt, Germany between the years 1921 to 1964.",
-   "tier": 5
-  },
-  {
-   "question": "transport-airport",
-   "answer": "Barysiai Airport",
-   "description": "An airport in Barysiai, a village in the Joniškis district municipality of Šiauliai County in northern Lithuania.",
-   "tier": 5
-  },
-  {
-   "question": "misc-occupation",
-   "answer": "aryika",
-   "description": "A female mendicant in Jainism.",
-   "tier": 5
-  },
-  {
-   "question": "animals-mammal",
-   "answer": "Anoura aequatoris",
-   "description": "A species of microbat that lives in South America in the countries of Bolivia, Colombia, Ecuador, and Peru.",
-   "tier": 5
-  },
-  {
-   "question": "animals-bird",
-   "answer": "Black-winged Trumpeter",
-   "description": "A species of bird in the family Psophiidae.",
-   "tier": 5
-  },
-  {
-   "question": "animals-fish",
-   "answer": "Moluccan cardinalfish",
-   "description": "A species of marine ray-finned fish belonging to the family Apogonidae, the cardinalfishes.",
-   "tier": 5
-  },
-  {
-   "question": "animals-cat-breed",
-   "answer": "dwelf",
-   "description": "An experimental cat breed that is not recognised by any major cat registry.",
-   "tier": 5,
-   "note": "no article of its own: it is listed in the article on experimental cat breeds"
-  },
-  {
-   "question": "animals-national-park",
-   "answer": "Baroiyadhala National Park",
-   "description": "An IUCN Category II national park and nature reserve in Bangladesh.",
-   "tier": 5
-  },
-  {
-   "question": "food-fruit",
-   "answer": "youngberry",
-   "description": "A hybrid of raspberry, blackberry and dewberry, created in the early 20th century in Louisiana.",
-   "tier": 5
-  },
-  {
-   "question": "food-vegetable",
-   "answer": "Yellow summer squash",
-   "description": "A cultivated variety of Cucurbita pepo grown as a type of summer squash that is usually yellow-colored.",
-   "tier": 5
-  },
-  {
-   "question": "food-dessert",
-   "answer": "Pyshka",
-   "description": "A Russian variety of doughnut.",
-   "tier": 5
-  },
-  {
-   "question": "food-soft-drink",
-   "answer": "Sun Drop",
-   "description": "A citrus-flavored soft drink produced by Keurig Dr Pepper with a yellowish-green color.",
-   "tier": 5
-  },
-  {
-   "question": "food-restaurant-chain",
-   "answer": "Salad and Go",
-   "description": "An American drive-through restaurant chain that specialized in salads, wraps, and breakfast.",
-   "tier": 5
-  },
-  {
-   "question": "games-console",
-   "answer": "Pixter",
-   "description": "A discontinued handheld game console series designed by Rehco, LLC and marketed by Mattel.",
-   "tier": 5
-  },
-  {
-   "question": "games-video-game-character",
-   "answer": "Jaws",
-   "description": "A fictional character in the James Bond franchise.",
-   "tier": 5
-  },
-  {
-   "question": "games-card-game",
-   "answer": "Bourré",
-   "description": "A trick-taking gambling card game in the rams family, primarily played in the Acadiana region of Louisiana.",
-   "tier": 5
-  },
-  {
-   "question": "games-video-game-company",
-   "answer": "Kronos Digital Entertainment",
-   "description": "An American video game developer, founded by Stan Liu in 1992.",
-   "tier": 5
-  },
-  {
-   "question": "history-mythical-creature",
-   "answer": "Parandrus",
-   "description": "A legendary reindeer/moose-like creature with chameleon properties.",
-   "tier": 5
-  },
-  {
-   "question": "history-war",
-   "answer": "Saudi–Rashidi War",
-   "description": "A conflict between Saudi loyalist forces of the newborn Emirate of Riyadh and the Emirate of Ha'il.",
-   "tier": 5
-  },
-  {
-   "question": "history-explorer",
-   "answer": "Guy de Larigaudie",
-   "description": "A French writer of Scout novels and travel books, known as \"the legendary Rover\".",
-   "tier": 5
-  },
-  {
-   "question": "history-philosopher",
-   "answer": "Grigory Pomerants",
-   "description": "A Russian philosopher and cultural theorist.",
-   "tier": 5
-  },
-  {
-   "question": "places-mountain",
-   "answer": "Rukatunturi",
-   "description": "A 492 metres high fell and a ski resort in Kuusamo, Finland.",
-   "tier": 5
-  },
-  {
-   "question": "places-lake",
-   "answer": "Wigry Lake",
-   "description": "A lake located in north-eastern Poland, in Podlaskie Voivodeship.",
-   "tier": 5
-  },
-  {
-   "question": "places-city",
-   "answer": "Litovel",
-   "description": "A town in Olomouc District in the Olomouc Region of the Czech Republic.",
-   "tier": 5
-  },
-  {
-   "question": "places-world-heritage-site",
-   "answer": "Bedford House Cemetery",
-   "description": "A Commonwealth War Graves Commission burial ground for the dead of the First World War located near Zillebeke.",
-   "tier": 5
-  },
-  {
-   "question": "science-disease",
-   "answer": "systemic scleroderma",
-   "description": "An autoimmune rheumatic disease with excessive collagen build-up (fibrosis) in the skin and internal organs.",
-   "tier": 5
-  },
-  {
-   "question": "science-unit",
-   "answer": "sokha",
-   "description": "A unit of land measure used in Russia in the 13th to 17th centuries.",
-   "tier": 5
-  },
-  {
-   "question": "science-website",
-   "answer": "Busuu",
-   "description": "A language learning platform on web, Windows iOS and Android that allows users to interact with native speakers.",
-   "tier": 5
-  },
-  {
-   "question": "science-scientist",
-   "answer": "Cyril V. Jackson",
-   "description": "A South African astronomer known for discovering 72 asteroids and a number of comets.",
-   "tier": 5
-  },
-  {
-   "question": "science-medicine",
-   "answer": "cetrimide",
-   "description": "An antiseptic that is a mixture of three quaternary ammonium compounds.",
-   "tier": 5
-  },
-  {
-   "question": "movies-actor",
-   "answer": "Dhanush",
-   "description": "An Indian actor, filmmaker, lyricist and playback singer who works mainly in Tamil films.",
-   "tier": 5
-  },
-  {
-   "question": "movies-director",
-   "answer": "Veljko Bulajić",
-   "description": "A Montenegrin and Croatian film director.",
-   "tier": 5
-  },
-  {
-   "question": "movies-superhero",
-   "answer": "Black Terror",
-   "description": "A comic book superhero debuting in Exciting Comics #9, published by Nedor Comics in January 1941.",
-   "tier": 5
-  },
-  {
-   "question": "movies-star-wars-character",
-   "answer": "Dryden Vos",
-   "description": "A fictional character in the Star Wars franchise, portrayed by Paul Bettany.",
-   "tier": 5
-  },
-  {
-   "question": "music-singer",
-   "answer": "Amanda Palmer",
-   "description": "An American singer, songwriter, musician and performance artist.",
-   "tier": 5
-  },
-  {
-   "question": "music-album",
-   "answer": "Life thru a Lens",
-   "description": "The debut solo album by English singer-songwriter Robbie Williams following his departure from Take That.",
-   "tier": 5
-  },
-  {
-   "question": "music-composer",
-   "answer": "Jean-Baptiste Faure",
-   "description": "A French operatic baritone and art collector who also composed several classical songs.",
-   "tier": 5
-  },
-  {
-   "question": "music-taylor-swift-song",
-   "answer": "Cleveland!",
-   "description": "A song by the American singer-songwriter Taylor Swift, from The Life of a Showgirl: The Encore.",
-   "tier": 5
-  },
-  {
-   "question": "sports-footballer",
-   "answer": "Lee Baxter",
-   "description": "A Swedish football goalkeeper and coach who has played for clubs in Sweden and England and trained goalkeepers.",
-   "tier": 5
-  },
-  {
-   "question": "sports-basketball-player",
-   "answer": "Natalie Diaz",
-   "description": "A Pulitzer Prize-winning Mojave American poet, language activist, former professional basketball player, and educator.",
-   "tier": 5
-  },
-  {
-   "question": "sports-tennis-player",
-   "answer": "Gianluigi Quinzi",
-   "description": "An Italian tennis coach and former tennis player.",
-   "tier": 5
-  },
-  {
-   "question": "sports-stadium",
-   "answer": "Gundadalur",
-   "description": "A sports complex in Tórshavn, Faroe Islands.",
-   "tier": 5
-  },
-  {
-   "question": "transport-car-model",
-   "answer": "Oldsmobile Cutlass Ciera",
-   "description": "A mid-size car that was sold by Oldsmobile from the 1982 to 1996 model years.",
-   "tier": 5
-  },
-  {
-   "question": "transport-aircraft",
-   "answer": "IMAM Ro.5",
-   "description": "A sport aircraft designed by Alessandro Tonini and produced by IMAM in Italy in the late 1920s.",
-   "tier": 5
-  },
-  {
-   "question": "transport-bridge",
-   "answer": "Victoria Falls Bridge",
-   "description": "Built over the Second Gorge of the falls.",
-   "tier": 5
-  },
-  {
-   "question": "transport-ship",
-   "answer": "Statsraad Lehmkuhl",
-   "description": "A three-masted barque rigged sail training vessel owned and operated by the Statsraad Lehmkuhl Foundation.",
-   "tier": 5
-  },
-  {
-   "question": "misc-language",
-   "answer": "Damakawa",
-   "description": "A moribund Benue–Congo language of northwest Nigeria.",
-   "tier": 5
-  },
-  {
-   "question": "misc-novel",
-   "answer": "After Dark",
-   "description": "A 2004 novel by Japanese author Haruki Murakami.",
-   "tier": 5
-  },
-  {
-   "question": "misc-writer",
-   "answer": "Norman Vincent Peale",
-   "description": "An American Protestant clergyman, and an author best known for popularizing the concept of positive thinking.",
-   "tier": 5
-  },
-  {
-   "question": "misc-currency",
-   "answer": "Coinye",
-   "description": "A scrypt-based cryptocurrency.",
-   "tier": 5
-  },
-  {
-   "question": "misc-university",
-   "answer": "Tor Vergata University of Rome",
-   "description": "A public research university located in Rome, Italy.",
-   "tier": 5
-  },
-  {
-   "question": "animals-reptile",
-   "answer": "Plestiodon leucostictus",
-   "description": "The Chinese blue-tailed skink, a species of skink endemic to Taiwan.",
+   "question": "animals-allium",
+   "answer": "Baytop's Onion",
+   "description": "Allium baytopiorum, or Baytop's onion, is a species of onion that is endemic to Kars Province in Turkey.",
    "tier": 5
   },
   {
@@ -485,307 +14,27 @@
    "tier": 5
   },
   {
+   "question": "animals-bird",
+   "answer": "Black-winged Trumpeter",
+   "description": "A species of bird in the family Psophiidae.",
+   "tier": 5
+  },
+  {
+   "question": "animals-cat-breed",
+   "answer": "dwelf",
+   "description": "An experimental cat breed that is not recognised by any major cat registry.",
+   "tier": 5
+  },
+  {
    "question": "animals-desert",
    "answer": "Maranjab Desert",
    "description": "A desert region located in the northern part of Aran and Bidgol County, in Isfahan province, central Iran.",
    "tier": 5
   },
   {
-   "question": "animals-rock-type",
-   "answer": "khondalite",
-   "description": "A foliated metamorphic rock named after the Khond tribe of Odisha and Andhra Pradesh.",
-   "tier": 5
-  },
-  {
-   "question": "animals-primate",
-   "answer": "Nycticebus hilleri",
-   "description": "A strepsirrhine primate and a species of slow loris that is native to Sumatra.",
-   "tier": 5
-  },
-  {
-   "question": "food-sandwich",
-   "answer": "Big Arch",
-   "description": "A hamburger sold by the fast food restaurant chain McDonald's.",
-   "tier": 5
-  },
-  {
-   "question": "food-soup",
-   "answer": "tonkotsu ramen",
-   "description": "It's just my personal favourite, not a rare soup at all ~WB",
-   "tier": 4,
-   "note": "the owner's own pick"
-  },
-  {
-   "question": "food-herb-or-spice",
-   "answer": "Montreal steak seasoning",
-   "description": "A spice mix used to flavour steak and grilled meats.",
-   "tier": 5
-  },
-  {
-   "question": "food-grape-variety",
-   "answer": "Téoulier",
-   "description": "A red French wine grape variety found in south east France.",
-   "tier": 5
-  },
-  {
-   "question": "food-candy",
-   "answer": "gummy worm",
-   "description": "A type of worm-shaped gummy candy.",
-   "tier": 5
-  },
-  {
-   "question": "games-video-game-series",
-   "answer": "Trails",
-   "description": "A series of science fantasy role-playing video games by Nihon Falcom.",
-   "tier": 5
-  },
-  {
-   "question": "games-toy",
-   "answer": "Tomytronic 3D",
-   "description": "A series of portable, handheld gaming devices released by Tomy.",
-   "tier": 5
-  },
-  {
-   "question": "games-nintendo-game",
-   "answer": "Battle Clash",
-   "description": "A 1992 light gun shooter video game developed by Intelligent Systems and published by Nintendo.",
-   "tier": 5
-  },
-  {
-   "question": "games-mario-character",
-   "answer": "Count Bleck",
-   "description": "The villain of the 2007 game Super Paper Mario.",
-   "tier": 5,
-   "note": "no article of its own: it redirects to the article on Super Paper Mario"
-  },
-  {
-   "question": "history-monarch",
-   "answer": "Arnekhamani",
-   "description": "A Nubian king of the Kushite Kingdom in the third century BC.",
-   "tier": 5
-  },
-  {
-   "question": "history-president",
-   "answer": "José Madriz",
-   "description": "President of Nicaragua from December 1909 to August 1910.",
-   "tier": 5
-  },
-  {
-   "question": "history-prime-minister",
-   "answer": "William Hall-Jones",
-   "description": "The 16th prime minister of New Zealand, in office from June to August 1906.",
-   "tier": 5
-  },
-  {
-   "question": "history-saint",
-   "answer": "Colmán of Cloyne",
-   "description": "A monk, founder and patron of Cluain Uama, now Cloyne, County Cork, Ireland.",
-   "tier": 5
-  },
-  {
-   "question": "history-dynasty",
-   "answer": "Abgarid dynasty",
-   "description": "A dynasty of Nabataean Arab origin.",
-   "tier": 5
-  },
-  {
-   "question": "places-river",
-   "answer": "Mana River",
-   "description": "A river in Krasnoyarsk Krai, Russia, a right tributary of the Yenisey.",
-   "tier": 5
-  },
-  {
-   "question": "places-waterfall",
-   "answer": "Khandadhar Falls, Sundagarh",
-   "description": "A waterfall in Odisha, India: the 9th highest in India and the second highest in Odisha.",
-   "tier": 5
-  },
-  {
-   "question": "places-castle",
-   "answer": "Saint Hilarion Castle",
-   "description": "A castle in the Kyrenia Mountains of Cyprus, the best preserved ruin of the three strongholds there.",
-   "tier": 5
-  },
-  {
-   "question": "places-tower-or-skyscraper",
-   "answer": "Euromast",
-   "description": "An observation tower in Rotterdam, designed by Hugh Maaskant and built between 1958 and 1960.",
-   "tier": 5
-  },
-  {
-   "question": "places-museum",
-   "answer": "International Spy Museum",
-   "description": "An independent non-profit history museum documenting the tradecraft and history of espionage.",
-   "tier": 5
-  },
-  {
-   "question": "science-astronaut",
-   "answer": "Pablo Álvarez Fernández",
-   "description": "A Spanish aeronautical engineer and astronaut.",
-   "tier": 5
-  },
-  {
-   "question": "science-mathematician",
-   "answer": "Blagovest Sendov",
-   "description": "A Bulgarian mathematician, diplomat and politician.",
-   "tier": 5
-  },
-  {
-   "question": "science-operating-system",
-   "answer": "NepaLinux",
-   "description": "A Debian and Morphix-based Linux distribution focused on desktop usage in Nepali language computing.",
-   "tier": 5
-  },
-  {
-   "question": "science-technology-company",
-   "answer": "Toon Boom Animation",
-   "description": "A Canadian software company founded in 1994 and based in Montreal, Quebec.",
-   "tier": 5
-  },
-  {
-   "question": "science-phone",
-   "answer": "Siemens S45",
-   "description": "Siemens' first ever GPRS mobile phone, allowing for faster data transmission.",
-   "tier": 5
-  },
-  {
-   "question": "movies-anime-or-manga",
-   "answer": "Iblard Jikan",
-   "description": "A Japanese anime OVA produced by Studio Ghibli.",
-   "tier": 5
-  },
-  {
-   "question": "movies-cartoon-character",
-   "answer": "Jessica Cruz",
-   "description": "A superheroine appearing in American comic books published by DC Comics.",
-   "tier": 5
-  },
-  {
-   "question": "movies-disney-film",
-   "answer": "Roving Mars",
-   "description": "A 2006 American IMAX documentary film about the development, launch, and operation of the Mars Exploration Rovers.",
-   "tier": 5
-  },
-  {
-   "question": "movies-harry-potter-character",
-   "answer": "Tobias Snape",
-   "description": "The father of Severus Snape in the Harry Potter series.",
-   "tier": 5,
-   "note": "no article of its own: it redirects to the article on Severus Snape"
-  },
-  {
-   "question": "movies-game-show",
-   "answer": "Hundred to One",
-   "description": "A team-based game show on Russian television, analogous to the American game Family Feud.",
-   "tier": 5
-  },
-  {
-   "question": "music-opera-or-musical",
-   "answer": "Il Guarany",
-   "description": "An opera ballo composed by Antônio Carlos Gomes, based on the novel O Guarani by José de Alencar.",
-   "tier": 5
-  },
-  {
-   "question": "music-festival",
-   "answer": "Empty Hills",
-   "description": "A non-commercial open-air alternative arts and music festival in Russia.",
-   "tier": 5
-  },
-  {
-   "question": "music-michael-jackson-song",
-   "answer": "Price of Fame",
-   "description": "A Michael Jackson song, once planned as the theme of a Pepsi commercial, released on Bad 25.",
-   "tier": 5
-  },
-  {
-   "question": "music-queen-song",
-   "answer": "Khashoggi's Ship",
-   "description": "A song on Queen's 1989 album The Miracle.",
-   "tier": 5,
-   "note": "no article of its own: it redirects to the article on the album The Miracle"
-  },
-  {
-   "question": "sports-cricketer",
-   "answer": "Stan McCabe",
-   "description": "An Australian cricketer who played 39 Test matches for Australia from 1930 to 1938.",
-   "tier": 5
-  },
-  {
-   "question": "sports-baseball-player",
-   "answer": "Earl Weaver",
-   "description": "An American professional baseball manager, author, and television color commentator.",
-   "tier": 5
-  },
-  {
-   "question": "sports-boxer",
-   "answer": "Tom Cribb",
-   "description": "An English bare-knuckle boxer of the 19th century.",
-   "tier": 5
-  },
-  {
-   "question": "sports-golfer",
-   "answer": "Vincent Gauthier-Manuel",
-   "description": "A French alpine skier and Paralympic athlete.",
-   "tier": 5
-  },
-  {
-   "question": "sports-ice-hockey-player",
-   "answer": "Johnny Gottselig",
-   "description": "A professional ice hockey left winger who played 16 seasons for the Chicago Black Hawks (1928 to 1945).",
-   "tier": 5
-  },
-  {
-   "question": "transport-motorcycle-brand",
-   "answer": "EMC Motorcycles",
-   "description": "A British motorcycle manufacturer.",
-   "tier": 5
-  },
-  {
-   "question": "transport-railway-station",
-   "answer": "Orekhovo",
-   "description": "A Moscow Metro station on the Zamoskvoretskaya Line in Orekhovo-Borisovo Severnoye District.",
-   "tier": 5
-  },
-  {
-   "question": "transport-spacecraft",
-   "answer": "SAOCOM",
-   "description": "An Earth observation satellite constellation of Argentina's space agency CONAE.",
-   "tier": 5
-  },
-  {
-   "question": "misc-religion",
-   "answer": "Matrixism",
-   "description": "A purported religion inspired by the Matrix film series, conceived in 2004.",
-   "tier": 5
-  },
-  {
-   "question": "misc-holiday",
-   "answer": "May 3rd Constitution Day",
-   "description": "A Polish national holiday celebrating the Constitution of 3 May 1791, the first modern constitution in Europe.",
-   "tier": 5
-  },
-  {
-   "question": "misc-fashion-brand",
-   "answer": "J.Crew",
-   "description": "An American multi-brand, multi-channel, specialty retailer.",
-   "tier": 5
-  },
-  {
-   "question": "misc-dance",
-   "answer": "Calabrian tarantella",
-   "description": "A generic term to include different musical-dancing expressions spread in Calabrian peninsula.",
-   "tier": 5
-  },
-  {
-   "question": "animals-bird-of-prey",
-   "answer": "Rote Boobook",
-   "description": "A species of owl in the family Strigidae.",
-   "tier": 5
-  },
-  {
-   "question": "animals-tree",
-   "answer": "snag",
-   "description": "A standing dead or dying tree, often missing a top or most of the smaller branches.",
+   "question": "animals-dog-breed",
+   "answer": "Sertanejo Dog",
+   "description": "A regional dog landrace native to northeastern Brazil, traditionally used for hunting and cattle work.",
    "tier": 5
   },
   {
@@ -801,282 +50,33 @@
    "tier": 5
   },
   {
+   "question": "animals-fish",
+   "answer": "Moluccan cardinalfish",
+   "description": "A species of marine ray-finned fish belonging to the family Apogonidae, the cardinalfishes.",
+   "tier": 5
+  },
+  {
    "question": "animals-gemstone",
    "answer": "trapiche crystal",
    "description": "A rare variety of emerald with a six-arm radial pattern of black spokes.",
    "tier": 5
   },
   {
-   "question": "food-sauce",
-   "answer": "Bull's-Eye Barbecue Sauce",
-   "description": "A barbecue sauce created and distributed by Kraft Heinz in the United States and Canada.",
+   "question": "animals-horse-breed",
+   "answer": "Merlerault horse",
+   "description": "A formerly common breed of horse that originated in the canton of Le Merlerault.",
    "tier": 5
   },
   {
-   "question": "food-beer-brand",
-   "answer": "Heineken Tarwebok",
-   "description": "A bock beer produced by the Dutch brewing company Heineken.",
+   "question": "animals-insect",
+   "answer": "Glorious Scarab",
+   "description": "Chrysina gloriosa is a species of scarab whose common names are glorious beetle and glorious scarab.",
    "tier": 5
   },
   {
-   "question": "food-tea",
-   "answer": "brown rice green tea",
-   "description": "A green tea blended with roasted brown rice.",
-   "tier": 5
-  },
-  {
-   "question": "food-indian-dish",
-   "answer": "Rava idli",
-   "description": "A variation of the South Indian breakfast dish idli, made with rava (semolina).",
-   "tier": 5
-  },
-  {
-   "question": "food-japanese-dish",
-   "answer": "Yosenabe",
-   "description": "A Japanese hot pot dish (a kind of nabemono).",
-   "tier": 5,
-   "note": "no article of its own: it redirects to the article on nabemono, Japanese hot pot dishes"
-  },
-  {
-   "question": "games-rpg",
-   "answer": "Drakkhen",
-   "description": "A 1989 action role-playing video game developed and published by Infogrames for the Amiga and Atari ST.",
-   "tier": 5
-  },
-  {
-   "question": "games-fps",
-   "answer": "Adrift",
-   "description": "A first-person adventure video game developed by Three One Zero and published by 505 Games.",
-   "tier": 5
-  },
-  {
-   "question": "games-fighting",
-   "answer": "Mace: The Dark Age",
-   "description": "A 1997 fighting video game developed and published by Atari Games for arcades, with a port.",
-   "tier": 5
-  },
-  {
-   "question": "games-mobile",
-   "answer": "Arena Breakout",
-   "description": "A first-person extraction shooter video game developed by Tencent Games Morefun Studios.",
-   "tier": 5
-  },
-  {
-   "question": "history-pope",
-   "answer": "Sylvester III",
-   "description": "Bishop of Rome and ruler of the Papal States from 20 January to 10 March 1045.",
-   "tier": 5
-  },
-  {
-   "question": "history-empire",
-   "answer": "Chola Empire",
-   "description": "A medieval empire based in southern India, often called the Imperial Cholas.",
-   "tier": 5
-  },
-  {
-   "question": "history-treaty",
-   "answer": "Geneva Convention on Road Traffic",
-   "description": "An international treaty promoting the development and safety of international road traffic.",
-   "tier": 5
-  },
-  {
-   "question": "history-revolution",
-   "answer": "Cry of Asencio",
-   "description": "An 1811 pronunciamiento that took place at the Banda Oriental against the Spanish rule in Montevideo.",
-   "tier": 5
-  },
-  {
-   "question": "history-ethnic-group",
-   "answer": "Gullah",
-   "description": "An African American ethnic group of the coastal U.S. South, from North Carolina to Florida.",
-   "tier": 5
-  },
-  {
-   "question": "places-sea",
-   "answer": "Makadi Bay",
-   "description": "A resort town in Egypt, about 30 km south of Hurghada.",
-   "tier": 5
-  },
-  {
-   "question": "places-theme-park",
-   "answer": "Cypress Gardens",
-   "description": "A botanical garden and theme park near Winter Haven, Florida that operated from 1936 to 2009.",
-   "tier": 5
-  },
-  {
-   "question": "places-cathedral",
-   "answer": "Terrassa Cathedral",
-   "description": "A Roman Catholic church located at the plaça Vella of Terrassa.",
-   "tier": 5
-  },
-  {
-   "question": "places-palace",
-   "answer": "Ostrogski Palace",
-   "description": "A fortified mansion in the city center of Warsaw, Poland, on Tamka Street.",
-   "tier": 5
-  },
-  {
-   "question": "places-street",
-   "answer": "Copley Square",
-   "description": "A public square in Boston's Back Bay neighborhood.",
-   "tier": 5
-  },
-  {
-   "question": "science-chemical-element",
-   "answer": "tennessine",
-   "description": "A synthetic element; it has symbol Ts and atomic number 117.",
-   "tier": 5
-  },
-  {
-   "question": "science-moon",
-   "answer": "Earhart",
-   "description": "A propeller moonlet of Saturn, first seen by the Cassini spacecraft in 2009.",
-   "tier": 5
-  },
-  {
-   "question": "science-physicist",
-   "answer": "Janna Levin",
-   "description": "An American theoretical cosmologist and a professor of physics and astronomy at Barnard College.",
-   "tier": 5
-  },
-  {
-   "question": "science-application",
-   "answer": "HexChat",
-   "description": "An Internet Relay Chat client, a continuation of XChat.",
-   "tier": 5,
-   "note": "no article of its own: it redirects to the article on XChat"
-  },
-  {
-   "question": "movies-animated-film",
-   "answer": "Rainbow Brite and the Star Stealer",
-   "description": "A 1985 American animated fantasy film directed by Bernard Deyriès and Kimio Yabuki.",
-   "tier": 5
-  },
-  {
-   "question": "movies-horror-film",
-   "answer": "The Manitou",
-   "description": "A 1978 American supernatural horror film produced and directed by William Girdler, and starring Tony Curtis.",
-   "tier": 5
-  },
-  {
-   "question": "movies-sitcom",
-   "answer": "Welcome Back, Kotter",
-   "description": "An American sitcom starring Gabe Kaplan as a high-school teacher.",
-   "tier": 5
-  },
-  {
-   "question": "movies-animated-series",
-   "answer": "The Mysteries of Alfred Hedgehog",
-   "description": "A children's animated television series created by Mary Mackay-Smith and Merilyn Read and produced by Gaumont Alphanim.",
-   "tier": 5
-  },
-  {
-   "question": "movies-got-character",
-   "answer": "Gwayne Hightower",
-   "description": "A fictional character in George R. R. Martin's A Song of Ice and Fire series.",
-   "tier": 5
-  },
-  {
-   "question": "music-genre",
-   "answer": "Noha",
-   "description": "An elegy about the martyrdom of Husayn ibn Ali and his family and companions in the Battle of Karbala.",
-   "tier": 5
-  },
-  {
-   "question": "music-rapper",
-   "answer": "Sister Souljah",
-   "description": "An American author, activist, rapper, and film producer.",
-   "tier": 5
-  },
-  {
-   "question": "music-vocal-group",
-   "answer": "Dolly Dots",
-   "description": "A Dutch pop girl band that formed in 1979.",
-   "tier": 5
-  },
-  {
-   "question": "music-guitarist",
-   "answer": "Will Sergeant",
-   "description": "An English guitarist, best known for being a member of Echo & the Bunnymen.",
-   "tier": 5
-  },
-  {
-   "question": "music-abba-song",
-   "answer": "When You Danced with Me",
-   "description": "A song on ABBA's 2021 album Voyage.",
-   "tier": 5,
-   "note": "no article of its own: it redirects to the article on the album Voyage"
-  },
-  {
-   "question": "sports-american-football-player",
-   "answer": "Darren Sproles",
-   "description": "An American professional football executive and former running back.",
-   "tier": 5
-  },
-  {
-   "question": "sports-rugby-player",
-   "answer": "Manie Libbok",
-   "description": "A South African professional rugby union player.",
-   "tier": 5
-  },
-  {
-   "question": "sports-swimmer",
-   "answer": "Dakota Luther",
-   "description": "An American swimmer who competed for the University of Georgia and the University of Texas.",
-   "tier": 5
-  },
-  {
-   "question": "sports-athlete",
-   "answer": "Joanna Wiśniewska",
-   "description": "A discus thrower from Poland.",
-   "tier": 5
-  },
-  {
-   "question": "sports-wrestler",
-   "answer": "Francesco Akira",
-   "description": "An Italian professional wrestler.",
-   "tier": 5
-  },
-  {
-   "question": "transport-rocket",
-   "answer": "CALLISTO",
-   "description": "A reusable VTVL demonstrator propelled by a small 40 kN Japanese LOX-LH2 rocket engine.",
-   "tier": 5
-  },
-  {
-   "question": "transport-metro",
-   "answer": "Meerut Metro",
-   "description": "A rapid transit system, which serves the city of Meerut, Uttar Pradesh, India.",
-   "tier": 5
-  },
-  {
-   "question": "transport-helicopter",
-   "answer": "Rotorcraft XR-11",
-   "description": "An American two-seat lightweight helicopter built in the 1940s.",
-   "tier": 5
-  },
-  {
-   "question": "misc-color",
-   "answer": "capri",
-   "description": "A deep shade of sky blue, halfway between cyan and azure on the colour wheel.",
-   "tier": 5
-  },
-  {
-   "question": "misc-painter",
-   "answer": "Charles Garabed Atamian",
-   "description": "An Ottoman-born French painter of Armenian ethnicity.",
-   "tier": 5
-  },
-  {
-   "question": "misc-publication",
-   "answer": "Zootaxa",
-   "description": "A peer-reviewed scientific mega journal for animal taxonomists.",
-   "tier": 5
-  },
-  {
-   "question": "misc-typeface",
-   "answer": "News Gothic",
-   "description": "A sans-serif typeface designed by Morris Fuller Benton and released in 1908 by his employer American Type Founders.",
+   "question": "animals-legume",
+   "answer": "Leafy prairie clover",
+   "description": "Dalea foliosa, commonly called leafy prairie clover, is a species of flowering plant in the legume family.",
    "tier": 5
   },
   {
@@ -1092,131 +92,9 @@
    "tier": 5
   },
   {
-   "question": "food-shape-or-type",
-   "answer": "Cencioni",
-   "description": "An oval, petal-shaped type of pasta, whose name means \"little rag\" in Italian.",
-   "tier": 5
-  },
-  {
-   "question": "food-apple-variety",
-   "answer": "Knobbed Russet",
-   "description": "A large green and yellow apple with a rough russet and a warty, knobbly surface.",
-   "tier": 5
-  },
-  {
-   "question": "games-playable-character-from",
-   "answer": "Mythra",
-   "description": "Characters from the 2017 action role-playing game Xenoblade Chronicles 2, developed by Monolith Soft.",
-   "tier": 5
-  },
-  {
-   "question": "games-officially-released-trading",
-   "answer": "OverPower",
-   "description": "A collectible card game originally produced by Fleer Corporation featuring characters from Marvel Comics.",
-   "tier": 5
-  },
-  {
-   "question": "history-civilization-that-existed",
-   "answer": "Gutian dynasty",
-   "description": "A line of kings originating among the Gutian people, who ruled in Mesopotamia.",
-   "tier": 5
-  },
-  {
-   "question": "history-ancient-egyptian-pharaoh",
-   "answer": "Sewadjkare",
-   "description": "An Egyptian pharaoh of the 13th Dynasty during the early Second Intermediate Period.",
-   "tier": 5
-  },
-  {
-   "question": "miscellaneous-item-commonly-found",
-   "answer": "Matchbook",
-   "description": "A small paperboard folder comprising a matchcover, a quantity of matches, and a coarse striking surface on the exterior.",
-   "tier": 5
-  },
-  {
-   "question": "miscellaneous-item-commonly-found-2",
-   "answer": "Electric eyelash curler",
-   "description": "A heated cosmetic wand used to curl eyelashes.",
-   "tier": 5,
-   "note": "no Wikipedia article; described as in the answer list"
-  },
-  {
-   "question": "movies-actor-who-has",
-   "answer": "Wallace Beery",
-   "description": "A popular American film actor who appeared in a vast number of films from 1914 to 1949.",
-   "tier": 5
-  },
-  {
-   "question": "movies-feature-film-directed",
-   "answer": "Downhill",
-   "description": "A 1927 British silent drama film directed by Alfred Hitchcock.",
-   "tier": 5
-  },
-  {
-   "question": "music-musical-genre-that",
-   "answer": "Kansas City jazz",
-   "description": "A style of jazz that developed in Kansas City, Missouri during the 1920s and 1930s.",
-   "tier": 5
-  },
-  {
-   "question": "music-instrument-traditionally-classified",
-   "answer": "Sipsi",
-   "description": "A clarinet-like, single-reed instrument used mainly in folk music and native to the Aegean region of Turkey.",
-   "tier": 5
-  },
-  {
-   "question": "places-active-volcano",
-   "answer": "Langila",
-   "description": "One of the most active volcanoes of New Britain, Papua New Guinea.",
-   "tier": 5
-  },
-  {
-   "question": "places-river-that-empties",
-   "answer": "Mullica River",
-   "description": "A 50.6-mile-long river in southern New Jersey in the United States.",
-   "tier": 5
-  },
-  {
-   "question": "science-constellation-recognized-by",
-   "answer": "Pyxis",
-   "description": "A small and faint constellation in the southern sky.",
-   "tier": 5
-  },
-  {
-   "question": "science-programming-language-that",
-   "answer": "Verilog",
-   "description": "A hardware description language used to model electronic systems.",
-   "tier": 5
-  },
-  {
-   "question": "sports-national-football-team",
-   "answer": "Togo",
-   "description": "The national football team of Togo, which made its World Cup debut in 2006.",
-   "tier": 5
-  },
-  {
-   "question": "sports-position-played-in",
-   "answer": "Centravanti di manovra",
-   "description": "An Italian tactical term for a playmaking centre forward.",
-   "tier": 5,
-   "note": "no Wikipedia article; described as in the answer list"
-  },
-  {
-   "question": "transport-international-commercial-airline",
-   "answer": "Tunisair",
-   "description": "The national airline of Tunisia.",
-   "tier": 5
-  },
-  {
-   "question": "transport-class-of-naval",
-   "answer": "Floating battery",
-   "description": "A kind of armed watercraft, often improvised or experimental, with heavy armament but few other qualities of a warship.",
-   "tier": 5
-  },
-  {
-   "question": "animals-parrot",
-   "answer": "Reischek's Parakeet",
-   "description": "Reischek's kakariki, also known as Reischek's parakeet, is a small green parrot found only on Antipodes Island in New Zealand's subantarctic islands.",
+   "question": "animals-mammal",
+   "answer": "Anoura aequatoris",
+   "description": "A species of microbat that lives in South America in the countries of Bolivia, Colombia, Ecuador, and Peru.",
    "tier": 5
   },
   {
@@ -1226,915 +104,57 @@
    "tier": 5
   },
   {
-   "question": "animals-rodent",
-   "answer": "Yungas Hocicudo",
-   "description": "The Yungas hocicudo, also called the ravine hocicudo, is a rodent species from South America.",
-   "tier": 5
-  },
-  {
-   "question": "animals-whale-dolphin",
-   "answer": "Tamanend's bottlenose dolphin",
-   "description": "Tamanend's bottlenose dolphin is a species of bottlenose dolphin that inhabits coastal waters in the eastern United States.",
-   "tier": 5
-  },
-  {
-   "question": "animals-cattle-breed",
-   "answer": "Slovenian Cika Cattle",
-   "description": "Cika cattle is an autochthonous breed of cattle, originating in Slovenia.",
-   "tier": 5
-  },
-  {
-   "question": "food-chinese-dish",
-   "answer": "mala xiang guo",
-   "description": "Mala xiang guo, roughly translated as \"spicy stir fry hot pot\", is a Chinese dish prepared by stir-frying.",
-   "tier": 5
-  },
-  {
-   "question": "food-italian-dish",
-   "answer": "Brutti e buoni",
-   "description": "Brutti ma buoni is a type of hazelnut or almond-flavoured biscuit produced in Prato, Tuscany, and many other cities.",
-   "tier": 5
-  },
-  {
-   "question": "food-cake",
-   "answer": "dirt cake",
-   "description": "Dirt cake, also called dirt and worms, is an American cake made from crushed cookies and pudding that looks like soil.",
-   "tier": 5
-  },
-  {
-   "question": "food-cookie",
-   "answer": "Caycay",
-   "description": "Caycay is a Filipino crunchy layered cookie coated in syrup or honey and rolled in coarsely ground toasted peanuts.",
-   "tier": 5
-  },
-  {
-   "question": "history-greek-myth",
-   "answer": "Axioche",
-   "description": "Axioche is a woman or otherwise a nymph in Greek mythology.",
-   "tier": 5
-  },
-  {
-   "question": "history-ancient-city",
-   "answer": "Pheia",
-   "description": "Pheia or Phea was a city of ancient Elis in the Pisatis, situated upon the isthmus connecting the promontory Ichthys with the mainland.",
-   "tier": 5
-  },
-  {
-   "question": "history-military-leader",
-   "answer": "Publius Valerius Comazon",
-   "description": "Publius Valerius Eutychianus Comazon was a Roman general and ally of emperor Elagabalus.",
-   "tier": 5
-  },
-  {
-   "question": "history-pirate",
-   "answer": "Guynemer of Boulogne",
-   "description": "Guynemer was a Boulognese pirate who played a role in the First Crusade.",
-   "tier": 5
-  },
-  {
-   "question": "history-samurai",
-   "answer": "Kita Narikatsu",
-   "description": "Kita Narikatsu was a brother of the famous Mōri Motonari and son of Mōri Hiromoto.",
-   "tier": 5
-  },
-  {
-   "question": "places-mountain-range",
-   "answer": "Growler Mountains",
-   "description": "The Growler Mountains is a 23-mile, long north-south trending mountain range of far western Pima County, Arizona that lies 12 miles west of Ajo, Arizona.",
-   "tier": 5
-  },
-  {
-   "question": "places-peninsula",
-   "answer": "Condor Peninsula",
-   "description": "Condor Peninsula is a mountainous, ice-covered peninsula on the east coast of Palmer Land, Antarctica.",
-   "tier": 5
-  },
-  {
-   "question": "places-strait",
-   "answer": "Ernest Sound",
-   "description": "Ernest Sound is a strait in Southeast Alaska that separates Wrangell and Etolin Islands from the mainland.",
-   "tier": 5
-  },
-  {
-   "question": "places-statue",
-   "answer": "Capuan Venus",
-   "description": "The Venus of Capua is a Roman sculpture made during the reign of Hadrian.",
-   "tier": 5
-  },
-  {
-   "question": "places-zoo",
-   "answer": "Tierpark Cottbus",
-   "description": "The Cottbus Zoo is a zoo in the town Cottbus in the Brandenburg region of Germany.",
-   "tier": 5
-  },
-  {
-   "question": "food-salad",
-   "answer": "Kuluban",
-   "description": "Kuluban is a traditional salad of Central Java.",
-   "tier": 5
-  },
-  {
-   "question": "games-racing",
-   "answer": "MotoGP '08",
-   "description": "MotoGP 08 is a motorcycle racing video game.",
-   "tier": 5
-  },
-  {
-   "question": "games-strategy",
-   "answer": "Pokémon Champions",
-   "description": "Pokémon Champions is a strategy video game developed by The Pokémon Works and published by Nintendo and The Pokémon Company.",
-   "tier": 5
-  },
-  {
-   "question": "games-platformer",
-   "answer": "Clockwork Knight",
-   "description": "Clockwork Knight is a 1994 platform game developed and published by Sega for the Sega Saturn.",
-   "tier": 5
-  },
-  {
-   "question": "games-puzzle",
-   "answer": "Kwirk",
-   "description": "Kwirk, known in Japan as Puzzle Boy, is a puzzle video game developed and published by Atlus in Japan in 1989 for the Game Boy.",
-   "tier": 5
-  },
-  {
-   "question": "games-action-adventure",
-   "answer": "SpongeBob's Atlantis SquarePantis",
-   "description": "SpongeBob's Atlantis SquarePantis is a 2007 video game based on the 2007 TV movie of the same name.",
-   "tier": 5
-  },
-  {
-   "question": "science-chemist",
-   "answer": "Alexander Frumkin",
-   "description": "Alexander Naumovich Frumkin was a Soviet Russian electrochemist and a member of the Russian Academy of Sciences.",
-   "tier": 5
-  },
-  {
-   "question": "science-inventor",
-   "answer": "Jeri Ellsworth",
-   "description": "Jeri Janet Ellsworth is an American entrepreneur, computer chip designer and inventor.",
-   "tier": 5
-  },
-  {
-   "question": "science-file-format",
-   "answer": "Progressive Graphics File",
-   "description": "Progressive Graphics File (PGF) is a wavelet-based bitmapped image format that employs lossless and lossy data compression.",
-   "tier": 5
-  },
-  {
-   "question": "science-cryptocurrency",
-   "answer": "MazaCoin",
-   "description": "MazaCoin is a cryptocurrency launched in 2014 by developer Payu Harris.",
-   "tier": 5
-  },
-  {
-   "question": "movies-scifi-film",
-   "answer": "H. G. Wells' The War of the Worlds",
-   "description": "H. G. Wells' The War of the Worlds is a 2005 American independent science fiction action film directed by Timothy Hines.",
-   "tier": 5
-  },
-  {
-   "question": "movies-action-film",
-   "answer": "Megaforce",
-   "description": "Megaforce is a 1982 action film directed by former stuntman Hal Needham.",
-   "tier": 5
-  },
-  {
-   "question": "movies-comedian",
-   "answer": "Gregg Turkington",
-   "description": "Gregg Turkington is an American comedian, entertainer, actor, musician and writer.",
-   "tier": 5
-  },
-  {
-   "question": "movies-crime-series",
-   "answer": "Jett",
-   "description": "Jett is an American action crime drama television series created by Sebastian Gutierrez.",
-   "tier": 5
-  },
-  {
-   "question": "movies-childrens-tv",
-   "answer": "Nå er det nå!",
-   "description": "Nå er det nå! is a Norwegian children's television programme presented by Thomas Numme and Rebekka Karijord.",
-   "tier": 5
-  },
-  {
-   "question": "music-drummer",
-   "answer": "Takashi Matsumoto",
-   "description": "Takashi Matsumoto is a Japanese lyricist and former musician, the drummer of the band Happy End.",
-   "tier": 5
-  },
-  {
-   "question": "music-dj",
-   "answer": "Kryder",
-   "description": "Christopher Simon Knight, better known by his stage name Kryder, is an English DJ and record producer.",
-   "tier": 5
-  },
-  {
-   "question": "music-stones-song",
-   "answer": "2120 South Michigan Avenue",
-   "description": "An original instrumental by the Rolling Stones, recorded for their second EP Five by Five and released in 1964.",
-   "tier": 5
-  },
-  {
-   "question": "music-christmas-song",
-   "answer": "En stjerne skinner i natt",
-   "description": "\"En stjerne skinner i natt\" is a Christmas song written by Eyvind Skeie and Tore W. Aas.",
-   "tier": 5
-  },
-  {
-   "question": "music-national-anthem",
-   "answer": "Song of Five Races Under One Union",
-   "description": "The Song of Five Races Under One Union is a former national anthem of China.",
-   "tier": 5
-  },
-  {
-   "question": "sports-cyclist",
-   "answer": "Jean-Claude Annaert",
-   "description": "Jean-Claude Annaert was a French racing cyclist.",
-   "tier": 5
-  },
-  {
-   "question": "sports-mma-fighter",
-   "answer": "Daniel Rodriguez",
-   "description": "Daniel Rodriguez is an American mixed martial artist who currently competes in the Welterweight division of the Ultimate Fighting Championship.",
-   "tier": 5
-  },
-  {
-   "question": "sports-chess-player",
-   "answer": "Nataša Bojković",
-   "description": "Nataša Bojković is a Serbian chess player, an International Master and a Woman Grandmaster.",
-   "tier": 5
-  },
-  {
-   "question": "sports-gymnast",
-   "answer": "Albert Bachmann",
-   "description": "Albert Bachmann was a Swiss gymnast who competed in the 1936 Summer Olympics.",
-   "tier": 5
-  },
-  {
-   "question": "transport-tank",
-   "answer": "Spähpanzer SP I.C.",
-   "description": "The Spähpanzer SP I.C. was the experimental model of a West German reconnaissance scout light tank with anti-tank components.",
-   "tier": 5
-  },
-  {
-   "question": "transport-tunnel",
-   "answer": "Markusbierg Tunnel",
-   "description": "The Markusbierg tunnels are a pair of parallel tunnels, which form the most easterly section of the A13 motorway through Luxembourg, near the town of Schengen.",
-   "tier": 5
-  },
-  {
-   "question": "transport-fighter-aircraft",
-   "answer": "Martinsyde F.1",
-   "description": "The Martinsyde F.1 was a British two-seat biplane fighter designed and built by Martinsyde Limited, only two prototypes were built.",
-   "tier": 5
-  },
-  {
-   "question": "misc-poet",
-   "answer": "Robert Pinsky",
-   "description": "Robert Pinsky is an American poet, essayist, literary critic, and translator.",
-   "tier": 5
-  },
-  {
-   "question": "misc-architect",
-   "answer": "Dušan Jurkovič",
-   "description": "Dušan Samo Jurkovič was a Slovak architect, furniture designer, artist and ethnographer.",
-   "tier": 5
-  },
-  {
-   "question": "misc-retail-chain",
-   "answer": "Søstrene Grene",
-   "description": "Søstrene Grene is a family-owned Danish multi-category retail chain.",
-   "tier": 5
-  },
-  {
-   "question": "misc-watch-brand",
-   "answer": "Harry Winston, Inc.",
-   "description": "Harry Winston, Inc. is an American luxury jeweler and producer of Swiss timepieces.",
-   "tier": 5
-  },
-  {
-   "question": "animals-butterfly-moth",
-   "answer": "Mallow",
-   "description": "Larentia clavaria, the mallow, is a moth of the family Geometridae.",
-   "tier": 5
-  },
-  {
-   "question": "animals-spider",
-   "answer": "California Trapdoor Spider",
-   "description": "The California trapdoor spider is a species of spider in the family Halonoproctidae.",
-   "tier": 5
-  },
-  {
-   "question": "animals-goat-breed",
-   "answer": "Lariana",
-   "description": "The Lariana or Capra di Livo is an indigenous breed of domestic goat from the province of Como, in Lombardy in northern Italy.",
-   "tier": 5
-  },
-  {
    "question": "animals-mushroom",
    "answer": "Handsome club",
    "description": "The handsome club is a bright yellow-orange, club-shaped fungus.",
    "tier": 5
   },
   {
-   "question": "animals-bat",
-   "answer": "Brock’s Yellow-eared Bat",
-   "description": "Brock's yellow-eared bat is a species of bat in the family Phyllostomidae, the leaf-nosed bats.",
+   "question": "animals-national-park",
+   "answer": "Baroiyadhala National Park",
+   "description": "An IUCN Category II national park and nature reserve in Bangladesh.",
    "tier": 5
   },
   {
-   "question": "animals-wild-cat",
-   "answer": "Barbary lion",
-   "description": "A population of lions that lived in North Africa and is now extinct in the wild.",
+   "question": "animals-only-in-australia",
+   "answer": "Striated Grasswren",
+   "description": "The striated grasswren is a small bird of the arid inland of Australia.",
    "tier": 5
   },
   {
-   "question": "animals-owl",
-   "answer": "Santa Marta Screech Owl",
-   "description": "The Santa Marta screech owl is a species of owl in the family Strigidae.",
+   "question": "animals-only-in-china",
+   "answer": "Kwangsi Frog",
+   "description": "Odorrana versabilis is a species of frog in the family Ranidae that is endemic to China.",
    "tier": 5
   },
   {
-   "question": "animals-chicken-breed",
-   "answer": "Belgian d'Everberg",
-   "description": "The Barbu d'Everberg is a Belgian breed of bantam chicken.",
+   "question": "animals-parrot",
+   "answer": "Reischek's Parakeet",
+   "description": "Reischek's kakariki, also known as Reischek's parakeet, is a small green parrot found only on Antipodes Island in New Zealand's subantarctic islands.",
    "tier": 5
   },
   {
-   "question": "animals-sheep-breed",
-   "answer": "St. Croix sheep",
-   "description": "The St Croix is a breed of domestic sheep native to the U.S. Virgin Islands and named for the island of Saint Croix.",
+   "question": "animals-primate",
+   "answer": "Nycticebus hilleri",
+   "description": "A strepsirrhine primate and a species of slow loris that is native to Sumatra.",
    "tier": 5
   },
   {
-   "question": "food-mexican-dish",
-   "answer": "Huevos a la mexicana",
-   "description": "Huevos a la mexicana is a dish in Mexican cuisine.",
+   "question": "animals-reptile",
+   "answer": "Plestiodon leucostictus",
+   "description": "The Chinese blue-tailed skink, a species of skink endemic to Taiwan.",
    "tier": 5
   },
   {
-   "question": "food-french-dish",
-   "answer": "Awara broth",
-   "description": "Awara broth is a Guianan Creole stew from French Guiana, made with the pulp of the fruit of the awara palm.",
+   "question": "animals-rodent",
+   "answer": "Yungas Hocicudo",
+   "description": "The Yungas hocicudo, also called the ravine hocicudo, is a rodent species from South America.",
    "tier": 5
   },
   {
-   "question": "food-thai-dish",
-   "answer": "Khanom tom",
-   "description": "Khanom tom and khanom kho are closely related traditional Thai desserts.",
-   "tier": 5
-  },
-  {
-   "question": "food-spanish-dish",
-   "answer": "Guiso",
-   "description": "Guiso is a Spanish meat dish prepared by roasting or frying combined with braising.",
-   "tier": 5
-  },
-  {
-   "question": "food-greek-dish",
-   "answer": "Bouyiourdi",
-   "description": "Bouyiourdi or bouyourdi is a Greek meze.",
-   "tier": 5
-  },
-  {
-   "question": "food-turkish-dish",
-   "answer": "Glasswort salad",
-   "description": "Glasswort salad or samphire salad is a salad in Turkish cuisine.",
-   "tier": 5
-  },
-  {
-   "question": "food-german-dish",
-   "answer": "Pfefferpotthast",
-   "description": "Pfefferpotthast is a traditional German stew.",
-   "tier": 5
-  },
-  {
-   "question": "food-sausage",
-   "answer": "Ryynimakkara",
-   "description": "Ryynimakkara is a type of sausage in Finnish cuisine containing groats.",
-   "tier": 5
-  },
-  {
-   "question": "food-breakfast-cereal",
-   "answer": "Kaboom",
-   "description": "A sweetened corn and oat breakfast cereal made by General Mills.",
-   "tier": 5
-  },
-  {
-   "question": "food-noodle-dish",
-   "answer": "Caluk noodles",
-   "description": "Mi caluk is a traditional noodle dish from Aceh, Indonesia, found in markets and food courts in Pidie Regency.",
-   "tier": 5
-  },
-  {
-   "question": "games-playstation-game",
-   "answer": "Crisis Core: Final Fantasy VII",
-   "description": "A 2007 action role-playing game for the PlayStation Portable, a prequel to Final Fantasy VII that follows the soldier Zack Fair.",
-   "tier": 5
-  },
-  {
-   "question": "games-xbox-game",
-   "answer": "Scarface: The World Is Yours",
-   "description": "Scarface: The World Is Yours is a 2006 action-adventure video game based on the film Scarface, released for the PlayStation 2, Xbox and Windows.",
-   "tier": 5
-  },
-  {
-   "question": "games-sega-game",
-   "answer": "Cyber Police ESWAT",
-   "description": "Cyber Police ESWAT is a 1989 run and gun video game developed and published by Sega for arcades.",
-   "tier": 5
-  },
-  {
-   "question": "games-gameboy-game",
-   "answer": "Cool Spot",
-   "description": "Cool Spot is a 1993 platform game starring Spot, the mascot of the 7 Up soft drink, released for the Game Boy and several other systems.",
-   "tier": 5
-  },
-  {
-   "question": "games-simulation-game",
-   "answer": "Uplink",
-   "description": "Uplink is a 2001 hacking simulation game developed by Introversion Software.",
-   "tier": 5
-  },
-  {
-   "question": "games-sports-video-game",
-   "answer": "All-Star Baseball",
-   "description": "All-Star Baseball is a series of baseball video games that was developed and published by Acclaim Entertainment.",
-   "tier": 5
-  },
-  {
-   "question": "games-horror-game",
-   "answer": "Fear & Hunger",
-   "description": "Fear & Hunger is a 2018 survival horror role-playing video game developed by Miro Haverinen and published by Happy Paintings.",
-   "tier": 5
-  },
-  {
-   "question": "games-switch-game",
-   "answer": "Thimbleweed Park",
-   "description": "Thimbleweed Park is a point-and-click adventure game by Terrible Toybox, released for Nintendo Switch and other systems.",
-   "tier": 5
-  },
-  {
-   "question": "games-wii-game",
-   "answer": "Cursed Mountain",
-   "description": "Cursed Mountain is a 2009 video game co-developed for the Wii by Sproing Interactive and Deep Silver Vienna, and published by Deep Silver.",
-   "tier": 5
-  },
-  {
-   "question": "games-snes-game",
-   "answer": "Addams Family Values",
-   "description": "Addams Family Values is a 1995 action-adventure game based on the 1993 film, released for the Super NES and Mega Drive.",
-   "tier": 5
-  },
-  {
-   "question": "history-norse-figure",
-   "answer": "Mökkurkálfi",
-   "description": "A giant made of clay in Norse mythology, built to help the giant Hrungnir in his duel with Thor.",
-   "tier": 5
-  },
-  {
-   "question": "history-roman-god",
-   "answer": "Palatua",
-   "description": "Palatua was a Roman goddess who was provided an official priest or flamen, the Flamen Palatualis.",
-   "tier": 5
-  },
-  {
-   "question": "history-historian",
-   "answer": "Ibn Bibi",
-   "description": "Ibn Bibi was a Persian historiographer and the author of the primary source for the history of the Seljuq Sultanate of Rum during the 13th century.",
-   "tier": 5
-  },
-  {
-   "question": "history-civil-rights-activist",
-   "answer": "Radhabai Subbarayan",
-   "description": "Radhabai Subbarayan was an Indian politician, women's rights activist and social reformer.",
-   "tier": 5
-  },
-  {
-   "question": "history-civil-war-general",
-   "answer": "Alfred Mouton",
-   "description": "Jean-Jacques-Alfred-Alexandre \"Alfred\" Mouton was a Confederate general in the American Civil War.",
-   "tier": 5
-  },
-  {
-   "question": "history-native-american-tribe",
-   "answer": "Tolowa Dee-ni' Nation",
-   "description": "The Tolowa Dee-niʼ Nation, previously known as Smith River Rancheria, is a federally recognized tribe of Tolowa people in Del Norte County, California.",
-   "tier": 5
-  },
-  {
-   "question": "history-military-operation",
-   "answer": "Operation Cockpit",
-   "description": "Operation Cockpit was an Allied attack against the Japanese-held island of Sabang on 19 April 1944.",
-   "tier": 5
-  },
-  {
-   "question": "history-siege",
-   "answer": "Siege of Cannanore",
-   "description": "The siege of Cannanore was a four-month siege in 1507 in which troops of the local ruler, supported by the Zamorin of Calicut, besieged the Portuguese garrison.",
-   "tier": 5
-  },
-  {
-   "question": "history-spy",
-   "answer": "Shabtai Kalmanovich",
-   "description": "Shabtai Kalmanovich was a KGB spy who later became a businessman, concert promoter and basketball sponsor in Russia.",
-   "tier": 5
-  },
-  {
-   "question": "history-revolutionary",
-   "answer": "Matija Gubec",
-   "description": "Matija Gubec, also known as Ambroz Gubec, was a Croatian revolutionary, and a leader of the Croatian–Slovene Peasant Revolt of 1573.",
-   "tier": 5
-  },
-  {
-   "question": "misc-martial-art",
-   "answer": "Sunmudo",
-   "description": "Sunmudo is a Korean Buddhist martial art based on Seon, which was revived during the 1970s and 1980s.",
-   "tier": 5
-  },
-  {
-   "question": "misc-furniture",
-   "answer": "Washstand",
-   "description": "A washstand, or basin stand, is a small table or cabinet, usually on three or four legs, made for holding a wash basin.",
-   "tier": 5
-  },
-  {
-   "question": "misc-shoe",
-   "answer": "Duckbill shoe",
-   "description": "A duckbill shoe, also known as a bearpaw shoe or cow's mouth shoe, was a style of shoe with a broad toe which was fashionable in the 15th and 16th centuries.",
-   "tier": 5
-  },
-  {
-   "question": "misc-fabric",
-   "answer": "Grenadine",
-   "description": "Grenadine is a weave characterised by its light, open, gauze-like feel, and is produced on jacquard looms.",
-   "tier": 5
-  },
-  {
-   "question": "misc-architectural-style",
-   "answer": "Coptic architecture",
-   "description": "Coptic architecture is the architecture of the Coptic Christians, who form the majority of Christians in Egypt.",
-   "tier": 5
-  },
-  {
-   "question": "misc-bank",
-   "answer": "Central Bank of The Gambia",
-   "description": "The Central Bank of The Gambia is the central bank of The Gambia.",
-   "tier": 5
-  },
-  {
-   "question": "misc-political-ideology",
-   "answer": "Ethnocacerism",
-   "description": "The ethnocacerist movement is a Peruvian ethnic nationalist movement based on Indigenous communities that espouses an ideology called ethnocacerism.",
-   "tier": 5
-  },
-  {
-   "question": "misc-clothing-item",
-   "answer": "Izaar",
-   "description": "An izaar, also izar or ʾizār, also known as maʿawaz, futah, wizar, maqtab is a traditional lower garment that is frequently used by men in Somalia, Oman, United Arab Emirates and Yemen.",
-   "tier": 5
-  },
-  {
-   "question": "music-record-label",
-   "answer": "Tommy Boy Records",
-   "description": "Tommy Boy Records is an American independent record label and multimedia brand founded in 1981 by Tom Silverman.",
-   "tier": 5
-  },
-  {
-   "question": "animals-insect",
-   "answer": "Glorious Scarab",
-   "description": "Chrysina gloriosa is a species of scarab whose common names are glorious beetle and glorious scarab.",
-   "tier": 5
-  },
-  {
-   "question": "movies-romcom",
-   "answer": "Picture Perfect",
-   "description": "Picture Perfect is a 1997 American romantic comedy film directed by Glenn Gordon Caron, written by Arleen Sorkin, and starring Jennifer Aniston, Jay Mohr, Kevin Bacon, Illeana Douglas, Olympia Dukakis, and Anne Twomey.",
-   "tier": 5
-  },
-  {
-   "question": "movies-fantasy-film",
-   "answer": "Harry and the Hendersons",
-   "description": "Harry and the Hendersons is a 1987 American fantasy comedy film directed by William Dear and starring John Lithgow.",
-   "tier": 5
-  },
-  {
-   "question": "movies-war-film",
-   "answer": "The Forty-First",
-   "description": "The Forty-First is a 1956 Soviet war romance film based on the eponymous novel by Boris Lavrenyov.",
-   "tier": 5
-  },
-  {
-   "question": "movies-western-film",
-   "answer": "The Stalking Moon",
-   "description": "The Stalking Moon is a 1968 American Western film in Technicolor directed by Robert Mulligan and starring Gregory Peck and Eva Marie Saint.",
-   "tier": 5
-  },
-  {
-   "question": "movies-musical-film",
-   "answer": "Babes in Toyland",
-   "description": "Babes in Toyland is a Laurel and Hardy musical Christmas film released on November 30, 1934.",
-   "tier": 5
-  },
-  {
-   "question": "movies-bollywood-film",
-   "answer": "Jeewan Jyoti",
-   "description": "Jeewan Jyoti is a 1953 Indian Hindi-language romance drama film directed by Mahesh Kaul.",
-   "tier": 5
-  },
-  {
-   "question": "movies-netflix-series",
-   "answer": "Tidying Up with Marie Kondo",
-   "description": "Tidying Up with Marie Kondo is a reality television series developed for Netflix and released on January 1, 2019.",
-   "tier": 5
-  },
-  {
-   "question": "movies-middle-earth-character",
-   "answer": "Háma",
-   "description": "Háma is the doorward of King Théoden's hall in Edoras in The Lord of the Rings.",
-   "tier": 5
-  },
-  {
-   "question": "movies-mcu-character",
-   "answer": "Grant Ward",
-   "description": "Grant Douglas Ward is a fictional character that originated in the Marvel Cinematic Universe before appearing in Marvel Comics.",
-   "tier": 5
-  },
-  {
-   "question": "music-madonna-song",
-   "answer": "Shanti/Ashtangi",
-   "description": "A track on Madonna's 1998 album Ray of Light, sung in Sanskrit over a yoga invocation.",
-   "tier": 5
-  },
-  {
-   "question": "music-elvis-presley-song",
-   "answer": "There Is So Much World to See",
-   "description": "\"There Is So Much World to See\" is a film song by Elvis Presley.",
-   "tier": 5
-  },
-  {
-   "question": "music-david-bowie-song",
-   "answer": "Shadow Man",
-   "description": "\"Shadow Man\" is a song written by the English singer-songwriter David Bowie.",
-   "tier": 5
-  },
-  {
-   "question": "music-led-zeppelin-song",
-   "answer": "Hots On for Nowhere",
-   "description": "A track on Led Zeppelin's 1976 album Presence.",
-   "tier": 5
-  },
-  {
-   "question": "music-pink-floyd-song",
-   "answer": "Two Suns in the Sunset",
-   "description": "\"Two Suns in the Sunset\" is the closing track on Pink Floyd's twelfth studio album The Final Cut, and Roger Waters' final chronological contribution to the band, before leaving in 1985.",
-   "tier": 5
-  },
-  {
-   "question": "music-eminem-song",
-   "answer": "My Mom",
-   "description": "A track on Eminem's 2009 album Relapse.",
-   "tier": 5
-  },
-  {
-   "question": "music-jazz-musician",
-   "answer": "Kyle Eastwood",
-   "description": "Kyle Eastwood is an American jazz bassist, film composer and actor.",
-   "tier": 5
-  },
-  {
-   "question": "music-pianist",
-   "answer": "Enrico Pieranunzi",
-   "description": "Enrico Pieranunzi is an Italian jazz pianist.",
-   "tier": 5
-  },
-  {
-   "question": "music-violinist",
-   "answer": "Giovanni Maria Bononcini",
-   "description": "Giovanni Maria Bononcini was an Italian violinist, theorist, composer, and the father of a musical dynasty.",
-   "tier": 5
-  },
-  {
-   "question": "music-country-singer",
-   "answer": "Slim Dusty",
-   "description": "Slim Dusty, AO MBE was an Australian country music singer-songwriter, guitarist and producer.",
-   "tier": 5
-  },
-  {
-   "question": "places-glacier",
-   "answer": "Iskar Glacier",
-   "description": "Iskar Glacier is a glacier in Livingston Island, South Shetland Islands in Antarctica situated southeast of lower Huron Glacier, west-southwest of Sopot Ice Piedmont, and north of Dobrudzha and Magura Glaciers.",
-   "tier": 5
-  },
-  {
-   "question": "places-cave",
-   "answer": "Sistema Sac Actun",
-   "description": "Sistema Sac Actun is an underwater cave system situated along the Caribbean coast of the Yucatán Peninsula with passages to the north and west of the city of Tulum.",
-   "tier": 5
-  },
-  {
-   "question": "places-dam",
-   "answer": "Imboulou Dam",
-   "description": "The Imboulou Dam is a dam on the Léfini River, on the border between Djoué-Léfini Department and Plateaux Department in the Republic of the Congo, about 300 kilometers north of Brazzaville.",
-   "tier": 5
-  },
-  {
-   "question": "places-lighthouse",
-   "answer": "Grip Lighthouse",
-   "description": "The Grip Lighthouse is located in the Grip archipelago in Kristiansund Municipality in Møre og Romsdal county, Norway.",
-   "tier": 5
-  },
-  {
-   "question": "places-ski-resort",
-   "answer": "Big White",
-   "description": "Big White Ski Resort, simply known as Big White, is a ski resort located 56 km southeast of Kelowna in the Southern Interior of British Columbia.",
-   "tier": 5
-  },
-  {
-   "question": "places-mosque",
-   "answer": "Ebu Beker Mosque",
-   "description": "The Ebu Bekër Mosque, also known as the New Fushë Çela Mosque and sometimes referred to simply as Xhamia e Madhe, is a Sunni mosque in Shkodër City, Shkodër County, Albania.",
-   "tier": 5
-  },
-  {
-   "question": "places-temple",
-   "answer": "Jade Buddha Temple",
-   "description": "The Jade Buddha Temple is a Buddhist temple in Shanghai.",
-   "tier": 5
-  },
-  {
-   "question": "places-beach",
-   "answer": "Kappad",
-   "description": "Kappad is a beach and village near Koyilandy, in the Kozhikode district, Kerala, India.",
-   "tier": 5
-  },
-  {
-   "question": "places-valley-canyon",
-   "answer": "Charyn Canyon",
-   "description": "A canyon along the Charyn River in Kazakhstan, known for its red rock formations.",
-   "tier": 5
-  },
-  {
-   "question": "science-comet",
-   "answer": "66P/du Toit",
-   "description": "A periodic comet of the Solar System, named after its discoverer, Daniel du Toit.",
-   "tier": 5
-  },
-  {
-   "question": "science-muscle",
-   "answer": "Sternalis muscle",
-   "description": "A variable muscle on the front of the chest, lying over the breastbone, that only some people have.",
-   "tier": 5
-  },
-  {
-   "question": "science-theorem",
-   "answer": "Hensel's lemma",
-   "description": "Hensel's lemma is a result in modular arithmetic, named after Kurt Hensel, about lifting simple roots of polynomials modulo a prime.",
-   "tier": 5
-  },
-  {
-   "question": "science-computer-scientist",
-   "answer": "Rosalind Picard",
-   "description": "Rosalind Wright Picard is an American electrical engineer and computer scientist who is the Grover M. Hermann Professor of Health Sciences and Technology at the Massachusetts Institute of Technology.",
-   "tier": 5
-  },
-  {
-   "question": "science-biologist",
-   "answer": "Ana Colovic Lesoska",
-   "description": "Ana Čolović Lešoska is a Macedonian biologist who has campaigned against the construction of dams in the Mavrovo National Park.",
-   "tier": 5
-  },
-  {
-   "question": "science-astronomer",
-   "answer": "Heather Couper",
-   "description": "Heather Anita Couper, was a British astronomer, broadcaster and science populariser.",
-   "tier": 5
-  },
-  {
-   "question": "science-bacterium",
-   "answer": "Paenibacillus",
-   "description": "Paenibacillus is a genus of facultative anaerobic or aerobic, endospore-forming bacteria, originally included within the genus Bacillus, and then reclassified as a separate genus in 1993.",
-   "tier": 5
-  },
-  {
-   "question": "science-observatory",
-   "answer": "Berlin Observatory",
-   "description": "The Berlin Observatory is a German astronomical institution with a series of observatories and related organizations in and around the city of Berlin in Germany, starting from the 18th century.",
-   "tier": 5
-  },
-  {
-   "question": "sports-alpine-skier",
-   "answer": "María Belén Simari Birkner",
-   "description": "María Belén Simari Birkner is a female skier from Argentina.",
-   "tier": 5
-  },
-  {
-   "question": "sports-figure-skater",
-   "answer": "Serafima Sakhanovich",
-   "description": "Serafima \"Sima\" Andreyevna Sakhanovich is a retired Russian figure skater.",
-   "tier": 5
-  },
-  {
-   "question": "sports-snooker-player",
-   "answer": "David John",
-   "description": "David \"Dai\" John is a Welsh former professional snooker player.",
-   "tier": 5
-  },
-  {
-   "question": "sports-darts-player",
-   "answer": "Niels Zonneveld",
-   "description": "Niels Zonneveld is a Dutch professional darts player who competes in Professional Darts Corporation events.",
-   "tier": 5
-  },
-  {
-   "question": "sports-table-tennis-player",
-   "answer": "Gu Yuting",
-   "description": "Gu Yuting is a Chinese table tennis player.",
-   "tier": 5
-  },
-  {
-   "question": "sports-badminton-player",
-   "answer": "Hariamanto Kartono",
-   "description": "Hariamanto Kartono is a retired Chinese Indonesian badminton player.",
-   "tier": 5
-  },
-  {
-   "question": "sports-volleyball-player",
-   "answer": "Avital Selinger",
-   "description": "Avital Haim Selinger is a volleyball coach and former volleyball player.",
-   "tier": 5
-  },
-  {
-   "question": "sports-jockey",
-   "answer": "Johnny Loftus",
-   "description": "John Patrick Loftus was an American thoroughbred horse racing Hall of Fame jockey.",
-   "tier": 5
-  },
-  {
-   "question": "sports-motorcycle-racer",
-   "answer": "Angelo Bergamonti",
-   "description": "Angelo Bergamonti was an Italian Grand Prix motorcycle road racer.",
-   "tier": 5
-  },
-  {
-   "question": "sports-rower",
-   "answer": "Mark Andrews",
-   "description": "Mark David Andrews was a University Boat Race and Great Britain international rower, and distinguished lawyer.",
-   "tier": 5
-  },
-  {
-   "question": "sports-basketball-team",
-   "answer": "KK Sloboda Tuzla",
-   "description": "A men's professional basketball club based in Tuzla, Bosnia and Herzegovina.",
-   "tier": 5
-  },
-  {
-   "question": "transport-bomber",
-   "answer": "Gotha G.II",
-   "description": "A twin-engined German bomber aircraft of the First World War.",
-   "tier": 5
-  },
-  {
-   "question": "transport-aircraft-carrier",
-   "answer": "HNLMS Karel Doorman",
-   "description": "HNLMS Karel Doorman was a Colossus-class aircraft carrier of the Royal Netherlands Navy.",
-   "tier": 5
-  },
-  {
-   "question": "transport-bicycle-brand",
-   "answer": "Koga",
-   "description": "KOGA is a Dutch bicycle manufacturer based in Heerenveen, Netherlands.",
-   "tier": 5
-  },
-  {
-   "question": "transport-race-circuit",
-   "answer": "Balaton Park Circuit",
-   "description": "Balaton Park Circuit is a 4.115 km motor racing circuit located near Balatonfőkajár, Hungary, 85 km southwest of Budapest.",
-   "tier": 5
-  },
-  {
-   "question": "animals-crustacean",
-   "answer": "Sea slater",
-   "description": "A kind of isopod crustacean, commonly known as the sea slater, that lives on rocky seashores.",
-   "tier": 5
-  },
-  {
-   "question": "animals-duck-goose-swan",
-   "answer": "Black Scoter",
-   "description": "The black scoter or American scoter is a large sea duck, 43 to 49 cm in length.",
-   "tier": 5
-  },
-  {
-   "question": "animals-pig-breed",
-   "answer": "Minnesota Miniature",
-   "description": "The Minnesota Miniature is an extinct American breed of miniature pig.",
-   "tier": 5
-  },
-  {
-   "question": "animals-rabbit-breed",
-   "answer": "Giant Chinchilla",
-   "description": "A large breed of domestic rabbit with a silvery chinchilla-type coat.",
+   "question": "animals-shark-species",
+   "answer": "Shortbelly catshark",
+   "description": "A shark of the family Pentanchidae, the deepwater catsharks.",
    "tier": 5
   },
   {
@@ -2144,57 +164,21 @@
    "tier": 5
   },
   {
-   "question": "animals-mollusc",
-   "answer": "Copse Snail",
-   "description": "Arianta arbustorum, sometimes known as the copse snail, is a medium-sized species of pulmonate land snail in the family Helicidae.",
+   "question": "animals-spider",
+   "answer": "California Trapdoor Spider",
+   "description": "The California trapdoor spider is a species of spider in the family Halonoproctidae.",
    "tier": 5
   },
   {
-   "question": "animals-cactus",
-   "answer": "Los Cabos nipple cactus",
-   "description": "Cochemiea armillata is an uncommon species of cactus in the genus Cochemiea commonly known as the Los Cabos nipple cactus.",
+   "question": "animals-tree",
+   "answer": "snag",
+   "description": "A standing dead or dying tree, often missing a top or most of the smaller branches.",
    "tier": 5
   },
   {
-   "question": "animals-palm",
-   "answer": "Kumaon Fan Palm",
-   "description": "Trachycarpus takil, the Kumaon palm, is a fan palm that is endemic to the foothills of the Himalaya in southern Asia.",
-   "tier": 5
-  },
-  {
-   "question": "nature-hurricane",
-   "answer": "Typhoon Omar",
-   "description": "Typhoon Omar, named Lusing by PAGASA, was the strongest and costliest typhoon to strike Guam since Typhoon Pamela in 1976.",
-   "tier": 5
-  },
-  {
-   "question": "nature-earthquake",
-   "answer": "226 BC Rhodes earthquake",
-   "description": "The Rhodes earthquake of 226 BC, which affected the island of Rhodes, Greece, is famous for having toppled the large statue known as the Colossus of Rhodes.",
-   "tier": 5
-  },
-  {
-   "question": "food-malaysian-singaporean-dish",
-   "answer": "Yam ring",
-   "description": "Yam ring, also known as yam basket, taro basket or prosperity basket, is a Singaporean dish consisting of a deep-fried ring of mashed taro filled with separately stir-fried ingredients.",
-   "tier": 5
-  },
-  {
-   "question": "food-indonesian-dish",
-   "answer": "Es puter",
-   "description": "Es puter, Es dung dung or Es podeng is a dessert dish from Indonesia similar to ice cream made from coconut milk instead of milk.",
-   "tier": 5
-  },
-  {
-   "question": "food-filipino-dish",
-   "answer": "Ginataang mais",
-   "description": "Ginataang mais is a Filipino sweet corn and rice gruel.",
-   "tier": 5
-  },
-  {
-   "question": "food-british-dish",
-   "answer": "Fat rascal",
-   "description": "A type of cake, similar to a scone or rock cake, closely related to the historical turf cake.",
+   "question": "animals-turtle",
+   "answer": "Chicken Turtle",
+   "description": "Deirochelys is a genus of freshwater turtle in the family Emydidae, the pond and marsh turtles.",
    "tier": 5
   },
   {
@@ -2204,45 +188,135 @@
    "tier": 5
   },
   {
-   "question": "food-russian-dish",
-   "answer": "Nesselrode pudding",
-   "description": "Nesselrode pudding is a French chestnut-based frozen dessert invented in the first half of the 19th century and named after Russian diplomat Karl Nesselrode.",
+   "question": "food-beer-brand",
+   "answer": "Heineken Tarwebok",
+   "description": "A bock beer produced by the Dutch brewing company Heineken.",
    "tier": 5
   },
   {
-   "question": "food-middle-eastern-dish",
-   "answer": "Bourekas",
-   "description": "Bourekas or burekas are a baked turnover in Sephardic Jewish cuisine and Israeli cuisine.",
+   "question": "food-beer-style",
+   "answer": "Strong ale",
+   "description": "Strong ale is a type of ale, usually above 5% abv and often higher, between 7 and 11% abv, which spans a number of beer styles, including old ale, barley wine, and Burton ale.",
    "tier": 5
   },
   {
-   "question": "food-brazilian-dish",
-   "answer": "Pão na chapa",
-   "description": "Pão na chapa is a Brazilian breakfast food that is popular in the state of São Paulo.",
+   "question": "food-bread-type",
+   "answer": "everything bagel",
+   "description": "A type of bagel baked with a mix of toppings.",
    "tier": 5
   },
   {
-   "question": "food-polish-dish",
-   "answer": "Siemieniotka",
-   "description": "Siemieniotka is a Silesian soup made of hemp seed, often eaten at the traditional Christmas Eve meal, Wigilia.",
+   "question": "food-breakfast-cereal",
+   "answer": "Kaboom",
+   "description": "A sweetened corn and oat breakfast cereal made by General Mills.",
    "tier": 5
   },
   {
-   "question": "food-dumpling",
-   "answer": "Toasted ravioli",
-   "description": "Toasted ravioli, colloquially known as T-ravs, is breaded deep-fried ravioli, usually served as an appetizer and also used to consume dipping sauce.",
+   "question": "food-cake",
+   "answer": "dirt cake",
+   "description": "Dirt cake, also called dirt and worms, is an American cake made from crushed cookies and pudding that looks like soil.",
    "tier": 5
   },
   {
-   "question": "food-curry",
-   "answer": "Daab Chingri",
-   "description": "A Bengali prawn curry cooked and served in a green coconut shell.",
+   "question": "food-candy",
+   "answer": "gummy worm",
+   "description": "A type of worm-shaped gummy candy.",
    "tier": 5
   },
   {
-   "question": "food-stew",
-   "answer": "Doro wat",
-   "description": "An Ethiopian and Eritrean chicken stew flavoured with berbere spice and niter kibbeh, traditionally eaten with injera.",
+   "question": "food-cheese-type",
+   "answer": "Government cheese",
+   "description": "Processed cheese given to welfare beneficiaries, food stamp recipients and the elderly in the United States.",
+   "tier": 5
+  },
+  {
+   "question": "food-chinese-dish",
+   "answer": "mala xiang guo",
+   "description": "Mala xiang guo, roughly translated as \"spicy stir fry hot pot\", is a Chinese dish prepared by stir-frying.",
+   "tier": 5
+  },
+  {
+   "question": "food-cocktail",
+   "answer": "Ouzini",
+   "description": "A cocktail invented by the novelist Michael Paraskos as an alternative national drink of Cyprus.",
+   "tier": 5
+  },
+  {
+   "question": "food-cookie",
+   "answer": "Caycay",
+   "description": "Caycay is a Filipino crunchy layered cookie coated in syrup or honey and rolled in coarsely ground toasted peanuts.",
+   "tier": 5
+  },
+  {
+   "question": "food-dessert",
+   "answer": "Pyshka",
+   "description": "A Russian variety of doughnut.",
+   "tier": 5
+  },
+  {
+   "question": "food-french-dish",
+   "answer": "Awara broth",
+   "description": "Awara broth is a Guianan Creole stew from French Guiana, made with the pulp of the fruit of the awara palm.",
+   "tier": 5
+  },
+  {
+   "question": "food-fruit",
+   "answer": "youngberry",
+   "description": "A hybrid of raspberry, blackberry and dewberry, created in the early 20th century in Louisiana.",
+   "tier": 5
+  },
+  {
+   "question": "food-herb-or-spice",
+   "answer": "Montreal steak seasoning",
+   "description": "A spice mix used to flavour steak and grilled meats.",
+   "tier": 5
+  },
+  {
+   "question": "food-indian-dish",
+   "answer": "Rava idli",
+   "description": "A variation of the South Indian breakfast dish idli, made with rava (semolina).",
+   "tier": 5
+  },
+  {
+   "question": "food-italian-dish",
+   "answer": "Brutti e buoni",
+   "description": "Brutti ma buoni is a type of hazelnut or almond-flavoured biscuit produced in Prato, Tuscany, and many other cities.",
+   "tier": 5
+  },
+  {
+   "question": "food-japanese-dish",
+   "answer": "Yosenabe",
+   "description": "A Japanese hot pot dish (a kind of nabemono).",
+   "tier": 5
+  },
+  {
+   "question": "food-mexican-dish",
+   "answer": "Huevos a la mexicana",
+   "description": "Huevos a la mexicana is a dish in Mexican cuisine.",
+   "tier": 5
+  },
+  {
+   "question": "food-noodle-dish",
+   "answer": "Caluk noodles",
+   "description": "Mi caluk is a traditional noodle dish from Aceh, Indonesia, found in markets and food courts in Pidie Regency.",
+   "tier": 5
+  },
+  {
+   "question": "food-pie",
+   "answer": "Pigeon pie",
+   "description": "Pigeon pie is a savoury game pie made of pigeon meat and various other ingredients traditional to French cuisine and present in other European cuisines.",
+   "tier": 5
+  },
+  {
+   "question": "food-restaurant-chain",
+   "answer": "Salad and Go",
+   "description": "An American drive-through restaurant chain that specialized in salads, wraps, and breakfast.",
+   "tier": 5
+  },
+  {
+   "question": "food-restaurant-chain-american",
+   "answer": "Kona Grill",
+   "description": "Kona Grill, Inc. is a casual restaurant company based in Denver, Colorado serving American cuisine, sushi, and cocktails.",
    "tier": 5
   },
   {
@@ -2252,87 +326,207 @@
    "tier": 5
   },
   {
-   "question": "games-playstation-2-game",
-   "answer": "Spartan: Total Warrior",
-   "description": "Spartan: Total Warrior is a 2005 hack and slash game for GameCube, PlayStation 2, and Xbox.",
+   "question": "food-salad",
+   "answer": "Kuluban",
+   "description": "Kuluban is a traditional salad of Central Java.",
    "tier": 5
   },
   {
-   "question": "games-nintendo-64-game",
-   "answer": "WWF War Zone",
-   "description": "WWF War Zone is a professional wrestling video game developed by Iguana West and released by Acclaim Entertainment in 1998 for the PlayStation, Nintendo 64, and Game Boy.",
+   "question": "food-sauce",
+   "answer": "Bull's-Eye Barbecue Sauce",
+   "description": "A barbecue sauce created and distributed by Kraft Heinz in the United States and Canada.",
    "tier": 5
   },
   {
-   "question": "games-nintendo-ds-game",
-   "answer": "Transformers: Dark of the Moon",
-   "description": "Transformers: Dark of the Moon is an action-adventure video game based on the 2011 film of the same name.",
+   "question": "food-shape-or-type",
+   "answer": "Cencioni",
+   "description": "An oval, petal-shaped type of pasta, whose name means \"little rag\" in Italian.",
    "tier": 5
   },
   {
-   "question": "games-game-boy-advance-game",
-   "answer": "Disney's Party",
-   "description": "Disney's Party is a party video game, developed by Neverland for the GameCube and by Jupiter Corporation for the Game Boy Advance.",
+   "question": "food-soft-drink",
+   "answer": "Sun Drop",
+   "description": "A citrus-flavored soft drink produced by Keurig Dr Pepper with a yellowish-green color.",
    "tier": 5
   },
   {
-   "question": "games-gamecube-game",
-   "answer": "Super Monkey Ball Adventure",
-   "description": "Super Monkey Ball Adventure is a 2006 platform video game developed by Traveller's Tales and published by Sega.",
+   "question": "food-soup",
+   "answer": "tonkotsu ramen",
+   "description": "It's just my personal favourite, not a rare soup at all ~WB",
+   "tier": 4
+  },
+  {
+   "question": "food-street-food",
+   "answer": "Shakoy",
+   "description": "Shakoy, also known as lubid-lubid or bicho bicho, is a traditional Filipino deep-fried twisted doughnut.",
    "tier": 5
   },
   {
-   "question": "games-nintendo-3ds-game",
-   "answer": "Monster Hunter Stories",
-   "description": "Monster Hunter Stories is a role-playing video game developed by Capcom and Marvelous and published by Nintendo for the Nintendo 3DS. It is a spinoff title in the Monster Hunter series and features a drastically different.",
+   "question": "food-tea",
+   "answer": "brown rice green tea",
+   "description": "A green tea blended with roasted brown rice.",
    "tier": 5
   },
   {
-   "question": "games-playstation-4-game",
-   "answer": "Star Wars Jedi: Survivor",
-   "description": "Star Wars Jedi: Survivor is a 2023 action-adventure game developed by Respawn Entertainment and published by Electronic Arts.",
+   "question": "food-thai-dish",
+   "answer": "Khanom tom",
+   "description": "Khanom tom and khanom kho are closely related traditional Thai desserts.",
    "tier": 5
   },
   {
-   "question": "games-arcade-game",
-   "answer": "Trojan",
-   "description": "Trojan, released in Japan as Tatakai no Banka, is a 1986 hack and slash video game developed and published by Capcom for arcades; it was released in North America by Romstar.",
+   "question": "food-vegetable",
+   "answer": "Yellow summer squash",
+   "description": "A cultivated variety of Cucurbita pepo grown as a type of summer squash that is usually yellow-colored.",
    "tier": 5
   },
   {
-   "question": "games-final-fantasy-character",
-   "answer": "Faris Scherwiz",
-   "description": "Faris Scherwiz is a character in the Final Fantasy series.",
+   "question": "games-action-adventure",
+   "answer": "SpongeBob's Atlantis SquarePantis",
+   "description": "SpongeBob's Atlantis SquarePantis is a 2007 video game based on the 2007 TV movie of the same name.",
    "tier": 5
   },
   {
-   "question": "games-street-fighter-character",
-   "answer": "Necalli",
-   "description": "A fictional fighter who debuted in the 2016 fighting game Street Fighter V.",
+   "question": "games-board-game",
+   "answer": "Pasang",
+   "description": "A two-player abstract strategy board game from Brunei.",
    "tier": 5
   },
   {
-   "question": "games-atari-2600-game",
-   "answer": "Star Wars: Jedi Arena",
-   "description": "Star Wars: Jedi Arena is a 1983 action video game programmed by Rex Bradford and published by Parker Brothers for the Atari 2600.",
+   "question": "games-card-game",
+   "answer": "Bourré",
+   "description": "A trick-taking gambling card game in the rams family, primarily played in the Acadiana region of Louisiana.",
    "tier": 5
   },
   {
-   "question": "myth-hindu-deity",
-   "answer": "Jaganmata",
-   "description": "Jaganmata, also rendered as Lokamata, is primarily an epithet of the Hindu deity Lakshmi, the supreme goddess of Vaishnavism.",
+   "question": "games-dice-game",
+   "answer": "Rory's Story Cubes",
+   "description": "A storytelling game of nine dice with pictures on their faces, created by Rory O'Connor.",
    "tier": 5
   },
   {
-   "question": "history-biblical-figure",
-   "answer": "Arioch",
-   "description": "Arioch appears in Genesis 14 as the name of the King of Ellasar who participated in the Battle of Siddim.",
+   "question": "games-mario-character",
+   "answer": "Count Bleck",
+   "description": "The villain of the 2007 game Super Paper Mario.",
    "tier": 5
   },
   {
-   "question": "history-admiral",
-   "answer": "Henrik Bjelke",
-   "description": "Henrik Bjelke was a Norwegian-Danish military officer who served as Admiral of the Realm of Denmark-Norway from 1662 to 1679.",
+   "question": "games-mobile",
+   "answer": "Arena Breakout",
+   "description": "A first-person extraction shooter video game developed by Tencent Games Morefun Studios.",
+   "tier": 5
+  },
+  {
+   "question": "games-nintendo-game",
+   "answer": "Battle Clash",
+   "description": "A 1992 light gun shooter video game developed by Intelligent Systems and published by Nintendo.",
+   "tier": 5
+  },
+  {
+   "question": "games-pokemon",
+   "answer": "Passimian",
+   "description": "A Pokémon species introduced in the seventh generation of the franchise (Pokémon Sun and Moon).",
+   "tier": 5
+  },
+  {
+   "question": "games-rpg",
+   "answer": "Drakkhen",
+   "description": "A 1989 action role-playing video game developed and published by Infogrames for the Amiga and Atari ST.",
+   "tier": 5
+  },
+  {
+   "question": "games-toy",
+   "answer": "Tomytronic 3D",
+   "description": "A series of portable, handheld gaming devices released by Tomy.",
+   "tier": 5
+  },
+  {
+   "question": "games-video-game",
+   "answer": "Tactical Ops: Assault on Terror",
+   "description": "A 2002 first-person shooter video game developed by Kamehan Studios and published by Infogrames as a MicroProse title.",
+   "tier": 5
+  },
+  {
+   "question": "games-video-game-company",
+   "answer": "Kronos Digital Entertainment",
+   "description": "An American video game developer, founded by Stan Liu in 1992.",
+   "tier": 5
+  },
+  {
+   "question": "games-video-game-series",
+   "answer": "Trails",
+   "description": "A series of science fantasy role-playing video games by Nihon Falcom.",
+   "tier": 5
+  },
+  {
+   "question": "history-battle",
+   "answer": "Battle of Port Republic",
+   "description": "Fought on 9 June 1862 in Virginia during Stonewall Jackson's Shenandoah Valley campaign of the American Civil War.",
+   "tier": 5
+  },
+  {
+   "question": "history-british-politician",
+   "answer": "Richard Benyon, Baron Benyon",
+   "description": "Richard Henry Ronald Benyon, Baron Benyon is a British politician who has served as Lord Chamberlain of the Household since 4 November 2024.",
+   "tier": 5
+  },
+  {
+   "question": "history-deity",
+   "answer": "Yin Jiao",
+   "description": "A Chinese god of Tai Sui and a character in Fengshen Yanyi.",
+   "tier": 5
+  },
+  {
+   "question": "history-ethnic-group",
+   "answer": "Gullah",
+   "description": "An African American ethnic group of the coastal U.S. South, from North Carolina to Florida.",
+   "tier": 5
+  },
+  {
+   "question": "history-explorer",
+   "answer": "Guy de Larigaudie",
+   "description": "A French writer of Scout novels and travel books, known as \"the legendary Rover\".",
+   "tier": 5
+  },
+  {
+   "question": "history-german-politician",
+   "answer": "Ingrid Arndt-Brauer",
+   "description": "Ingrid Arndt-Brauer is a German politician of the Social Democratic Party who served as a member of the Bundestag from 1999 until 2021.",
+   "tier": 5
+  },
+  {
+   "question": "history-greek-myth",
+   "answer": "Axioche",
+   "description": "Axioche is a woman or otherwise a nymph in Greek mythology.",
+   "tier": 5
+  },
+  {
+   "question": "history-military-leader",
+   "answer": "Publius Valerius Comazon",
+   "description": "Publius Valerius Eutychianus Comazon was a Roman general and ally of emperor Elagabalus.",
+   "tier": 5
+  },
+  {
+   "question": "history-monarch",
+   "answer": "Arnekhamani",
+   "description": "A Nubian king of the Kushite Kingdom in the third century BC.",
+   "tier": 5
+  },
+  {
+   "question": "history-mythical-creature",
+   "answer": "Parandrus",
+   "description": "A legendary reindeer/moose-like creature with chameleon properties.",
+   "tier": 5
+  },
+  {
+   "question": "history-mythical-place",
+   "answer": "Fiddler's Green",
+   "description": "A legendary afterlife for sailors, a place of rest with endless music, dancing and rum.",
+   "tier": 5
+  },
+  {
+   "question": "history-nobel-peace-prize",
+   "answer": "Léon Jouhaux",
+   "description": "Léon Jouhaux was a French trade union leader who received the Nobel Peace Prize in 1951.",
    "tier": 5
   },
   {
@@ -2342,201 +536,189 @@
    "tier": 5
   },
   {
-   "question": "history-shipwreck",
-   "answer": "HMS Lutine",
-   "description": "A frigate that served in the French Navy and the Royal Navy and was wrecked off the Dutch coast in 1799; her bell hangs at Lloyd's of London.",
+   "question": "history-philosopher",
+   "answer": "Grigory Pomerants",
+   "description": "A Russian philosopher and cultural theorist.",
    "tier": 5
   },
   {
-   "question": "history-rebellion",
-   "answer": "Kresna-Razlog uprising",
-   "description": "The Kresna–Razlog uprising, also known as the Kresna uprising, was an anti-Ottoman Bulgarian uprising that took place in Ottoman Macedonia, predominantly in the areas of modern Blagoevgrad Province in Bulgaria in late 1878 and.",
+   "question": "history-president",
+   "answer": "José Madriz",
+   "description": "President of Nicaragua from December 1909 to August 1910.",
    "tier": 5
   },
   {
-   "question": "history-court-case",
-   "answer": "Francovich v Italy",
-   "description": "Francovich v Italy C-6/90 was a decision of the European Court of Justice which established that European Union Member States could be liable to pay compensation to individuals who suffered a loss by reason of the Member.",
+   "question": "history-prime-minister",
+   "answer": "William Hall-Jones",
+   "description": "The 16th prime minister of New Zealand, in office from June to August 1906.",
    "tier": 5
   },
   {
-   "question": "history-coup",
-   "answer": "Operation Galaxia",
-   "description": "Operation Galaxia was the plan which preceded the 23-F attempted coup d'état in Spain.",
+   "question": "history-revolution",
+   "answer": "Cry of Asencio",
+   "description": "An 1811 pronunciamiento that took place at the Banda Oriental against the Spanish rule in Montevideo.",
    "tier": 5
   },
   {
-   "question": "food-coffee-drink",
-   "answer": "Oliang",
-   "description": "Commonly known as Thai iced coffee, a popular Thai beverage.",
+   "question": "history-roman-god",
+   "answer": "Palatua",
+   "description": "Palatua was a Roman goddess who was provided an official priest or flamen, the Flamen Palatualis.",
    "tier": 5
   },
   {
-   "question": "food-street-food",
-   "answer": "Shakoy",
-   "description": "Shakoy, also known as lubid-lubid or bicho bicho, is a traditional Filipino deep-fried twisted doughnut.",
+   "question": "history-saint",
+   "answer": "Colmán of Cloyne",
+   "description": "A monk, founder and patron of Cluain Uama, now Cloyne, County Cork, Ireland.",
    "tier": 5
   },
   {
-   "question": "games-mortal-kombat-character",
-   "answer": "Shujinko",
-   "description": "A fictional warrior of the Mortal Kombat series who first appears as the hero of the Konquest mode of Mortal Kombat: Deception.",
+   "question": "history-treaty",
+   "answer": "Geneva Convention on Road Traffic",
+   "description": "An international treaty promoting the development and safety of international road traffic.",
    "tier": 5
   },
   {
-   "question": "games-mmorpg",
-   "answer": "Tales of Pirates",
-   "description": "A 3D massively multiplayer online role-playing game developed by the Chinese company MOLI and published by IGG, set in a pirate-like world.",
+   "question": "history-us-senator",
+   "answer": "James Smith Jr.",
+   "description": "James Smith Jr. was a newspaper publisher and U.S. Senator from New Jersey.",
    "tier": 5
   },
   {
-   "question": "movies-comedy-film",
-   "answer": "Kick-Ass 2",
-   "description": "A 2013 black comedy superhero film written and directed by Jeff Wadlow, the sequel to Kick-Ass.",
+   "question": "history-war",
+   "answer": "Saudi–Rashidi War",
+   "description": "A conflict between Saudi loyalist forces of the newborn Emirate of Riyadh and the Emirate of Ha'il.",
    "tier": 5
   },
   {
-   "question": "movies-thriller-film",
-   "answer": "Parker",
-   "description": "A 2013 American action thriller film directed by Taylor Hackford and starring Jason Statham.",
+   "question": "misc-bank",
+   "answer": "Central Bank of The Gambia",
+   "description": "The Central Bank of The Gambia is the central bank of The Gambia.",
    "tier": 5
   },
   {
-   "question": "movies-heist-film",
-   "answer": "Traitor's Gate",
-   "description": "Traitor's Gate is a 1964 West German-British co-production of a black-and-white crime film directed by Freddie Francis and starring Albert Lieven, Gary Raymond, Catherine Schell and Klaus Kinski.",
+   "question": "misc-chef",
+   "answer": "Karen Dudley",
+   "description": "Karen Dudley is a South African chef, food writer, and restaurateur.",
    "tier": 5
   },
   {
-   "question": "movies-sports-film",
-   "answer": "Million Dollar Arm",
-   "description": "A 2014 American biographical sports drama film directed by Craig Gillespie and produced by Walt Disney Pictures.",
+   "question": "misc-childrens-writer",
+   "answer": "Posy Simmonds",
+   "description": "Rosemary Elizabeth \"Posy\" Simmonds MBE, FRSL is a British newspaper cartoonist, and writer and illustrator of both children's books and graphic novels.",
    "tier": 5
   },
   {
-   "question": "movies-film-noir",
-   "answer": "I Was a Shoplifter",
-   "description": "I Was a Shoplifter is a 1950 American film noir crime film directed by Charles Lamont and starring Scott Brady and Mona Freeman.",
+   "question": "misc-clothing-item",
+   "answer": "Izaar",
+   "description": "An izaar, also izar or ʾizār, also known as maʿawaz, futah, wizar, maqtab is a traditional lower garment that is frequently used by men in Somalia, Oman, United Arab Emirates and Yemen.",
    "tier": 5
   },
   {
-   "question": "movies-silent-film",
-   "answer": "Le cauchemar",
-   "description": "A Nightmare (Le cauchemar) is a silent trick film made in 1896 and directed by Georges Méliès.",
+   "question": "misc-color",
+   "answer": "capri",
+   "description": "A deep shade of sky blue, halfway between cyan and azure on the colour wheel.",
    "tier": 5
   },
   {
-   "question": "movies-medical-drama",
-   "answer": "The Shift",
-   "description": "The Shift or Dag & nat is a Danish television drama series, which was broadcast on TV 2 from 29 May 2022.",
+   "question": "misc-crime",
+   "answer": "Embracery",
+   "description": "The old crime of trying to bribe or sway a juror.",
    "tier": 5
   },
   {
-   "question": "movies-soap-opera",
-   "answer": "The Restless Years",
-   "description": "An Australian soap opera that followed the lives of several Sydney school-leavers.",
+   "question": "misc-currency",
+   "answer": "Coinye",
+   "description": "A scrypt-based cryptocurrency.",
    "tier": 5
   },
   {
-   "question": "movies-hbo-series",
-   "answer": "I'll Be Gone in the Dark",
-   "description": "An American true crime documentary series about Michelle McNamara's search for the Golden State Killer.",
+   "question": "misc-dance",
+   "answer": "Calabrian tarantella",
+   "description": "A generic term to include different musical-dancing expressions spread in Calabrian peninsula.",
    "tier": 5
   },
   {
-   "question": "movies-british-tv",
-   "answer": "The Million Pound Drop",
-   "description": "The Million Pound Drop is a British television quiz show which was broadcast on Channel 4 in the United Kingdom.",
+   "question": "misc-entrepreneur",
+   "answer": "Evan Williams",
+   "description": "Evan Clark Williams is an American internet entrepreneur.",
    "tier": 5
   },
   {
-   "question": "movies-korean-drama",
-   "answer": "The Bride of Habaek",
-   "description": "The Bride of Habaek is a South Korean television drama spin-off of the 2006 sunjung manhwa Bride of the Water God by Yoon Mi-kyung.",
+   "question": "misc-fashion-brand",
+   "answer": "J.Crew",
+   "description": "An American multi-brand, multi-channel, specialty retailer.",
    "tier": 5
   },
   {
-   "question": "movies-doctor-who-character",
-   "answer": "Harriet Jones",
-   "description": "Harriet Jones is a fictional character played by Penelope Wilton in the long-running British science fiction television series Doctor Who.",
+   "question": "misc-fictional-city",
+   "answer": "Zion",
+   "description": "Zion is a fictional city in The Matrix films.",
    "tier": 5
   },
   {
-   "question": "movies-film-studio",
-   "answer": "Selznick International Pictures",
-   "description": "Selznick International Pictures was a Hollywood motion picture studio created by David O. Selznick in 1935, and dissolved in 1943.",
+   "question": "misc-furniture",
+   "answer": "Washstand",
+   "description": "A washstand, or basin stand, is a small table or cabinet, usually on three or four legs, made for holding a wash basin.",
    "tier": 5
   },
   {
-   "question": "movies-film-composer",
-   "answer": "Joe Kraemer",
-   "description": "Joe Kraemer is an American composer and conductor of film and television scores.",
+   "question": "misc-holiday",
+   "answer": "May 3rd Constitution Day",
+   "description": "A Polish national holiday celebrating the Constitution of 3 May 1791, the first modern constitution in Europe.",
    "tier": 5
   },
   {
-   "question": "music-beyonce-song",
-   "answer": "Find Your Way Back",
-   "description": "\"Find Your Way Back\" is a song by American singer Beyoncé. It is the fourth track on The Lion King: The Gift, Knowles' curated album released through Parkwood Entertainment and Columbia Records alongside her appearance in the.",
+   "question": "misc-language",
+   "answer": "Damakawa",
+   "description": "A moribund Benue–Congo language of northwest Nigeria.",
    "tier": 5
   },
   {
-   "question": "music-elton-john-song",
-   "answer": "Sixty Years On",
-   "description": "A song from Elton John's 1970 self-titled album.",
+   "question": "misc-novel",
+   "answer": "After Dark",
+   "description": "A 2004 novel by Japanese author Haruki Murakami.",
    "tier": 5
   },
   {
-   "question": "music-bob-dylan-song",
-   "answer": "Duquesne Whistle",
-   "description": "\"Duquesne Whistle\" is a song written by Bob Dylan and Grateful Dead lyricist Robert Hunter that appears as the opening track on Dylan's 2012 studio album Tempest.",
+   "question": "misc-occupation",
+   "answer": "aryika",
+   "description": "A female mendicant in Jainism.",
    "tier": 5
   },
   {
-   "question": "music-frank-sinatra-song",
-   "answer": "Oh, How I Miss You Tonight",
-   "description": "\"Oh, How I Miss You Tonight\" is a popular song, published in 1925, written by Benny Davis, Joe Burke, and Mark Fisher.",
+   "question": "misc-painter",
+   "answer": "Charles Garabed Atamian",
+   "description": "An Ottoman-born French painter of Armenian ethnicity.",
    "tier": 5
   },
   {
-   "question": "music-u2-song",
-   "answer": "White as Snow",
-   "description": "\"White as Snow\" is a song by Irish rock band U2 and the ninth track on their 2009 album No Line on the Horizon.",
+   "question": "misc-payment-method",
+   "answer": "Cowrie shells",
+   "description": "Small sea-snail shells used as money across Africa, Asia and the Pacific for thousands of years.",
    "tier": 5
   },
   {
-   "question": "music-bassist",
-   "answer": "Gary Thain",
-   "description": "Gary Mervin Thain was a New Zealand bassist, best known for his work with British rock band Uriah Heep.",
+   "question": "misc-poet",
+   "answer": "Robert Pinsky",
+   "description": "Robert Pinsky is an American poet, essayist, literary critic, and translator.",
    "tier": 5
   },
   {
-   "question": "music-conductor",
-   "answer": "Franz Welser-Möst",
-   "description": "Franz Leopold Maria Möst, known professionally as Franz Welser-Möst, is an Austrian conductor.",
+   "question": "misc-publication",
+   "answer": "Zootaxa",
+   "description": "A peer-reviewed scientific mega journal for animal taxonomists.",
    "tier": 5
   },
   {
-   "question": "music-opera-singer",
-   "answer": "Elvira de Hidalgo",
-   "description": "Elvira Juana Rodríguez Roglán, known professionally as Elvira de Hidalgo, was a prominent Spanish coloratura soprano, who later became a teacher and vocal coach.",
+   "question": "misc-religion",
+   "answer": "Matrixism",
+   "description": "A purported religion inspired by the Matrix film series, conceived in 2004.",
    "tier": 5
   },
   {
-   "question": "music-kpop-act",
-   "answer": "Woohee",
-   "description": "Bae Woo-hee, known professionally as Woohee, is a South Korean singer and actress.",
-   "tier": 5
-  },
-  {
-   "question": "music-chinese-pop-act",
-   "answer": "Crowd Lu",
-   "description": "Crowd Lu Kuang-chung is a Taiwanese singer, songwriter and actor.",
-   "tier": 5
-  },
-  {
-   "question": "misc-writing-system",
-   "answer": "Saurashtra",
-   "description": "The Saurashtra script is an abugida script that is used by Saurashtrians of Tamil Nadu to write the Saurashtra language.",
+   "question": "misc-retail-chain",
+   "answer": "Søstrene Grene",
+   "description": "Søstrene Grene is a family-owned Danish multi-category retail chain.",
    "tier": 5
   },
   {
@@ -2552,9 +734,21 @@
    "tier": 5
   },
   {
-   "question": "misc-shakespeare-character",
-   "answer": "Philostrate",
-   "description": "Philostrate is a fictional character in a number of literary works, including William Shakespeare's A Midsummer Night's Dream.",
+   "question": "misc-university",
+   "answer": "Tor Vergata University of Rome",
+   "description": "A public research university located in Rome, Italy.",
+   "tier": 5
+  },
+  {
+   "question": "misc-watch-brand",
+   "answer": "Harry Winston, Inc.",
+   "description": "Harry Winston, Inc. is an American luxury jeweler and producer of Swiss timepieces.",
+   "tier": 5
+  },
+  {
+   "question": "misc-writer",
+   "answer": "Norman Vincent Peale",
+   "description": "An American Protestant clergyman, and an author best known for popularizing the concept of positive thinking.",
    "tier": 5
   },
   {
@@ -2564,369 +758,135 @@
    "tier": 5
   },
   {
-   "question": "misc-fashion-designer",
-   "answer": "Ottavio Missoni",
-   "description": "Count Ottavio Missoni was an Italian businessman, clothing and resortwear designer, founder of the Italian fashion house Missoni and an Olympic hurdler who competed in the 1948 Summer Olympics.",
+   "question": "miscellaneous-item-commonly-found",
+   "answer": "Matchbook",
+   "description": "A small paperboard folder comprising a matchcover, a quantity of matches, and a coarse striking surface on the exterior.",
    "tier": 5
   },
   {
-   "question": "misc-photographer",
-   "answer": "Gustave Le Gray",
-   "description": "Jean-Baptiste Gustave Le Gray was a French painter, draughtsman, sculptor, print-maker, and photographer.",
+   "question": "miscellaneous-item-commonly-found-2",
+   "answer": "Electric eyelash curler",
+   "description": "A heated cosmetic wand used to curl eyelashes.",
    "tier": 5
   },
   {
-   "question": "misc-chef",
-   "answer": "Karen Dudley",
-   "description": "Karen Dudley is a South African chef, food writer, and restaurateur.",
+   "question": "movies-action-film",
+   "answer": "Megaforce",
+   "description": "Megaforce is a 1982 action film directed by former stuntman Hal Needham.",
    "tier": 5
   },
   {
-   "question": "misc-magician",
-   "answer": "Aref Ghafouri",
-   "description": "Aref Ghafouri is a Turkish-Iranian illusionist who won the Merlin Award.",
+   "question": "movies-actor",
+   "answer": "Dhanush",
+   "description": "An Indian actor, filmmaker, lyricist and playback singer who works mainly in Tamil films.",
    "tier": 5
   },
   {
-   "question": "misc-entrepreneur",
-   "answer": "Evan Williams",
-   "description": "Evan Clark Williams is an American internet entrepreneur.",
+   "question": "movies-animated-film",
+   "answer": "Rainbow Brite and the Star Stealer",
+   "description": "A 1985 American animated fantasy film directed by Bernard Deyriès and Kimio Yabuki.",
    "tier": 5
   },
   {
-   "question": "misc-alloy",
-   "answer": "Megallium",
-   "description": "Megallium is a trademark for an alloy of 60% cobalt, 20% chromium, 5% molybdenum, and traces of other substances.",
+   "question": "movies-animated-series",
+   "answer": "The Mysteries of Alfred Hedgehog",
+   "description": "A children's animated television series created by Mary Mackay-Smith and Merilyn Read and produced by Gaumont Alphanim.",
    "tier": 5
   },
   {
-   "question": "places-archaeological-site",
-   "answer": "Seleucia",
-   "description": "An ancient Greek city on the Mediterranean coast of Pamphylia, in Anatolia, about 15 km northeast of Side.",
+   "question": "movies-anime-or-manga",
+   "answer": "Iblard Jikan",
+   "description": "A Japanese anime OVA produced by Studio Ghibli.",
    "tier": 5
   },
   {
-   "question": "places-theatre-opera-hall",
-   "answer": "Odeon of Amman",
-   "description": "The Odeon is a small 500-seat theatre in Amman, Jordan.",
+   "question": "movies-bollywood-film",
+   "answer": "Jeewan Jyoti",
+   "description": "Jeewan Jyoti is a 1953 Indian Hindi-language romance drama film directed by Mahesh Kaul.",
    "tier": 5
   },
   {
-   "question": "places-shopping-mall",
-   "answer": "Myyrmanni",
-   "description": "Myyrmanni is a shopping center in the Myyrmäki suburb of Vantaa, Finland.",
+   "question": "movies-cartoon-character",
+   "answer": "Jessica Cruz",
+   "description": "A superheroine appearing in American comic books published by DC Comics.",
    "tier": 5
   },
   {
-   "question": "places-monastery",
-   "answer": "Our Lady of Saidnaya Monastery",
-   "description": "Our Lady of Saidnaya Patriarchal Monastery is a monastery of the Greek Orthodox Church of Antioch located in Saidnaya, Syria.",
+   "question": "movies-comedy-film",
+   "answer": "Kick-Ass 2",
+   "description": "A 2013 black comedy superhero film written and directed by Jeff Wadlow, the sequel to Kick-Ass.",
    "tier": 5
   },
   {
-   "question": "places-botanical-garden",
-   "answer": "Central Siberian Botanical Garden",
-   "description": "Central Siberian Botanic Garden is a botanic garden in the south-eastern part of Novosibirsk, Russia.",
+   "question": "movies-disney-film",
+   "answer": "Roving Mars",
+   "description": "A 2006 American IMAX documentary film about the development, launch, and operation of the Mars Exploration Rovers.",
    "tier": 5
   },
   {
-   "question": "places-mountain-pass",
-   "answer": "Paso de Cortés",
-   "description": "Paso de Cortés, officially proposed to be renamed to Paso de los Pueblos Indígenas, is a mountain pass between the Popocatépetl and Iztaccihuatl volcanoes in central Mexico.",
+   "question": "movies-fantasy-film",
+   "answer": "Harry and the Hendersons",
+   "description": "Harry and the Hendersons is a 1987 American fantasy comedy film directed by William Dear and starring John Lithgow.",
    "tier": 5
   },
   {
-   "question": "places-cemetery",
-   "answer": "Ibn Babawayh Cemetery",
-   "description": "Ibn Babawayh cemetery, also spelled as Ebn-e Babviyeh, Ebn-e Babooyeh, is located in Iran in the town of Rey.",
+   "question": "movies-harry-potter-character",
+   "answer": "Tobias Snape",
+   "description": "The father of Severus Snape in the Harry Potter series.",
    "tier": 5
   },
   {
-   "question": "places-library",
-   "answer": "Aozora Bunko",
-   "description": "Aozora Bunko is a Japanese digital library.",
+   "question": "movies-horror-film",
+   "answer": "The Manitou",
+   "description": "A 1978 American supernatural horror film produced and directed by William Girdler, and starring Tony Curtis.",
    "tier": 5
   },
   {
-   "question": "places-prison",
-   "answer": "Klong Prem Central Prison",
-   "description": "Klong Prem Central prison is a maximum security prison in Chatuchak District, Bangkok, Thailand.",
+   "question": "movies-movie",
+   "answer": "The Science of Sleep",
+   "description": "A 2006 surrealistic science fantasy comedy film written and directed by Michel Gondry.",
    "tier": 5
   },
   {
-   "question": "places-city-park",
-   "answer": "Al-Azhar Park",
-   "description": "A public park in Historic Cairo, Egypt.",
+   "question": "movies-musical-film",
+   "answer": "Babes in Toyland",
+   "description": "Babes in Toyland is a Laurel and Hardy musical Christmas film released on November 30, 1934.",
    "tier": 5
   },
   {
-   "question": "places-archipelago",
-   "answer": "Hen and Chicken Islands",
-   "description": "The Hen and Chicken Islands, usually known as the Hen and Chickens, lie to the east of the Northland Peninsula off the coast of northern New Zealand.",
+   "question": "movies-netflix-series",
+   "answer": "Tidying Up with Marie Kondo",
+   "description": "Tidying Up with Marie Kondo is a reality television series developed for Netflix and released on January 1, 2019.",
    "tier": 5
   },
   {
-   "question": "places-cape",
-   "answer": "Rumbolds Point",
-   "description": "Rumbolds Point is a point which marks the east side of the entrance to Doubtful Bay at the southeast end of South Georgia.",
+   "question": "movies-romcom",
+   "answer": "Picture Perfect",
+   "description": "Picture Perfect is a 1997 American romantic comedy film directed by Glenn Gordon Caron, written by Arleen Sorkin, and starring Jennifer Aniston, Jay Mohr, Kevin Bacon, Illeana Douglas, Olympia Dukakis, and Anne Twomey.",
    "tier": 5
   },
   {
-   "question": "science-asteroid",
-   "answer": "609 Fulvia",
-   "description": "609 Fulvia is a minor planet orbiting the Sun.",
+   "question": "movies-scifi-film",
+   "answer": "H. G. Wells' The War of the Worlds",
+   "description": "H. G. Wells' The War of the Worlds is a 2005 American independent science fiction action film directed by Timothy Hines.",
    "tier": 5
   },
   {
-   "question": "science-nebula",
-   "answer": "McNeil's Nebula",
-   "description": "A variable nebula discovered on 23 January 2004 by the amateur astronomer Jay McNeil.",
+   "question": "movies-simpsons-character",
+   "answer": "Señor Spielbergo",
+   "description": "A character in the Simpsons episode \"A Star Is Burns\".",
    "tier": 5
   },
   {
-   "question": "science-economist",
-   "answer": "John Maurice Clark",
-   "description": "John Maurice Clark was an American economist whose work combined the rigor of traditional economic analysis with an \"institutionalist\" attitude.",
+   "question": "movies-sitcom",
+   "answer": "Welcome Back, Kotter",
+   "description": "An American sitcom starring Gabe Kaplan as a high-school teacher.",
    "tier": 5
   },
   {
-   "question": "science-psychologist",
-   "answer": "Albert Moll",
-   "description": "Albert Moll was a neurologist, psychologist, sexologist, and ethicist.",
-   "tier": 5
-  },
-  {
-   "question": "science-hormone",
-   "answer": "Enterogastrone",
-   "description": "An enterogastrone is any hormone secreted by the mucosa of the duodenum in the lower gastrointestinal tract in response to dietary lipids that inhibits the caudal motion of the contents of chyme.",
-   "tier": 5
-  },
-  {
-   "question": "science-phobia",
-   "answer": "Spheksophobia",
-   "description": "The fear of wasps, technically known as spheksophobia, is a relatively common type of specific phobia.",
-   "tier": 5
-  },
-  {
-   "question": "science-web-browser",
-   "answer": "360 Secure Browser",
-   "description": "360 Secure Browser or 360 Safe Browser is a freeware web browser developed by the Qihoo company of Beijing, China.",
-   "tier": 5
-  },
-  {
-   "question": "science-geologist",
-   "answer": "Carlotta Joaquina Maury",
-   "description": "Carlotta Joaquina Maury was a geologist, stratigrapher and paleontologist, specialising in Tertiary mollusks.",
-   "tier": 5
-  },
-  {
-   "question": "science-engineer",
-   "answer": "Thomas Savery",
-   "description": "An English inventor and engineer who patented an early steam-powered water pump in 1698.",
-   "tier": 5
-  },
-  {
-   "question": "sports-sumo-wrestler",
-   "answer": "Oshoma Degi",
-   "description": "Ōshōma Degi is a Mongolian professional sumo wrestler from Töv Province.",
-   "tier": 5
-  },
-  {
-   "question": "sports-skateboarder",
-   "answer": "Dora Varella",
-   "description": "Dora Varella Gallacci Pereira is a Brazilian professional skateboarder.",
-   "tier": 5
-  },
-  {
-   "question": "sports-surfer",
-   "answer": "Malik Joyeux",
-   "description": "Malik Joyeux was an accomplished all-around waterman and a professional Big Wave surfer.",
-   "tier": 5
-  },
-  {
-   "question": "sports-snowboarder",
-   "answer": "Alberto Schiavon",
-   "description": "Alberto Schiavon is an Italian snowboarder.",
-   "tier": 5
-  },
-  {
-   "question": "sports-weightlifter",
-   "answer": "Henri Gance",
-   "description": "Henri Gance was a French weightlifter who won a gold medal at the 1920 Summer Olympics in Antwerp, representing France.",
-   "tier": 5
-  },
-  {
-   "question": "sports-fencer",
-   "answer": "Matthias Behr",
-   "description": "Matthias Behr is a former German foil fencer.",
-   "tier": 5
-  },
-  {
-   "question": "sports-judoka",
-   "answer": "Luiz Onmura",
-   "description": "Luiz Yoshio Onmura was a Brazilian judoka.",
-   "tier": 5
-  },
-  {
-   "question": "sports-mountaineer",
-   "answer": "David F. Breashears",
-   "description": "David Finlay Breashears was an American mountaineer, filmmaker, author and motivational speaker.",
-   "tier": 5
-  },
-  {
-   "question": "sports-league",
-   "answer": "K League",
-   "description": "K League is South Korea's professional football league.",
-   "tier": 5
-  },
-  {
-   "question": "transport-submarine",
-   "answer": "Vesikko",
-   "description": "Vesikko is a submarine, which was launched on 10 May 1933 at the Crichton-Vulcan dock in Turku.",
-   "tier": 5
-  },
-  {
-   "question": "transport-battleship",
-   "answer": "Regina Elena",
-   "description": "Regina Elena was the lead ship of her class of pre-dreadnought battleships built for the Italian Regia Marina.",
-   "tier": 5
-  },
-  {
-   "question": "transport-ocean-liner",
-   "answer": "RMS Empress of Britain",
-   "description": "An ocean liner of the Canadian Pacific Steamship Company, built in Scotland between 1928 and 1931.",
-   "tier": 5
-  },
-  {
-   "question": "transport-cruise-ship",
-   "answer": "Fascination",
-   "description": "Carnival Fascination, originally Fascination, was a Fantasy-class cruise ship built at Helsinki, Finland in 1994.",
-   "tier": 5
-  },
-  {
-   "question": "transport-motorcycle-model",
-   "answer": "Aprilia RS125",
-   "description": "The Aprilia RS125 is a GP derived replica sport production motorcycle.",
-   "tier": 5
-  },
-  {
-   "question": "transport-railway-company",
-   "answer": "White Pass and Yukon Route",
-   "description": "The White Pass and Yukon Route is a Canadian and U.S. Class III 3 ft narrow-gauge railroad linking the port of Skagway, Alaska, with Whitehorse, the capital of Yukon.",
-   "tier": 5
-  },
-  {
-   "question": "transport-defunct-airline",
-   "answer": "Flyr",
-   "description": "Flyr AS was a short-lived Norwegian low-cost airline.",
-   "tier": 5
-  },
-  {
-   "question": "music-bruce-springsteen-song",
-   "answer": "Jesse James",
-   "description": "An 1887 American folk song about the outlaw Jesse James, which Bruce Springsteen recorded on his 2006 album We Shall Overcome: The Seeger Sessions.",
-   "tier": 5
-  },
-  {
-   "question": "music-lady-gaga-song",
-   "answer": "LoveDrug",
-   "description": "A 2025 song by Lady Gaga, released on her album Mayhem.",
-   "tier": 5
-  },
-  {
-   "question": "movies-dragon-ball-character",
-   "answer": "Nail",
-   "description": "A Namekian warrior in the Dragon Ball Z series who fights Frieza's forces on the planet Namek.",
-   "tier": 5
-  },
-  {
-   "question": "movies-one-piece-character",
-   "answer": "Laboon",
-   "description": "A giant whale who lives at the entrance to the Grand Line in the manga and anime One Piece.",
-   "tier": 5
-  },
-  {
-   "question": "movies-fairy-tale",
-   "answer": "Katie Woodencloak",
-   "description": "\"Katie Woodencloak\" or \"Kari Woodengown\" is a Norwegian fairy tale collected by Peter Christen Asbjørnsen and Jørgen Moe in Norske Folkeeventyr.",
-   "tier": 5
-  },
-  {
-   "question": "misc-poem",
-   "answer": "Reamker",
-   "description": "Reamker is a Cambodian epic poem, based on the Sanskrit's Rāmāyana epic.",
-   "tier": 5
-  },
-  {
-   "question": "misc-roller-coaster",
-   "answer": "Tsunami",
-   "description": "Tsunami was a steel roller coaster manufactured by Anton Schwarzkopf and located at the San Marcos National Fair in Mexico.",
-   "tier": 5
-  },
-  {
-   "question": "sports-football-manager",
-   "answer": "Phillip Cocu",
-   "description": "Phillip John-William Cocu is a Dutch professional football manager and former midfielder who was most recently the manager of Vitesse.",
-   "tier": 5
-  },
-  {
-   "question": "transport-aerospace-company",
-   "answer": "Avro Canada",
-   "description": "Avro Canada, officially A. V. Roe Canada Limited, was a Canadian aircraft manufacturing company that existed from 1945 to 1962.",
-   "tier": 5
-  },
-  {
-   "question": "science-medical-specialty",
-   "answer": "Agada",
-   "description": "Agada is one of the eight branches into which ayurveda medicine is traditionally divided.",
-   "tier": 5
-  },
-  {
-   "question": "science-impact-crater",
-   "answer": "Secchi",
-   "description": "Secchi is a small lunar impact crater formation on the northwest edge of Mare Fecunditatis.",
-   "tier": 5
-  },
-  {
-   "question": "science-scientific-instrument",
-   "answer": "Kibble balance",
-   "description": "An electromechanical measuring instrument that weighs a test object very precisely by the electric current and voltage needed to produce a compensating force.",
-   "tier": 5
-  },
-  {
-   "question": "misc-playwright",
-   "answer": "George S. Kaufman",
-   "description": "George Simon Kaufman was an American playwright, theater director and producer, humorist, and drama critic.",
-   "tier": 5
-  },
-  {
-   "question": "movies-screenwriter",
-   "answer": "Larisa Shepitko",
-   "description": "A Soviet film director and screenwriter of Ukrainian origin.",
-   "tier": 5
-  },
-  {
-   "question": "misc-dancer",
-   "answer": "Zohra Sehgal",
-   "description": "An Indian actress, dancer and choreographer.",
-   "tier": 5
-  },
-  {
-   "question": "misc-fashion-model",
-   "answer": "Lee Bo-young",
-   "description": "Lee Bo-young is a South Korean actress, model and beauty pageant titleholder.",
-   "tier": 5
-  },
-  {
-   "question": "misc-cartoonist",
-   "answer": "Tamar Abakelia",
-   "description": "Tamar Abakelia was a Georgian sculptor, theater designer and illustrator.",
-   "tier": 5
-  },
-  {
-   "question": "misc-sculptor",
-   "answer": "Lucie Delarue-Mardrus",
-   "description": "Lucie Delarue-Mardrus was a French journalist, poet, novelist, sculptor, historian and designer.",
+   "question": "movies-star-wars-character",
+   "answer": "Dryden Vos",
+   "description": "A fictional character in the Star Wars franchise, portrayed by Paul Bettany.",
    "tier": 5
   },
   {
@@ -2936,82 +896,1450 @@
    "tier": 5
   },
   {
-   "question": "movies-voice-actor",
-   "answer": "Thom Adcox-Hernandez",
-   "description": "An American actor known for the voices of Felix the Cat in The Twisted Tales of Felix the Cat and Lexington in Gargoyles.",
+   "question": "movies-tv-series",
+   "answer": "Tweenies",
+   "description": "A British live action puppet children's television series created by Will Brenton and Iain Lauchlan.",
    "tier": 5
   },
   {
-   "question": "music-songwriter",
-   "answer": "Denny Laine",
-   "description": "Brian Frederick Hines, known professionally as Denny Laine, was an English musician who co-founded two major rock bands: the Moody Blues and Paul McCartney and Wings.",
+   "question": "music-album",
+   "answer": "Life thru a Lens",
+   "description": "The debut solo album by English singer-songwriter Robbie Williams following his departure from Take That.",
    "tier": 5
   },
   {
-   "question": "music-record-producer",
-   "answer": "Daniel Lanois",
-   "description": "Daniel Roland Lanois is a Canadian record producer and musician.",
+   "question": "music-american-band",
+   "answer": "Jon Spencer Blues Explosion",
+   "description": "The Jon Spencer Blues Explosion was an American three-piece rock band from New York City, formed in 1991.",
    "tier": 5
   },
   {
-   "question": "misc-manga-artist",
-   "answer": "Kan Takahama",
-   "description": "Kan Takahama is a Japanese manga artist born in Amakusa, Kumamoto Prefecture.",
+   "question": "music-beatles-song",
+   "answer": "Etcetera",
+   "description": "An unreleased song Paul McCartney recorded as a demo on 20 August 1968, during a session for The Beatles.",
    "tier": 5
   },
   {
-   "question": "transport-aviator",
-   "answer": "Norman Thagard",
-   "description": "Norman Earl Thagard is an American scientist and former U.S. Marine Corps officer and naval aviator and NASA astronaut.",
+   "question": "music-beyonce-song",
+   "answer": "Find Your Way Back",
+   "description": "\"Find Your Way Back\" is a song by American singer Beyoncé. It is the fourth track on The Lion King: The Gift, Knowles' curated album released through Parkwood Entertainment and Columbia Records alongside her appearance in the.",
    "tier": 5
   },
   {
-   "question": "history-archaeologist",
-   "answer": "Ekrem Akurgal",
-   "description": "Ekrem Akurgal was a Turkish archaeologist.",
+   "question": "music-christmas-song",
+   "answer": "En stjerne skinner i natt",
+   "description": "\"En stjerne skinner i natt\" is a Christmas song written by Eyvind Skeie and Tore W. Aas.",
    "tier": 5
   },
   {
-   "question": "history-diplomat",
-   "answer": "Rabban Bar Sauma",
-   "description": "Rabban Bar Ṣawma, also known as Rabban Çauma, was a Uyghur Christian monk turned diplomat of the Church of the East in China.",
+   "question": "music-composer",
+   "answer": "Jean-Baptiste Faure",
+   "description": "A French operatic baritone and art collector who also composed several classical songs.",
    "tier": 5
   },
   {
-   "question": "places-forest",
-   "answer": "Sambisa Forest",
-   "description": "The Sambisa Forest is a forest in Borno State, northeast Nigeria.",
+   "question": "music-elvis-presley-song",
+   "answer": "There Is So Much World to See",
+   "description": "\"There Is So Much World to See\" is a film song by Elvis Presley.",
    "tier": 5
   },
   {
-   "question": "misc-journalist",
-   "answer": "Hedda Hopper",
-   "description": "An American gossip columnist and actress who wrote about Hollywood.",
+   "question": "music-eminem-song",
+   "answer": "My Mom",
+   "description": "A track on Eminem's 2009 album Relapse.",
    "tier": 5
   },
   {
-   "question": "science-physician",
-   "answer": "Julien Offray de La Mettrie",
-   "description": "A French physician and philosopher, one of the earliest of the French materialists of the Enlightenment.",
+   "question": "music-festival",
+   "answer": "Empty Hills",
+   "description": "A non-commercial open-air alternative arts and music festival in Russia.",
    "tier": 5
   },
   {
-   "question": "science-anthropologist",
-   "answer": "Dorothea Bleek",
-   "description": "Dorothea Frances Bleek was a German–South African anthropologist and philologist known for her research on the Bushmen of Southern Africa.",
+   "question": "music-frank-sinatra-song",
+   "answer": "Oh, How I Miss You Tonight",
+   "description": "\"Oh, How I Miss You Tonight\" is a popular song, published in 1925, written by Benny Davis, Joe Burke, and Mark Fisher.",
    "tier": 5
   },
   {
-   "question": "history-theologian",
-   "answer": "Philip Schaff",
-   "description": "Philip Schaff was a Swiss-born, German-educated Protestant theologian and ecclesiastical historian, who spent most of his adult life living and teaching in the United States.",
+   "question": "music-genre",
+   "answer": "Noha",
+   "description": "An elegy about the martyrdom of Husayn ibn Ali and his family and companions in the Battle of Karbala.",
    "tier": 5
   },
   {
-   "question": "science-linguist",
-   "answer": "Norman Fairclough",
-   "description": "Norman Fairclough is an emeritus professor of linguistics at Lancaster University.",
+   "question": "music-instrument",
+   "answer": "servant bell",
+   "description": "A bell used to call the attention of a servant.",
    "tier": 5
+  },
+  {
+   "question": "music-instrument-traditionally-classified",
+   "answer": "Sipsi",
+   "description": "A clarinet-like, single-reed instrument used mainly in folk music and native to the Aegean region of Turkey.",
+   "tier": 5
+  },
+  {
+   "question": "music-japanese-singer",
+   "answer": "Mikiyo Ohno",
+   "description": "Mikiyo Ōno is a Japanese model, actress and J-pop singer.",
+   "tier": 5
+  },
+  {
+   "question": "music-kanye-west-song",
+   "answer": "Lift Yourself",
+   "description": "\"Lift Yourself\" is a song by the American rapper Kanye West.",
+   "tier": 5
+  },
+  {
+   "question": "music-kpop-act",
+   "answer": "Woohee",
+   "description": "Bae Woo-hee, known professionally as Woohee, is a South Korean singer and actress.",
+   "tier": 5
+  },
+  {
+   "question": "music-lady-gaga-song",
+   "answer": "LoveDrug",
+   "description": "A 2025 song by Lady Gaga, released on her album Mayhem.",
+   "tier": 5
+  },
+  {
+   "question": "music-madonna-song",
+   "answer": "Shanti/Ashtangi",
+   "description": "A track on Madonna's 1998 album Ray of Light, sung in Sanskrit over a yoga invocation.",
+   "tier": 5
+  },
+  {
+   "question": "music-mariah-carey-song",
+   "answer": "One Child",
+   "description": "\"One Child\" is a song by American singer-songwriter Mariah Carey from her second Christmas album/thirteenth studio album, Merry Christmas II You.",
+   "tier": 5
+  },
+  {
+   "question": "music-michael-jackson-song",
+   "answer": "Price of Fame",
+   "description": "A Michael Jackson song, once planned as the theme of a Pepsi commercial, released on Bad 25.",
+   "tier": 5
+  },
+  {
+   "question": "music-opera-or-musical",
+   "answer": "Il Guarany",
+   "description": "An opera ballo composed by Antônio Carlos Gomes, based on the novel O Guarani by José de Alencar.",
+   "tier": 5
+  },
+  {
+   "question": "music-rapper",
+   "answer": "Sister Souljah",
+   "description": "An American author, activist, rapper, and film producer.",
+   "tier": 5
+  },
+  {
+   "question": "music-rock-band",
+   "answer": "Moheener Ghoraguli",
+   "description": "An Indian rock group from Kolkata, established in 1975.",
+   "tier": 5
+  },
+  {
+   "question": "music-singer",
+   "answer": "Amanda Palmer",
+   "description": "An American singer, songwriter, musician and performance artist.",
+   "tier": 5
+  },
+  {
+   "question": "music-singer-songwriter",
+   "answer": "Valerie Landsburg",
+   "description": "Valerie Landsburg is an American actress, television and film director, screenwriter, and singer-songwriter.",
+   "tier": 5
+  },
+  {
+   "question": "music-stones-song",
+   "answer": "2120 South Michigan Avenue",
+   "description": "An original instrumental by the Rolling Stones, recorded for their second EP Five by Five and released in 1964.",
+   "tier": 5
+  },
+  {
+   "question": "music-taylor-swift-song",
+   "answer": "Cleveland!",
+   "description": "A song by the American singer-songwriter Taylor Swift, from The Life of a Showgirl: The Encore.",
+   "tier": 5
+  },
+  {
+   "question": "music-vocal-group",
+   "answer": "Dolly Dots",
+   "description": "A Dutch pop girl band that formed in 1979.",
+   "tier": 5
+  },
+  {
+   "question": "places-active-volcano",
+   "answer": "Langila",
+   "description": "One of the most active volcanoes of New Britain, Papua New Guinea.",
+   "tier": 5
+  },
+  {
+   "question": "places-beach",
+   "answer": "Kappad",
+   "description": "Kappad is a beach and village near Koyilandy, in the Kozhikode district, Kerala, India.",
+   "tier": 5
+  },
+  {
+   "question": "places-capital-city",
+   "answer": "Ciudad de la Paz",
+   "description": "The official capital city of Equatorial Guinea, though it is still being built.",
+   "tier": 5
+  },
+  {
+   "question": "places-castle",
+   "answer": "Saint Hilarion Castle",
+   "description": "A castle in the Kyrenia Mountains of Cyprus, the best preserved ruin of the three strongholds there.",
+   "tier": 5
+  },
+  {
+   "question": "places-city",
+   "answer": "Litovel",
+   "description": "A town in Olomouc District in the Olomouc Region of the Czech Republic.",
+   "tier": 5
+  },
+  {
+   "question": "places-city-australia",
+   "answer": "Bairnsdale",
+   "description": "Bairnsdale is a city in East Gippsland, Victoria, Australia, situated in a region traditionally inhabited by the Tatungalung clan of the Gunaikurnai people.",
+   "tier": 5
+  },
+  {
+   "question": "places-city-brazil",
+   "answer": "Novo Machado",
+   "description": "Novo Machado is a municipality in the state of Rio Grande do Sul, Brazil.",
+   "tier": 5
+  },
+  {
+   "question": "places-city-canada",
+   "answer": "Thorold",
+   "description": "Thorold is a city in Ontario, Canada, located on the Niagara Escarpment.",
+   "tier": 5
+  },
+  {
+   "question": "places-city-china",
+   "answer": "Khorgos",
+   "description": "Khorgos, officially known as Korgas, is a county-level city in Ili Kazakh Autonomous Prefecture, Xinjiang, China.",
+   "tier": 5
+  },
+  {
+   "question": "places-city-france",
+   "answer": "Launstroff",
+   "description": "Launstroff is a commune in the Moselle department in Grand Est in north-eastern France.",
+   "tier": 5
+  },
+  {
+   "question": "places-city-germany",
+   "answer": "Vohburg an der Donau",
+   "description": "A town in the district of Pfaffenhofen, in Bavaria, Germany, on the Danube.",
+   "tier": 5
+  },
+  {
+   "question": "places-city-greece",
+   "answer": "Ialysos",
+   "description": "Ialysus or Ialysos, also Ialyssus or Ialyssos, or Ielyssus or Ielyssos, was a city of ancient Rhodes.",
+   "tier": 5
+  },
+  {
+   "question": "places-city-india",
+   "answer": "Deo Town",
+   "description": "Deo also known as Dev is a city council, town and a notified area in Deo, Block of Aurangabad district in the Indian state of Bihar.",
+   "tier": 5
+  },
+  {
+   "question": "places-city-italy",
+   "answer": "Alba Fucens",
+   "description": "An ancient Roman town in the Abruzzo region of central Italy, founded as a colony in 303 BC.",
+   "tier": 5
+  },
+  {
+   "question": "places-city-japan",
+   "answer": "Sayama",
+   "description": "Sayama is a city located in Saitama Prefecture, Japan.",
+   "tier": 5
+  },
+  {
+   "question": "places-city-mexico",
+   "answer": "Nueva Ciudad Guerrero",
+   "description": "Nueva Ciudad Guerrero is a city in the Mexican state of Tamaulipas.",
+   "tier": 5
+  },
+  {
+   "question": "places-city-park",
+   "answer": "Al-Azhar Park",
+   "description": "A public park in Historic Cairo, Egypt.",
+   "tier": 5
+  },
+  {
+   "question": "places-city-philippines",
+   "answer": "Sagay",
+   "description": "Sagay, officially the City of Sagay, is a component city in the province of Negros Occidental, Philippines.",
+   "tier": 5
+  },
+  {
+   "question": "places-city-poland",
+   "answer": "Grabów nad Prosną",
+   "description": "A town in Ostrzeszów County, in the Greater Poland Voivodeship of Poland.",
+   "tier": 5
+  },
+  {
+   "question": "places-city-russia",
+   "answer": "Mariinsky Posad",
+   "description": "Mariinsky Posad is a town and the administrative center of Mariinsko-Posadsky District in the Chuvash Republic, Russia, located on the right bank of the Volga River, 36 kilometers east of Cheboksary, the capital of the republic.",
+   "tier": 5
+  },
+  {
+   "question": "places-city-south-korea",
+   "answer": "Yeongcheon",
+   "description": "Yeongcheon is a city in North Gyeongsang Province, South Korea.",
+   "tier": 5
+  },
+  {
+   "question": "places-city-spain",
+   "answer": "Los Cristianos",
+   "description": "Los Cristianos is a town in Spain with a population of 21,235, situated on the south coast of the Canary Island of Tenerife.",
+   "tier": 5
+  },
+  {
+   "question": "places-city-uk",
+   "answer": "Strabane",
+   "description": "A town in County Tyrone, Northern Ireland, on the River Foyle.",
+   "tier": 5
+  },
+  {
+   "question": "places-city-usa",
+   "answer": "Naco",
+   "description": "A community on the United States and Mexico border in Cochise County, Arizona.",
+   "tier": 5
+  },
+  {
+   "question": "places-country",
+   "answer": "Saint Vincent and the Grenadines",
+   "description": "An archipelagic country in the Caribbean.",
+   "tier": 5
+  },
+  {
+   "question": "places-country-letter-a",
+   "answer": "Tuvalu",
+   "description": "A Pacific island country of nine small islands and atolls.",
+   "tier": 5
+  },
+  {
+   "question": "places-country-letter-b",
+   "answer": "Antigua and Barbuda",
+   "description": "A Caribbean country of two main islands and many smaller ones.",
+   "tier": 5
+  },
+  {
+   "question": "places-country-letter-c",
+   "answer": "Micronesia",
+   "description": "The Federated States of Micronesia, a country of more than 600 Pacific islands.",
+   "tier": 5
+  },
+  {
+   "question": "places-country-letter-d",
+   "answer": "São Tomé and Príncipe",
+   "description": "An island country in the Gulf of Guinea, off the coast of Central Africa.",
+   "tier": 5
+  },
+  {
+   "question": "places-country-letter-e",
+   "answer": "Guinea-Bissau",
+   "description": "A West African country on the Atlantic coast, with the Bissagos Islands offshore.",
+   "tier": 5
+  },
+  {
+   "question": "places-country-letter-g",
+   "answer": "Republic of the Congo",
+   "description": "A Central African country west of the Congo River, also called Congo-Brazzaville.",
+   "tier": 5
+  },
+  {
+   "question": "places-country-letter-h",
+   "answer": "Saint Vincent and the Grenadines",
+   "description": "A Caribbean country of one main island and a chain of small islands to its south.",
+   "tier": 5
+  },
+  {
+   "question": "places-country-letter-i",
+   "answer": "Saint Kitts and Nevis",
+   "description": "The smallest country in the Americas, two islands in the Caribbean.",
+   "tier": 5
+  },
+  {
+   "question": "places-country-letter-l",
+   "answer": "Solomon Islands",
+   "description": "An island country in the South Pacific, east of Papua New Guinea.",
+   "tier": 5
+  },
+  {
+   "question": "places-country-letter-m",
+   "answer": "Malawi",
+   "description": "A landlocked country in southeastern Africa, along Lake Malawi.",
+   "tier": 5
+  },
+  {
+   "question": "places-country-letter-n",
+   "answer": "Gabon",
+   "description": "A Central African country on the Atlantic coast, mostly rainforest.",
+   "tier": 5
+  },
+  {
+   "question": "places-country-letter-o",
+   "answer": "Dominica",
+   "description": "A mountainous Caribbean island, not to be confused with the Dominican Republic.",
+   "tier": 5
+  },
+  {
+   "question": "places-country-letter-r",
+   "answer": "Marshall Islands",
+   "description": "A country of coral atolls in the central Pacific Ocean.",
+   "tier": 5
+  },
+  {
+   "question": "places-country-letter-s",
+   "answer": "Comoros",
+   "description": "An archipelago country in the Indian Ocean, between Mozambique and Madagascar.",
+   "tier": 5
+  },
+  {
+   "question": "places-country-letter-t",
+   "answer": "Togo",
+   "description": "A narrow West African country between Ghana and Benin.",
+   "tier": 5
+  },
+  {
+   "question": "places-country-letter-u",
+   "answer": "Saint Lucia",
+   "description": "A volcanic island country in the eastern Caribbean.",
+   "tier": 5
+  },
+  {
+   "question": "places-island",
+   "answer": "Cheung Chau",
+   "description": "An outlying island of Hong Kong, located 10 km southwest of Hong Kong Island.",
+   "tier": 5
+  },
+  {
+   "question": "places-island-indonesia",
+   "answer": "Binongko Island",
+   "description": "Binongko is an island in the Wakatobi group, in Southeast Sulawesi, Indonesia.",
+   "tier": 5
+  },
+  {
+   "question": "places-lake",
+   "answer": "Wigry Lake",
+   "description": "A lake located in north-eastern Poland, in Podlaskie Voivodeship.",
+   "tier": 5
+  },
+  {
+   "question": "places-lake-canada",
+   "answer": "Darlington Lake",
+   "description": "Darlington Lake is a lake located on Vancouver Island south of Mount Grey.",
+   "tier": 5
+  },
+  {
+   "question": "places-lake-united-states",
+   "answer": "Middle Saranac Lake",
+   "description": "Middle Saranac Lake, also called Round Lake, is the smallest of three connected lakes, part of the Saranac River, near the village of Saranac Lake in the Adirondacks in northern New York.",
+   "tier": 5
+  },
+  {
+   "question": "places-mountain",
+   "answer": "Rukatunturi",
+   "description": "A 492 metres high fell and a ski resort in Kuusamo, Finland.",
+   "tier": 5
+  },
+  {
+   "question": "places-mountain-japan",
+   "answer": "Mount Taishaku",
+   "description": "Mount Taishaku is a 585.9 m mountain of Tanjō Mountains, located in Sakamoto, Yamada, Kita-ku, Kobe, Hyōgo, Japan.",
+   "tier": 5
+  },
+  {
+   "question": "places-mountain-range",
+   "answer": "Growler Mountains",
+   "description": "The Growler Mountains is a 23-mile, long north-south trending mountain range of far western Pima County, Arizona that lies 12 miles west of Ajo, Arizona.",
+   "tier": 5
+  },
+  {
+   "question": "places-mountain-united-states",
+   "answer": "North Mountain",
+   "description": "North Mountain is a peak in the Catskill Mountains of New York, on the border between the towns of Catskill and Hunter, in Greene County.",
+   "tier": 5
+  },
+  {
+   "question": "places-museum",
+   "answer": "International Spy Museum",
+   "description": "An independent non-profit history museum documenting the tradecraft and history of espionage.",
+   "tier": 5
+  },
+  {
+   "question": "places-palace",
+   "answer": "Ostrogski Palace",
+   "description": "A fortified mansion in the city center of Warsaw, Poland, on Tamka Street.",
+   "tier": 5
+  },
+  {
+   "question": "places-river",
+   "answer": "Mana River",
+   "description": "A river in Krasnoyarsk Krai, Russia, a right tributary of the Yenisey.",
+   "tier": 5
+  },
+  {
+   "question": "places-river-that-empties",
+   "answer": "Mullica River",
+   "description": "A 50.6-mile-long river in southern New Jersey in the United States.",
+   "tier": 5
+  },
+  {
+   "question": "places-river-united-states",
+   "answer": "South Fork Clearwater River",
+   "description": "The South Fork Clearwater River is a 62-mile long river in north-central Idaho in the United States.",
+   "tier": 5
+  },
+  {
+   "question": "places-sea",
+   "answer": "Makadi Bay",
+   "description": "A resort town in Egypt, about 30 km south of Hurghada.",
+   "tier": 5
+  },
+  {
+   "question": "places-shopping-mall",
+   "answer": "Myyrmanni",
+   "description": "Myyrmanni is a shopping center in the Myyrmäki suburb of Vantaa, Finland.",
+   "tier": 5
+  },
+  {
+   "question": "places-statue",
+   "answer": "Capuan Venus",
+   "description": "The Venus of Capua is a Roman sculpture made during the reign of Hadrian.",
+   "tier": 5
+  },
+  {
+   "question": "places-street",
+   "answer": "Copley Square",
+   "description": "A public square in Boston's Back Bay neighborhood.",
+   "tier": 5
+  },
+  {
+   "question": "places-temple",
+   "answer": "Jade Buddha Temple",
+   "description": "The Jade Buddha Temple is a Buddhist temple in Shanghai.",
+   "tier": 5
+  },
+  {
+   "question": "places-theme-park",
+   "answer": "Cypress Gardens",
+   "description": "A botanical garden and theme park near Winter Haven, Florida that operated from 1936 to 2009.",
+   "tier": 5
+  },
+  {
+   "question": "places-tower-or-skyscraper",
+   "answer": "Euromast",
+   "description": "An observation tower in Rotterdam, designed by Hugh Maaskant and built between 1958 and 1960.",
+   "tier": 5
+  },
+  {
+   "question": "places-us-county",
+   "answer": "Loving County",
+   "description": "A county in Texas that is the least populous county in the United States.",
+   "tier": 5
+  },
+  {
+   "question": "places-valley-canyon",
+   "answer": "Charyn Canyon",
+   "description": "A canyon along the Charyn River in Kazakhstan, known for its red rock formations.",
+   "tier": 5
+  },
+  {
+   "question": "places-waterfall",
+   "answer": "Khandadhar Falls, Sundagarh",
+   "description": "A waterfall in Odisha, India: the 9th highest in India and the second highest in Odisha.",
+   "tier": 5
+  },
+  {
+   "question": "places-world-heritage-site",
+   "answer": "Bedford House Cemetery",
+   "description": "A Commonwealth War Graves Commission burial ground for the dead of the First World War located near Zillebeke.",
+   "tier": 5
+  },
+  {
+   "question": "places-zoo",
+   "answer": "Tierpark Cottbus",
+   "description": "The Cottbus Zoo is a zoo in the town Cottbus in the Brandenburg region of Germany.",
+   "tier": 5
+  },
+  {
+   "question": "science-apple-product",
+   "answer": "Apple Monitor III",
+   "description": "The Apple Monitor III is a 12-inch green phosphor or white phosphor CRT-based monochrome monitor manufactured by Sanyo and later Hitachi for Apple Computer; for the Apple III personal computer, introduced in 1980.",
+   "tier": 5
+  },
+  {
+   "question": "science-application",
+   "answer": "HexChat",
+   "description": "An Internet Relay Chat client, a continuation of XChat.",
+   "tier": 5
+  },
+  {
+   "question": "science-astronaut",
+   "answer": "Pablo Álvarez Fernández",
+   "description": "A Spanish aeronautical engineer and astronaut.",
+   "tier": 5
+  },
+  {
+   "question": "science-chemical-element",
+   "answer": "Tennessine",
+   "description": "A synthetic element; it has symbol Ts and atomic number 117.",
+   "tier": 5
+  },
+  {
+   "question": "science-constellation-recognized-by",
+   "answer": "Pyxis",
+   "description": "A small and faint constellation in the southern sky.",
+   "tier": 5
+  },
+  {
+   "question": "science-cryptocurrency",
+   "answer": "MazaCoin",
+   "description": "MazaCoin is a cryptocurrency launched in 2014 by developer Payu Harris.",
+   "tier": 5
+  },
+  {
+   "question": "science-dinosaur",
+   "answer": "Eopinacosaurus",
+   "description": "An extinct genus of ankylosaurid armored dinosaur known from the Late Cretaceous Bayan Mandahu Formation of China.",
+   "tier": 5
+  },
+  {
+   "question": "science-disease",
+   "answer": "systemic scleroderma",
+   "description": "An autoimmune rheumatic disease with excessive collagen build-up (fibrosis) in the skin and internal organs.",
+   "tier": 5
+  },
+  {
+   "question": "science-google-product",
+   "answer": "Nano Banana",
+   "description": "The informal name of Google's Gemini image model for generating and editing pictures, released in 2025.",
+   "tier": 5
+  },
+  {
+   "question": "science-inventor",
+   "answer": "Jeri Ellsworth",
+   "description": "Jeri Janet Ellsworth is an American entrepreneur, computer chip designer and inventor.",
+   "tier": 5
+  },
+  {
+   "question": "science-mathematician",
+   "answer": "Blagovest Sendov",
+   "description": "A Bulgarian mathematician, diplomat and politician.",
+   "tier": 5
+  },
+  {
+   "question": "science-medicine",
+   "answer": "cetrimide",
+   "description": "An antiseptic that is a mixture of three quaternary ammonium compounds.",
+   "tier": 5
+  },
+  {
+   "question": "science-microsoft-product",
+   "answer": "Microsoft Surface Pro 2",
+   "description": "The Surface Pro 2 is a Surface-series 2-in-1 detachable produced by Microsoft.",
+   "tier": 5
+  },
+  {
+   "question": "science-mineral",
+   "answer": "otwayite",
+   "description": "A hydrated nickel carbonate mineral.",
+   "tier": 5
+  },
+  {
+   "question": "science-moon",
+   "answer": "Earhart",
+   "description": "A propeller moonlet of Saturn, first seen by the Cassini spacecraft in 2009.",
+   "tier": 5
+  },
+  {
+   "question": "science-muscle",
+   "answer": "Sternalis muscle",
+   "description": "A variable muscle on the front of the chest, lying over the breastbone, that only some people have.",
+   "tier": 5
+  },
+  {
+   "question": "science-operating-system",
+   "answer": "NepaLinux",
+   "description": "A Debian and Morphix-based Linux distribution focused on desktop usage in Nepali language computing.",
+   "tier": 5
+  },
+  {
+   "question": "science-phobia",
+   "answer": "Spheksophobia",
+   "description": "The fear of wasps, technically known as spheksophobia, is a relatively common type of specific phobia.",
+   "tier": 5
+  },
+  {
+   "question": "science-phone",
+   "answer": "Siemens S45",
+   "description": "Siemens' first ever GPRS mobile phone, allowing for faster data transmission.",
+   "tier": 5
+  },
+  {
+   "question": "science-physicist",
+   "answer": "Janna Levin",
+   "description": "An American theoretical cosmologist and a professor of physics and astronomy at Barnard College.",
+   "tier": 5
+  },
+  {
+   "question": "science-programming-language-that",
+   "answer": "Verilog",
+   "description": "A hardware description language used to model electronic systems.",
+   "tier": 5
+  },
+  {
+   "question": "science-scientist",
+   "answer": "Cyril V. Jackson",
+   "description": "A South African astronomer known for discovering 72 asteroids and a number of comets.",
+   "tier": 5
+  },
+  {
+   "question": "science-software-company",
+   "answer": "Sonic Foundry",
+   "description": "Sonic Foundry, Inc was an information technology company that produced software for distance learning and corporate communication.",
+   "tier": 5
+  },
+  {
+   "question": "science-technology-company",
+   "answer": "Toon Boom Animation",
+   "description": "A Canadian software company founded in 1994 and based in Montreal, Quebec.",
+   "tier": 5
+  },
+  {
+   "question": "science-theorem",
+   "answer": "Hensel's lemma",
+   "description": "Hensel's lemma is a result in modular arithmetic, named after Kurt Hensel, about lifting simple roots of polynomials modulo a prime.",
+   "tier": 5
+  },
+  {
+   "question": "science-unit",
+   "answer": "sokha",
+   "description": "A unit of land measure used in Russia in the 13th to 17th centuries.",
+   "tier": 5
+  },
+  {
+   "question": "science-vitamin",
+   "answer": "Fursultiamine",
+   "description": "Fursultiamine is a medication and vitamin used to treat thiamine deficiency.",
+   "tier": 5
+  },
+  {
+   "question": "science-web-browser",
+   "answer": "360 Secure Browser",
+   "description": "360 Secure Browser or 360 Safe Browser is a freeware web browser developed by the Qihoo company of Beijing, China.",
+   "tier": 5
+  },
+  {
+   "question": "sports-american-football-player",
+   "answer": "Darren Sproles",
+   "description": "An American professional football executive and former running back.",
+   "tier": 5
+  },
+  {
+   "question": "sports-athlete",
+   "answer": "Joanna Wiśniewska",
+   "description": "A discus thrower from Poland.",
+   "tier": 5
+  },
+  {
+   "question": "sports-badminton-player",
+   "answer": "Hariamanto Kartono",
+   "description": "Hariamanto Kartono is a retired Chinese Indonesian badminton player.",
+   "tier": 5
+  },
+  {
+   "question": "sports-baseball-player",
+   "answer": "Earl Weaver",
+   "description": "An American professional baseball manager, author, and television color commentator.",
+   "tier": 5
+  },
+  {
+   "question": "sports-basketball-coach",
+   "answer": "Mike Taylor",
+   "description": "Michael Richard Taylor is an American basketball coach who is currently an assistant coach of the Florida Atlantic Owls men's basketball team.",
+   "tier": 5
+  },
+  {
+   "question": "sports-basketball-player",
+   "answer": "Natalie Diaz",
+   "description": "A Pulitzer Prize-winning Mojave American poet, language activist, former professional basketball player, and educator.",
+   "tier": 5
+  },
+  {
+   "question": "sports-basketball-team",
+   "answer": "KK Sloboda Tuzla",
+   "description": "A men's professional basketball club based in Tuzla, Bosnia and Herzegovina.",
+   "tier": 5
+  },
+  {
+   "question": "sports-boxer",
+   "answer": "Tom Cribb",
+   "description": "An English bare-knuckle boxer of the 19th century.",
+   "tier": 5
+  },
+  {
+   "question": "sports-chess-player",
+   "answer": "Nataša Bojković",
+   "description": "Nataša Bojković is a Serbian chess player, an International Master and a Woman Grandmaster.",
+   "tier": 5
+  },
+  {
+   "question": "sports-cricketer",
+   "answer": "Stan McCabe",
+   "description": "An Australian cricketer who played 39 Test matches for Australia from 1930 to 1938.",
+   "tier": 5
+  },
+  {
+   "question": "sports-cyclist",
+   "answer": "Jean-Claude Annaert",
+   "description": "Jean-Claude Annaert was a French racing cyclist.",
+   "tier": 5
+  },
+  {
+   "question": "sports-distance-runner",
+   "answer": "Budhia Singh",
+   "description": "Budhia Singh is an Indian long-distance runner who became notable for his athletic feats as a child.",
+   "tier": 5
+  },
+  {
+   "question": "sports-f1-driver",
+   "answer": "Tommy Hinnershitz",
+   "description": "An American racing driver, active in the 1930s, 1940s and 1950s on dirt, asphalt and board tracks.",
+   "tier": 5
+  },
+  {
+   "question": "sports-field-hockey-player",
+   "answer": "Balasingam Singaram",
+   "description": "Balasingam Singaram was a Malaysian field hockey player.",
+   "tier": 5
+  },
+  {
+   "question": "sports-football-club",
+   "answer": "Pembroke Athleta F.C.",
+   "description": "A Maltese football club from the town of Pembroke, which currently plays in the Maltese National Amateur League.",
+   "tier": 5
+  },
+  {
+   "question": "sports-footballer",
+   "answer": "Lee Baxter",
+   "description": "A Swedish football goalkeeper and coach who has played for clubs in Sweden and England and trained goalkeepers.",
+   "tier": 5
+  },
+  {
+   "question": "sports-gymnast",
+   "answer": "Albert Bachmann",
+   "description": "Albert Bachmann was a Swiss gymnast who competed in the 1936 Summer Olympics.",
+   "tier": 5
+  },
+  {
+   "question": "sports-ice-hockey-player",
+   "answer": "Johnny Gottselig",
+   "description": "A professional ice hockey left winger who played 16 seasons for the Chicago Black Hawks (1928 to 1945).",
+   "tier": 5
+  },
+  {
+   "question": "sports-national-football-team",
+   "answer": "Togo",
+   "description": "The national football team of Togo, which made its World Cup debut in 2006.",
+   "tier": 5
+  },
+  {
+   "question": "sports-position-played-in",
+   "answer": "Centravanti di manovra",
+   "description": "An Italian tactical term for a playmaking centre forward.",
+   "tier": 5
+  },
+  {
+   "question": "sports-sport",
+   "answer": "Balle à la main",
+   "description": "A traditional Picard sport.",
+   "tier": 5
+  },
+  {
+   "question": "sports-sprinter",
+   "answer": "Ogho-Oghene Egwero",
+   "description": "Ogho-Oghene Omano Egwero is a Nigerian sprinter who specializes in the 100 metres.",
+   "tier": 5
+  },
+  {
+   "question": "sports-stadium",
+   "answer": "Gundadalur",
+   "description": "A sports complex in Tórshavn, Faroe Islands.",
+   "tier": 5
+  },
+  {
+   "question": "sports-swimmer",
+   "answer": "Dakota Luther",
+   "description": "An American swimmer who competed for the University of Georgia and the University of Texas.",
+   "tier": 5
+  },
+  {
+   "question": "sports-tennis-player",
+   "answer": "Gianluigi Quinzi",
+   "description": "An Italian tennis coach and former tennis player.",
+   "tier": 5
+  },
+  {
+   "question": "sports-wrestler",
+   "answer": "Francesco Akira",
+   "description": "An Italian professional wrestler.",
+   "tier": 5
+  },
+  {
+   "question": "transport-aircraft",
+   "answer": "IMAM Ro.5",
+   "description": "A sport aircraft designed by Alessandro Tonini and produced by IMAM in Italy in the late 1920s.",
+   "tier": 5
+  },
+  {
+   "question": "transport-airline-american",
+   "answer": "US Airways Shuttle",
+   "description": "US Airways Shuttle was the brand name for US Airways' hourly air shuttle service operating in the Northeastern United States.",
+   "tier": 5
+  },
+  {
+   "question": "transport-airline-british",
+   "answer": "Brymon Airways",
+   "description": "Brymon Airways was a British airline with its head office in the Brymon House on the property of Plymouth City Airport in Plymouth, Devon.",
+   "tier": 5
+  },
+  {
+   "question": "transport-airline-canadian",
+   "answer": "Canadian Airways",
+   "description": "Canadian Airways Limited was a Canadian regional passenger and freight air service based in Winnipeg, Manitoba.",
+   "tier": 5
+  },
+  {
+   "question": "transport-airline-chinese",
+   "answer": "Air Great Wall",
+   "description": "Air Great Wall was a Chinese airline based in Chongqing and later in Ningbo.",
+   "tier": 5
+  },
+  {
+   "question": "transport-airport",
+   "answer": "Barysiai Airport",
+   "description": "An airport in Barysiai, a village in the Joniškis district municipality of Šiauliai County in northern Lithuania.",
+   "tier": 5
+  },
+  {
+   "question": "transport-airport-american",
+   "answer": "Cape May Airport",
+   "description": "Cape May Airport or Cape May County Airport is a public use airport in Lower Township, Cape May County, New Jersey, United States.",
+   "tier": 5
+  },
+  {
+   "question": "transport-airport-australian",
+   "answer": "Nifty Airport",
+   "description": "Nifty Airport or Camp Nifty Airport is located adjacent to the Nifty Copper Mine, in the Pilbara region of Western Australia.",
+   "tier": 5
+  },
+  {
+   "question": "transport-airport-canadian",
+   "answer": "Weyburn Airport",
+   "description": "Weyburn Airport is located 2.2 nautical miles north-east of Weyburn, Saskatchewan, Canada at the hamlet of North Weyburn.",
+   "tier": 5
+  },
+  {
+   "question": "transport-airport-chinese",
+   "answer": "Songyuan Chaganhu Airport",
+   "description": "Songyuan Chaganhu Airport is an airport serving the city of Songyuan in Northeast China's Jilin Province.",
+   "tier": 5
+  },
+  {
+   "question": "transport-airport-indian",
+   "answer": "Rajouri Airport",
+   "description": "Rajouri Airport is the airport serving the city of Rajouri, Jammu and Kashmir, India.",
+   "tier": 5
+  },
+  {
+   "question": "transport-airport-japanese",
+   "answer": "Satsuma Iōjima Airport",
+   "description": "Mishimamura Satsuma Iōjima Airport is a private airfield located on Iōjima, an island within Mishima, Kagoshima, Japan.",
+   "tier": 5
+  },
+  {
+   "question": "transport-bicycle-brand",
+   "answer": "Koga",
+   "description": "KOGA is a Dutch bicycle manufacturer based in Heerenveen, Netherlands.",
+   "tier": 5
+  },
+  {
+   "question": "transport-bridge",
+   "answer": "Victoria Falls Bridge",
+   "description": "Built over the Second Gorge of the falls.",
+   "tier": 5
+  },
+  {
+   "question": "transport-car-brand",
+   "answer": "Karosseriebau Autenrieth",
+   "description": "A coachbuilding company in Darmstadt, Germany between the years 1921 to 1964.",
+   "tier": 5
+  },
+  {
+   "question": "transport-international-commercial-airline",
+   "answer": "Tunisair",
+   "description": "The national airline of Tunisia.",
+   "tier": 5
+  },
+  {
+   "question": "transport-london-underground-station",
+   "answer": "Snaresbrook tube station",
+   "description": "A London Underground station on the Central line, in Snaresbrook in the London Borough of Redbridge.",
+   "tier": 5
+  },
+  {
+   "question": "transport-mercedes-model",
+   "answer": "Mercedes-Benz Viano",
+   "description": "A large people carrier built by Mercedes-Benz from 2003 to 2014, sold alongside the Vito van.",
+   "tier": 5
+  },
+  {
+   "question": "transport-rocket",
+   "answer": "CALLISTO",
+   "description": "A reusable VTVL demonstrator propelled by a small 40 kN Japanese LOX-LH2 rocket engine.",
+   "tier": 5
+  },
+  {
+   "question": "transport-ship",
+   "answer": "Statsraad Lehmkuhl",
+   "description": "A three-masted barque rigged sail training vessel owned and operated by the Statsraad Lehmkuhl Foundation.",
+   "tier": 5
+  },
+  {
+   "question": "transport-singapore-mrt-station",
+   "answer": "Upper Thomson MRT station",
+   "description": "An underground MRT station on the Thomson-East Coast Line in Singapore, serving the Upper Thomson area.",
+   "tier": 5
+  },
+  {
+   "question": "sg-acronym",
+   "answer": "CAG",
+   "description": "Changi Airport Group, which runs Changi Airport.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-actor",
+   "answer": "Salleh Kamil",
+   "description": "A Malay film actor of the 1950s and 60s, famous for playing villains.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-actress",
+   "answer": "Nora Samosir",
+   "description": "A Singaporean stage actress and theatre teacher.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-animal",
+   "answer": "blue-necked keelback",
+   "description": "A small, rarely seen forest snake with a bright blue neck.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-athlete",
+   "answer": "Lloyd Valberg",
+   "description": "Singapore's first Olympian: a high jumper at the 1948 London Games.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-bar",
+   "answer": "The Tipsy Cow",
+   "description": "A bar in Singapore.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-bird",
+   "answer": "Grey-streaked Flycatcher",
+   "description": "A migrant flycatcher from northeast Asia that stops over in Singapore.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-bridge",
+   "answer": "Ord Bridge",
+   "description": "A Singapore River bridge of 1886, named after the governor Sir Harry Ord.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-building",
+   "answer": "Tanglin Shopping Centre",
+   "description": "An old shopping centre on Tanglin Road, known for its antique, carpet and book shops.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-bus-service",
+   "answer": "NR5",
+   "description": "A NightRider: one of the late-night buses of weekend nights.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-camp",
+   "answer": "Tanjong Berlayer Camp",
+   "description": "A former camp at Tanjong Berlayer, the point of today's Labrador Park.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-campaign",
+   "answer": "Eat With Your Family Day",
+   "description": "A day for leaving work early to have dinner with your family.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-cca",
+   "answer": "Harmonica Ensemble",
+   "description": "A school band of harmonicas, from small chromatic ones to the bass harmonica.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-changi-destination",
+   "answer": "Paro",
+   "description": "Bhutan's only international airport, known for one of the trickiest landings in the world.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-company",
+   "answer": "PacificLight",
+   "description": "An electricity company with a gas-fired power plant on Jurong Island.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-condo",
+   "answer": "Pearl Bank Apartments",
+   "description": "The horseshoe-shaped tower on Pearl's Hill, once Singapore's tallest home block; One Pearl Bank stands there now.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-famous-person",
+   "answer": "Rahimah Rahim",
+   "description": "A Singaporean singer who became a household name as a child.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-festival",
+   "answer": "Pesta Raya",
+   "description": "The Esplanade's yearly festival of Malay arts.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-film",
+   "answer": "Pontianak",
+   "description": "The 1957 Malay horror film made in Singapore that started the pontianak films.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-food",
+   "answer": "Kueh bangkit",
+   "description": "Tapioca cookies pressed into little shapes that melt in the mouth, a Chinese New Year favourite.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-food-chain",
+   "answer": "Malaysia Chiak!",
+   "description": "A chain of Malaysian hawker favourites.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-footballer",
+   "answer": "Chia Boon Leong",
+   "description": "A footballer of the 1940s and 50s who played at the 1948 Olympics before starring for Singapore.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-hawker-centre",
+   "answer": "Glutton's Square",
+   "description": "The night-time car park food stalls of Orchard Road in the 1970s.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-hospital-clinic",
+   "answer": "Middleton Hospital",
+   "description": "The old hospital for infectious diseases on Moulmein Road.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-hotel",
+   "answer": "hotel 1929",
+   "description": "A boutique hotel in a row of 1929 shophouses on Keong Saik Road.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-island",
+   "answer": "Pulau Satumu",
+   "description": "The tiny island that carries Raffles Lighthouse, near Singapore's southern edge.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-kopi-order",
+   "answer": "Yuan Yang Siew Dai Di Lo Pua Sio",
+   "description": "Coffee and tea mixed, less sweet, extra thick, and only half hot.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-landmark",
+   "answer": "Dragon Playground",
+   "description": "The terrazzo dragon playground of Toa Payoh, one of the last of its kind.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-mall",
+   "answer": "People's Park Centre",
+   "description": "The quieter neighbour of People's Park Complex in Chinatown.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-media",
+   "answer": "Singapore Tiger Standard",
+   "description": "An old English-language newspaper started by the Aw family of Tiger Balm.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-mp",
+   "answer": "Laurence Lien",
+   "description": "A philanthropist who served as a Nominated Member of Parliament.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-mrt",
+   "answer": "Teck Lee",
+   "description": "A Punggol LRT station that stood finished but unopened for years.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-museum",
+   "answer": "Singapore Philatelic Museum",
+   "description": "A museum of stamps on Coleman Street; the building is now the Children's Museum Singapore.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-musician-band",
+   "answer": "Matthew and The Mandarins",
+   "description": "A Singapore pop group of the 1970s.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-ndp-song",
+   "answer": "Engkal Singapore",
+   "description": "A Tamil national song: its title means \"Our Singapore\".",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-neighbourhood",
+   "answer": "Opera Estate",
+   "description": "A landed estate near Siglap whose streets are named after operas: Carmen, Figaro, Aida.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-ns-slang",
+   "answer": "White horse",
+   "description": "An NSF from an important family, said to get special treatment.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-park",
+   "answer": "Telok Kurau Park",
+   "description": "A small neighbourhood park in Telok Kurau, in the east.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-parttime",
+   "answer": "Census interviewer",
+   "description": "Going door to door for the national census.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-plant",
+   "answer": "Nepenthes albomarginata",
+   "description": "The white-collared pitcher plant: a ring of white hairs under its lid lures termites.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-politician",
+   "answer": "Paulin Tay Straughan",
+   "description": "A sociologist who served as a Nominated Member of Parliament.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-poly-course",
+   "answer": "Social Sciences in Gerontology",
+   "description": "A diploma about ageing and caring for older people.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-preschool",
+   "answer": "Canossaville Children and Community Services",
+   "description": "A children's centre run by the Canossian Sisters.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-primary-school",
+   "answer": "Juying Primary School",
+   "description": "A primary school in Jurong West.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-restaurant",
+   "answer": "Prima Tower Revolving Restaurant",
+   "description": "A revolving restaurant on top of a flour silo by Keppel Harbour.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-river",
+   "answer": "Sungei Api Api",
+   "description": "A small river in Pasir Ris, named after the api-api mangrove tree.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-road",
+   "answer": "Seng Poh Lane",
+   "description": "A short lane in Tiong Bahru, named after the pioneer Tan Seng Poh.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-scheme",
+   "answer": "Off-Peak Car Scheme",
+   "description": "Red-plate cars, driven freely only on evenings, weekends and holidays, for a lower road tax.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-school",
+   "answer": "Marymount Convent School",
+   "description": "A Catholic girls' school run by the Sisters of the Good Shepherd.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-secondary-school",
+   "answer": "First Toa Payoh Secondary School",
+   "description": "A secondary school in Toa Payoh.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-singer",
+   "answer": "Art Fazil",
+   "description": "A Singaporean singer-songwriter of Malay folk and rock.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-singlish",
+   "answer": "suaku",
+   "description": "A country bumpkin: someone who has not seen much of the world.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-sports-venue",
+   "answer": "Singapore Turf Club Riding Centre",
+   "description": "A horse riding school run by the Singapore Turf Club.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-subject",
+   "answer": "Confucian Ethics",
+   "description": "A 1980s secondary school subject, part of Religious Knowledge.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-surname",
+   "answer": "Alsagoff",
+   "description": "The surname of a prominent Arab trading family of colonial Singapore.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-travel",
+   "answer": "Tromsø",
+   "description": "A city far above the Arctic Circle in Norway, for the northern lights.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-tv",
+   "answer": "Rescue 995",
+   "description": "A drama about Singapore's rescue crews, named after the emergency number.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-worship",
+   "answer": "Maghain Aboth Synagogue",
+   "description": "The oldest synagogue in Southeast Asia, on Waterloo Street.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-writer-artist",
+   "answer": "Morgan Chua",
+   "description": "A Singaporean political cartoonist, long at the Far Eastern Economic Review.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
+  },
+  {
+   "question": "sg-youtuber",
+   "answer": "SG Bearded Aquarist",
+   "description": "A Singaporean channel about keeping aquarium fish.",
+   "tier": 5,
+   "genre": "For Singaporeans :)"
   }
  ]
 }

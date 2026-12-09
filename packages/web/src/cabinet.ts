@@ -6,7 +6,7 @@
  * cabinet can be shown without asking the server anything. Gems that are not found yet are only counted: the questions are not sent to the
  * browser before they are asked, so a hidden slot shows nothing but its category and a question mark.
  */
-import { ACHIEVEMENTS, addGem, cabinetView, emptyCabinet, parseCabinet, serializeCabinet, type Cabinet, type GemEntry, type GemSummary, type Shelf } from '@minitude/core'
+import { ACHIEVEMENTS, addGem, cabinetView, currentGems, emptyCabinet, parseCabinet, RETIRED_SHELF, serializeCabinet, type Cabinet, type GemEntry, type GemSummary, type Shelf } from '@minitude/core'
 import { getGemSummary } from './api'
 import type { AchievementsUi } from './achievements'
 
@@ -42,16 +42,18 @@ export class CabinetUi {
   }
 
   // ------------------------------------------------------------------ what the cabinet holds
-  get count(): number { return this.cab.gems.length }
+  /** the gems that count: those of questions still played (a gem of a retired question stays on its own shelf, counted for nothing) */
+  private get current(): GemEntry[] { return currentGems(this.cab, this.summary) }
+  get count(): number { return this.current.length }
   /** how many gems there are in all, as far as the browser knows (never less than it holds) */
-  get total(): number { return Math.max(this.summary?.total ?? 0, this.cab.gems.length) }
+  get total(): number { return Math.max(this.summary?.total ?? 0, this.count) }
   get isOpen(): boolean { return !this.root.hidden }
   /** how many gems there are in all IF THE SERVER SAID SO (null until then: "every gem" must never be judged against a guess) */
   get knownTotal(): number | null { return this.summary && this.summary.total > 0 ? this.summary.total : null }
   /** the days the gems were found, in the order they were found */
-  get gemDays(): string[] { return this.cab.gems.map((g) => g.day) }
+  get gemDays(): string[] { return this.current.map((g) => g.day) }
   /** the categories of the gems found (each is an answer that scored in that category: Explorer counts them) */
-  get gemCategories(): string[] { return [...new Set(this.cab.gems.map((g) => g.category))] }
+  get gemCategories(): string[] { return [...new Set(this.current.map((g) => g.category))] }
   /**
    * The cabinet by category, for Well Rounded and Full Shelf: only the categories the SERVER listed, with its counts (null until it has said).
    * A found gem of a category the server no longer lists counts for nothing here, so it can never complete a shelf by itself.
@@ -59,7 +61,7 @@ export class CabinetUi {
   get shelves(): Shelf[] | null {
     const cats = this.summary?.categories
     if (!cats || !cats.length) return null
-    return cats.map((c) => ({ name: c.name, total: c.total, have: Math.min(c.total, this.cab.gems.filter((g) => g.category === c.name).length) }))
+    return cats.map((c) => ({ name: c.name, total: c.total, have: Math.min(c.total, this.current.filter((g) => g.category === c.name).length) }))
   }
 
   /** a gem was found. Returns whether it is new and the counts after it. */
@@ -68,7 +70,7 @@ export class CabinetUi {
     if (r.isNew) { this.cab = r.cabinet; this.save() }
     this.paintButton()
     if (this.isOpen) this.render()
-    return { isNew: r.isNew, found: this.cab.gems.length, total: this.total }
+    return { isNew: r.isNew, found: this.count, total: this.total }
   }
 
   private load(): Cabinet {
@@ -84,7 +86,7 @@ export class CabinetUi {
     this.summaryAt = Date.now()
     try {
       const s = await getGemSummary()
-      if (s && typeof s.total === 'number' && Array.isArray(s.categories)) { this.summary = s; this.paintButton(); this.achievements?.sync(this.gemDays, this.knownTotal); if (this.isOpen) this.render() }
+      if (s && typeof s.total === 'number' && Array.isArray(s.categories)) { this.summary = { ...s, retired: Array.isArray(s.retired) ? s.retired.filter((x): x is string => typeof x === 'string').slice(0, 5000) : [] }; this.paintButton(); this.achievements?.sync(this.gemDays, this.knownTotal); if (this.isOpen) this.render() }
     } catch { /* the cabinet still shows what is in it */ }
   }
 
@@ -158,7 +160,8 @@ export class CabinetUi {
     for (const cat of view.categories) {
       const sec = el('section', 'cab-cat')
       const h = el('h3', 'cab-cat-h')
-      h.append(document.createTextNode(cat.name), el('span', 'cab-cat-n', cat.found.length === cat.total && cat.total > 0 ? 'COMPLETE' : `${cat.found.length} / ${cat.total}`))
+      const retired = cat.name === RETIRED_SHELF && cat === view.categories[view.categories.length - 1] && view.retired > 0
+      h.append(document.createTextNode(cat.name), el('span', 'cab-cat-n', retired ? `${cat.found.length} · NO LONGER ASKED` : cat.found.length === cat.total && cat.total > 0 ? 'COMPLETE' : `${cat.found.length} / ${cat.total}`))
       sec.append(h)
       const grid = el('div', 'cab-grid')
       for (const g of cat.found) {

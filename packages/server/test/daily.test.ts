@@ -437,6 +437,21 @@ describe('daily backups', () => {
       rmSync(d, { recursive: true, force: true })
     }
   })
+
+  it('deletes the oldest copy BEFORE making the new one, so the disk never holds one copy more than is kept (10 Dec 2026)', async () => {
+    const repo = testRepo()
+    const d = mkdtempSync(join(tmpdir(), 'minitude-bk-'))
+    try {
+      for (const day of ['01', '02', '03']) await backupIfDue(repo.db, d, Date.parse(`2026-11-${day}T01:00:00Z`), 3)
+      // the free-disk check sees how many copies are on the disk when it is asked
+      let seen = -1
+      await backupIfDue(repo.db, d, Date.parse('2026-11-04T01:00:00Z'), 3, 2, () => { seen = readdirSync(d).length; return Infinity })
+      expect(seen).toBe(2)
+      expect(readdirSync(d).sort()).toEqual(['minitude-2026-11-02.db', 'minitude-2026-11-03.db', 'minitude-2026-11-04.db'])
+    } finally {
+      rmSync(d, { recursive: true, force: true })
+    }
+  })
 })
 
 describe('the database upgrade', () => {

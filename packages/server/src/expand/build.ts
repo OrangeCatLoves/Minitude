@@ -11,11 +11,11 @@
  *   npx tsx src/expand/build.ts --out C:/Users/weibi/minitude/list-build [--only <question-id>] [--db <file>]
  */
 import Database from 'better-sqlite3'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { defaultDbFile } from '../db/open'
 import { looseKey, normalize } from '../normalize'
-import { qid as idOf, sparql, type Row } from './wikidata'
+import { qid as idOf, qlever, sparql, type Row } from './wikidata'
 
 export interface Candidate { id: string; name: string; aliases: string[]; signal: number; /** Wikidata's one-line description (for the person vetting) */ desc?: string; /** in how many of the 10 biggest Wikipedias it has an article (new questions only) */ big?: number; /** has an English Wikipedia article */ en?: boolean; /** a hand-set push up the ranking (new questions only; never stored) */ boost?: number }
 export interface ExpansionFile {
@@ -55,6 +55,14 @@ const RIVER_SEEDS = ['wd:Q97', 'wd:Q1247', 'wd:Q12630'] // Atlantic Ocean, Carib
 
 const DETAIL_CHUNK = 250
 /**
+ * Progress kept on disk while one question is fetched (newq.ts sets it to the question's raw file): the item numbers of each class and
+ * every finished chunk of details, so a question of hundreds of thousands of items that is stopped half-way starts again where it was.
+ * The files are <raw>.ids-<hash>.json and <raw>.details-<hash>.jsonl; newq.ts removes them once the raw file is written.
+ */
+let checkpoint: string | null = null
+export function setCheckpoint(file: string | null): void { checkpoint = file }
+function hashOf(s: string): string { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) } return (h >>> 0).toString(36) }
+/**
  * Two steps, because one big query with everything in it keeps timing out:
  *   1. which items belong (just their numbers),
  *   2. name, other names and "how many languages know it" for them, a few hundred at a time.
@@ -73,6 +81,13 @@ export async function fetchPattern(pattern: string, commonNames: boolean, minSig
  * a smaller query, and a band that fails or comes back big is split in two and tried again.
  */
 export async function idsInBands(pattern: string, minSignal: number): Promise<string[]> {
+  const saved = checkpoint ? `${checkpoint}.ids-${hashOf(pattern + '|' + minSignal)}.json` : null
+  if (saved && existsSync(saved)) return JSON.parse(readFileSync(saved, 'utf8')) as string[]
+  const found = await idsInBandsFresh(pattern, minSignal)
+  if (saved) writeFileSync(saved, JSON.stringify(found))
+  return found
+}
+async function idsInBandsFresh(pattern: string, minSignal: number): Promise<string[]> {
   const SPLIT_AT = 2500
   const ids = new Set<string>()
   const band = async (lo: number, hi: number): Promise<void> => {
@@ -96,7 +111,11 @@ export async function idsInBands(pattern: string, minSignal: number): Promise<st
 const BIG_WIKIS = ['en', 'de', 'fr', 'es', 'ru', 'it', 'ja', 'zh', 'pt', 'ar'].map((l) => `<https://${l}.wikipedia.org/>`).join(', ')
 export async function detailsOf(ids: string[], commonNames: boolean, extra = '', codeProp?: string, fame = false): Promise<Candidate[]> {
   const out: Candidate[] = []
+  const saved = checkpoint && ids.length > DETAIL_CHUNK * 4 ? `${checkpoint}.details-${hashOf(ids.join(',') + '|' + extra + '|' + commonNames + '|' + codeProp + '|' + fame)}.jsonl` : null
+  const done = new Set<number>()
+  if (saved && existsSync(saved)) for (const line of readFileSync(saved, 'utf8').split('\n')) { if (!line) continue; try { const o = JSON.parse(line) as { i: number; c: Candidate[] }; done.add(o.i); out.push(...o.c) } catch { /* a line cut short by the stop */ } }
   for (let i = 0; i < ids.length; i += DETAIL_CHUNK) {
+    if (done.has(i)) continue
     const chunk = ids.slice(i, i + DETAIL_CHUNK)
     const rows: Row[] = await sparql(`
 SELECT ?item ?label (GROUP_CONCAT(DISTINCT ?alt; separator="|") AS ?alts) (GROUP_CONCAT(DISTINCT ?cn; separator="|") AS ?cns) (GROUP_CONCAT(DISTINCT ?code; separator="|") AS ?codes) (SAMPLE(?d) AS ?desc) ${fame ? '(COUNT(DISTINCT ?site) AS ?big) (COUNT(DISTINCT ?ens) AS ?en)' : ''} (MAX(?sl) AS ?links) WHERE {
@@ -116,7 +135,9 @@ SELECT ?item ?label (GROUP_CONCAT(DISTINCT ?alt; separator="|") AS ?alts) (GROUP
   ${fame ? `OPTIONAL { ?sit schema:about ?item ; schema:isPartOf ?site . FILTER(?site IN (${BIG_WIKIS})) } OPTIONAL { ?ens schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> }` : ''}
   ?item wikibase:sitelinks ?sl .
 } GROUP BY ?item ?label`)
-    out.push(...rows.map((r) => toCandidate(r, commonNames)))
+    const got = rows.map((r) => toCandidate(r, commonNames))
+    out.push(...got)
+    if (saved) appendFileSync(saved, JSON.stringify({ i, c: got }) + '\n')
   }
   return out
 }
@@ -133,6 +154,15 @@ function toCandidate(r: Row, commonNames: boolean): Candidate {
 /** all taxa below some parents (genus and species lists are walked one level at a time; a single path query times out) */
 export interface TaxaOptions { /** levels to walk down (default 6) */ depth?: number; /** include fossil taxa (dinosaurs are all fossil taxa) */ fossil?: boolean; /** taxa not to walk into (for example Aves, which descends from the dinosaurs) */ exclude?: string[]; /** use English common names as the answer (default true) */ commonNames?: boolean; fame?: boolean }
 export async function speciesBelow(roots: string[], extra = '', rankId = 'Q7432', opts: TaxaOptions = {}): Promise<Candidate[]> {
+  if (process.env.WIKIDATA_FALLBACK === 'qlever') {
+    // the WHOLE tree in one query (QLever follows parent taxon to any depth; the level-by-level walk below stops at `depth` levels, and
+    // Wikidata's tree has many levels of clades: birds came out at 3,084 species of about 11,000)
+    const found = new Set<string>()
+    const fossil = opts.fossil ? '' : 'FILTER NOT EXISTS { ?item wdt:P31 wd:Q23038290 }'
+    const exclude = (opts.exclude ?? []).map((x) => `FILTER NOT EXISTS { ?item wdt:P171* wd:${x} }`).join(' ')
+    for (const root of roots) for (const r of await qlever(`SELECT DISTINCT ?item WHERE { ?item wdt:P171* wd:${root} . ?item wdt:P105 wd:${rankId} . ${fossil} ${exclude} }`)) found.add(idOf(r.item))
+    return detailsOf([...found], opts.commonNames ?? true, extra, undefined, opts.fame)
+  }
   let frontier = roots
   const seen = new Set<string>(opts.exclude ?? [])
   const species: string[] = []
@@ -284,7 +314,8 @@ export function tierFromPairs(signal: number, pairs: { signal: number; tier: num
 }
 
 export function expand(qid: string, prompt: string, recipe: Recipe, cands: Candidate[], ex: Existing): ExpansionFile {
-  const minSignal = recipe.minSignal ?? 1
+  // MIN_SIGNAL=1 rebuilds a list with no fame cut-off (the General questions, owner, Dec 2026)
+  const minSignal = process.env.MIN_SIGNAL ? Number(process.env.MIN_SIGNAL) : recipe.minSignal ?? 1
   const aliasSeen = new Set<string>()
   const pairs: { signal: number; tier: number }[] = []
   const fresh: Candidate[] = []

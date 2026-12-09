@@ -207,4 +207,13 @@ export const MIGRATIONS: string[] = [
   UPDATE run_questions SET points = 20 WHERE result = 'valid' AND tier = 0 AND points = 10;
   UPDATE daily_plays SET total = (SELECT COALESCE(SUM(points), 0) FROM run_questions WHERE run_id = daily_plays.run_id) WHERE finished_at IS NOT NULL;
   `,
+  // 7: the General bank (the owner, 5 to 9 Dec 2026). Solo runs, the Daily and multiplayer play only GENERAL questions (general = 1);
+  //    a genre's own questions (the 60 "For Singaporeans :)" ones) are stored, approved, with general = 0, and are not played until the
+  //    genre picker exists. Every question already stored is a General one.
+  //    The complete lists run to 700,000 answers a question: the "everything that counted" pages (a rarity A to Z, 100 at a time) and the
+  //    counts by rarity read this index instead of sorting the whole list on every page (3 to 4 s on the rivers without it).
+  `
+  ALTER TABLE questions ADD COLUMN general INTEGER NOT NULL DEFAULT 1;
+  CREATE INDEX answers_page ON answers(question_id, tier, name COLLATE NOCASE);
+  `,
 ]

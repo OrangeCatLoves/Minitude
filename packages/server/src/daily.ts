@@ -60,7 +60,7 @@ export interface DailySet {
 export function ensureDailySet(repo: Repo, day: string, now: number): DailySet | null {
   const stored = repo.dailySet(day)
   if (stored) return { day, questions: stored, created: false }
-  const picked = pickDaily(repo.approvedHeads(), day, repo.lastDailyUse())
+  const picked = pickDaily(repo.playableHeads(), day, repo.lastDailyUse())
   if (picked.length < RUN_LENGTH) return null
   const created = repo.insertDailySet(day, picked.map((q) => q.id), now)
   if (created && day <= utcDay(now)) repo.setMetaOnce('daily_epoch', day)

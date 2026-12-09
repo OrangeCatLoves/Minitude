@@ -10,7 +10,7 @@
  *
  *   npx tsx src/expand/newq.ts --batch batch1 --out C:/Users/weibi/minitude/list-build/batch1 [--only <id>] [--cached]
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { importBank } from '../bankio'
 import { openDb } from '../db/open'
@@ -18,7 +18,7 @@ import { Repo } from '../db/repo'
 import { PipelineJudge } from '../judge/pipeline'
 import { looseKey, normalize } from '../normalize'
 import type { QuestionBank, QuestionRecord } from '../questions'
-import { fetchPattern, type Candidate } from './build'
+import { fetchPattern, setCheckpoint, type Candidate } from './build'
 import { sparql } from './wikidata'
 
 export interface NewQuestion {
@@ -301,11 +301,14 @@ async function main() {
       if ((cached || cachedOnly) && existsSync(rawFile)) fetched = JSON.parse(readFileSync(rawFile, 'utf8')) as Candidate[]
       else if (cachedOnly) continue
       else {
+        setCheckpoint(rawFile)
         fetched = d.fetch ? await d.fetch() : await fetchPattern(d.pattern!, !!d.commonNames, d.minSignal ?? 0, d.codeProp, true)
         const byId = new Map<string, Candidate>()
         for (const c of fetched) if (!byId.has(c.id)) byId.set(c.id, c)
         fetched = [...byId.values()]
         writeFileSync(rawFile, JSON.stringify(fetched))
+        setCheckpoint(null)
+        for (const f of readdirSync(join(out, 'raw'))) if (f.startsWith(d.id + '.json.')) unlinkSync(join(out, 'raw', f))
       }
       // a raw file fetched with a lower bar is read again with a higher one (hand-listed answers are added back by buildQuestion if they fall out)
       if (d.minSignal) fetched = fetched.filter((c) => c.signal >= d.minSignal!)

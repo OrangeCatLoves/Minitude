@@ -1,0 +1,315 @@
+# The GENERAL questions, as reviewed by the owner on 5 Dec 2026 (first pass by Claude 2 Dec, then the owner's 50 additions and 79 removals).
+# One exact prompt per line, by genre. Everything not listed stays in its genre only. The 16 new country-letter questions are General too (list-build/letters).
+# Animals & Nature
+Name a bean, pea or other legume.
+Name a bird.
+Name a breed of cat.
+Name a breed of dog.
+Name a breed of horse.
+Name a desert.
+Name a fish.
+Name a gemstone.
+Name a living species of carnivorous mammal.
+Name a living species of venomous snake.
+Name a mammal.
+Name a marsupial.
+Name a mushroom.
+Name a national park.
+Name a parrot.
+Name a primate.
+Name a reptile.
+Name a rodent.
+Name a snake.
+Name a species of shark.
+Name a spider.
+Name a tree.
+Name a turtle or tortoise.
+Name an amphibian.
+Name an animal that is found in the wild only in Australia.
+Name an animal that is found in the wild only in China.
+Name an endangered animal.
+Name an extinct animal.
+Name an insect.
+Name an onion, garlic or other allium.
+# Food
+Name a Chinese dish.
+Name a French dish.
+Name a Japanese dish.
+Name a Mexican dish.
+Name a Thai dish.
+Name a beer brand.
+Name a breakfast cereal.
+Name a cake.
+Name a candy or chocolate bar.
+Name a cocktail.
+Name a cookie or biscuit.
+Name a dessert.
+Name a fruit.
+Name a herb or spice.
+Name a noodle dish.
+Name a pie.
+Name a restaurant chain.
+Name a rice dish.
+Name a salad.
+Name a sauce or condiment.
+Name a shape or type of pasta.
+Name a soft drink.
+Name a soup.
+Name a street food.
+Name a style of beer.
+Name a type of bread.
+Name a type of cheese.
+Name a type of tea.
+Name a vegetable.
+Name an American dish.
+Name an American restaurant chain.
+Name an Indian dish.
+Name an Italian dish.
+# Games
+Name a Nintendo game.
+Name a Pokémon.
+Name a board game.
+Name a card game.
+Name a character from the Super Mario games.
+Name a dice game.
+Name a mobile game.
+Name a role-playing video game.
+Name a toy.
+Name a video game company.
+Name a video game series.
+Name a video game.
+Name an action-adventure video game.
+# History & Mythology
+Name a British politician.
+Name a German politician.
+Name a Nobel Peace Prize winner.
+Name a Roman god or goddess.
+Name a United States senator.
+Name a battle.
+Name a character from Greek mythology.
+Name a famous military leader or general.
+Name a famous pandemic or epidemic.
+Name a god or goddess from any mythology or religion.
+Name a king, queen or emperor.
+Name a mythical creature.
+Name a mythical or legendary place.
+Name a philosopher.
+Name a president.
+Name a prime minister.
+Name a revolution.
+Name a saint.
+Name a treaty or peace agreement.
+Name a war.
+Name an ethnic group or a people.
+Name an explorer.
+# Miscellaneous
+Name a YouTuber.
+Name a bank.
+Name a chef.
+Name a children's author.
+Name a color.
+Name a currency.
+Name a dance.
+Name a famous businessperson or entrepreneur.
+Name a fashion or clothing brand.
+Name a fictional city.
+Name a holiday or festival.
+Name a language.
+Name a newspaper or magazine.
+Name a novel.
+Name a painter.
+Name a piece of furniture.
+Name a poet.
+Name a religion.
+Name a retail chain or supermarket.
+Name a social media platform.
+Name a television channel.
+Name a university.
+Name a watch brand.
+Name a writer or author.
+Name an item commonly found inside a standard kitchen junk drawer.
+Name an item commonly found plugged into a household electrical wall outlet.
+Name an item of clothing.
+Name an occupation.
+# Movies & TV
+Name a Bollywood film.
+Name a Disney film.
+Name a Netflix series.
+Name a TV series.
+Name a cartoon character.
+Name a character from Harry Potter.
+Name a character from Star Wars.
+Name a character from The Simpsons.
+Name a comedy film.
+Name a fantasy film.
+Name a horror film.
+Name a movie.
+Name a musical film.
+Name a romantic comedy film.
+Name a science fiction film.
+Name a sitcom.
+Name a television presenter or host.
+Name an action film.
+Name an actor or actress.
+Name an animated TV series.
+Name an animated film.
+Name an anime or manga.
+# Music
+Name a Christmas song.
+Name a Japanese singer.
+Name a K-pop group or singer.
+Name a boy band or girl group.
+Name a composer.
+Name a genre of music.
+Name a music album.
+Name a music festival.
+Name a musical instrument.
+Name a rapper.
+Name a rock band.
+Name a singer-songwriter.
+Name a singer.
+Name a song by Beyoncé.
+Name a song by Elvis Presley.
+Name a song by Eminem.
+Name a song by Frank Sinatra.
+Name a song by Kanye West.
+Name a song by Lady Gaga.
+Name a song by Madonna.
+Name a song by Mariah Carey.
+Name a song by Michael Jackson.
+Name a song by Taylor Swift.
+Name a song by The Beatles.
+Name a song by The Rolling Stones.
+Name an American band or musical group.
+Name an instrument traditionally classified as a woodwind.
+Name an opera or a musical.
+# Places
+Name a UNESCO World Heritage Site.
+Name a beach.
+Name a castle.
+Name a city in Australia.
+Name a city in Brazil.
+Name a city in Canada.
+Name a city in China.
+Name a city in France.
+Name a city in Germany.
+Name a city in Greece.
+Name a city in India.
+Name a city in Italy.
+Name a city in Japan.
+Name a city in Mexico.
+Name a city in Poland.
+Name a city in Russia.
+Name a city in South Korea.
+Name a city in Spain.
+Name a city in the Philippines.
+Name a city in the United Kingdom.
+Name a city in the United States.
+Name a city.
+Name a country.
+Name a county in the United States.
+Name a famous city park.
+Name a famous statue or sculpture.
+Name a famous street or square.
+Name a lake in Canada.
+Name a lake in the United States.
+Name a lake.
+Name a mountain in Japan.
+Name a mountain in the United States.
+Name a mountain range.
+Name a mountain.
+Name a museum.
+Name a national capital city.
+Name a palace.
+Name a river in the United States.
+Name a river that empties into the Atlantic Ocean.
+Name a river.
+Name a shopping mall.
+Name a temple.
+Name a theme park or amusement park.
+Name a tower or skyscraper.
+Name a valley or canyon.
+Name a waterfall.
+Name a zoo.
+Name an active volcano.
+Name an island in Indonesia.
+Name an island.
+Name an ocean, sea, bay or gulf.
+# Science & Technology
+Name a Google product or service.
+Name a Microsoft product or service.
+Name a chemical element.
+Name a computer program or app.
+Name a constellation recognized by the International Astronomical Union.
+Name a cryptocurrency.
+Name a dinosaur.
+Name a disease.
+Name a mathematical theorem.
+Name a mathematician.
+Name a medicine.
+Name a mineral.
+Name a moon.
+Name a muscle in the human body.
+Name a phobia.
+Name a physicist.
+Name a programming language that has been used to create commercial software as of 2025.
+Name a scientist.
+Name a smartphone or mobile phone.
+Name a software company.
+Name a technology company.
+Name a unit of measurement.
+Name a vitamin.
+Name a web browser.
+Name an Apple product or service.
+Name an astronaut.
+Name an inventor.
+Name an operating system.
+# Sports
+Name a Formula One driver.
+Name a badminton player.
+Name a baseball player.
+Name a basketball coach.
+Name a basketball player.
+Name a boxer.
+Name a chess player.
+Name a cricketer.
+Name a field hockey player.
+Name a gymnast.
+Name a long-distance or marathon runner.
+Name a national football team that has competed in the FIFA World Cup.
+Name a position played in association football.
+Name a professional basketball team.
+Name a professional cyclist.
+Name a professional footballer (soccer player).
+Name a professional wrestler.
+Name a sport.
+Name a sports stadium.
+Name a sprinter.
+Name a swimmer.
+Name a tennis player.
+Name a track and field athlete.
+Name an American football player.
+Name an association football (soccer) club.
+Name an ice hockey player.
+# Transport & Vehicles
+Name a British airline.
+Name a Canadian airline.
+Name a Canadian airport.
+Name a Chinese airline.
+Name a Chinese airport.
+Name a Japanese airport.
+Name a London Underground station.
+Name a Mercedes-Benz car model.
+Name a bicycle brand.
+Name a bridge.
+Name a car brand.
+Name a famous ship.
+Name a rocket.
+Name an American airline.
+Name an American airport.
+Name an Australian airport.
+Name an Indian airport.
+Name an MRT station in Singapore.
+Name an aircraft.
+Name an airport.
+Name an international commercial airline operating as of 2025.

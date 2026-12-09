@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  addGem, buildReport, cabinetView, emptyCabinet, gemsFound, GEM_TIER, isPerfect, MAX_POINTS, MAX_POINTS_DISPLAY, nextRecord, parseCabinet,
+  addGem, buildReport, cabinetView, currentGems, RETIRED_SHELF, emptyCabinet, gemsFound, GEM_TIER, isPerfect, MAX_POINTS, MAX_POINTS_DISPLAY, nextRecord, parseCabinet,
   serializeCabinet, shareText, TIERS, type GemEntry, type RunRecord,
 } from '../src'
 
@@ -110,6 +110,18 @@ describe('the gem cabinet', () => {
     expect(v.categories.find((c) => c.name === 'Old category')?.found.length).toBe(1)
     expect(v.categories.every((c) => c.locked >= 0)).toBe(true)
     expect(v.total).toBe(2)
+  })
+  it('puts the gems of retired questions on a shelf of their own, counted for nothing (9 Dec 2026)', () => {
+    let cab = emptyCabinet()
+    for (const [id, cat] of [['q1', 'Science'], ['old1', 'Science'], ['old2', 'Food'], ['q2', 'Food']]) cab = addGem(cab, gem(id, cat)).cabinet
+    const s = { total: 4, categories: [{ name: 'Science', total: 2 }, { name: 'Food', total: 2 }], retired: ['old1', 'old2', 'never-found'] }
+    const v = cabinetView(cab, s)
+    expect(v.found).toBe(2)
+    expect(v.total).toBe(4)
+    expect(v.retired).toBe(2)
+    expect(v.categories.map((c) => [c.name, c.found.map((g) => g.id), c.locked])).toEqual([['Science', ['q1'], 1], ['Food', ['q2'], 1], [RETIRED_SHELF, ['old1', 'old2'], 0]])
+    expect(currentGems(cab, s).map((g) => g.id)).toEqual(['q1', 'q2'])
+    expect(currentGems(cab, null)).toHaveLength(4) // until the server has said which are retired, every gem counts
   })
   it('works with no summary at all (the server could not be reached)', () => {
     const v = cabinetView(addGem(emptyCabinet(), gem('q1')).cabinet, null)

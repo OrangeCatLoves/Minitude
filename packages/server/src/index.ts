@@ -37,7 +37,7 @@ const envNumber = (name: string): number | undefined => {
   const n = Number(raw)
   return Number.isFinite(n) && n >= 0 ? n : undefined
 }
-const versus = new VersusHub({ judge, heads: () => repo.approvedHeads(), pick: pickRun, now: Date.now, rand: Math.random, seconds: QUESTION_SECONDS })
+const versus = new VersusHub({ judge, heads: () => repo.playableHeads(), pick: pickRun, now: Date.now, rand: Math.random, seconds: QUESTION_SECONDS })
 const dbFolder = dirname(resolve(file))
 const freeBytes = (): number => freeBytesOf(dbFolder)
 // every limit below can be raised (or switched off with 0) on Fly with `fly secrets`-free settings in fly.toml [env]: see docs/SECURITY.md, "When you scale"

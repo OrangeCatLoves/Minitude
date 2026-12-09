@@ -10,6 +10,9 @@ export const POLICY_VERSION = 'v1'
 
 export type QStatus = 'draft' | 'approved' | 'rejected'
 
+/** above this many forms a question's typo check reads only the forms near the typed text (Repo.nearForms) */
+export const BIG_FORMS = 50_000
+
 export interface QuestionRow extends QuestionHead {
   status: QStatus
   source: string
@@ -125,6 +128,14 @@ export class Repo {
   approvedHeads(): QuestionHead[] {
     return (this.st("SELECT id, category, prompt, rules FROM questions WHERE status = 'approved'").all() as Row[]).map((r) => ({ id: r.id, category: r.category, prompt: r.prompt, rules: r.rules }))
   }
+  /** the questions solo runs, the Daily and multiplayer draw from: approved GENERAL ones (a genre's own questions wait for the genre picker) */
+  playableHeads(): QuestionHead[] {
+    return (this.st("SELECT id, category, prompt, rules FROM questions WHERE status = 'approved' AND general = 1").all() as Row[]).map((r) => ({ id: r.id, category: r.category, prompt: r.prompt, rules: r.rules }))
+  }
+  /** mark a question General (played by everyone) or a genre's own */
+  setGeneral(id: string, general: boolean): void {
+    this.st('UPDATE questions SET general = ? WHERE id = ?').run(general ? 1 : 0, id)
+  }
   countByStatus(): Record<QStatus, number> {
     const out: Record<QStatus, number> = { draft: 0, approved: 0, rejected: 0 }
     for (const r of this.st('SELECT status, COUNT(*) n FROM questions GROUP BY status').all() as Row[]) out[r.status as QStatus] = r.n
@@ -181,8 +192,33 @@ export class Repo {
     for (const r of this.st("SELECT norm, canon_norm FROM spellings WHERE question_id = ? AND verdict = 'valid'").all(questionId) as Row[]) forms.set(r.norm, r.canon_norm)
     return forms
   }
+  /**
+   * The forms worth comparing with a typed text. Most questions have a few thousand forms and all are compared. A question with more than
+   * BIG_FORMS (rivers: 1.1 million) would take seconds and hundreds of MB on every wrong guess, so only the forms that start with the same
+   * letter are read (a range of the primary key: no extra index), and of those only lengths the typo budget can reach. On such a list a
+   * wrong FIRST letter is never corrected (it already costs two slips, see match.ts).
+   */
+  nearForms(questionId: string, norm: string): Map<string, string> {
+    if (!norm || this.formCount(questionId) <= BIG_FORMS) return this.formsOf(questionId)
+    const first = [...norm][0], next = String.fromCodePoint(first.codePointAt(0)! + 1)
+    const min = Math.max(1, norm.length - 8), max = norm.length + 8 // loose keys drop spaces and turn "mt" into "mount": room for both
+    const forms = new Map<string, string>()
+    for (const r of this.st('SELECT norm FROM answers WHERE question_id = ? AND norm >= ? AND norm < ? AND length(norm) BETWEEN ? AND ?').all(questionId, first, next, min, max) as Row[]) forms.set(r.norm, r.norm)
+    for (const r of this.st("SELECT norm, canon_norm FROM spellings WHERE question_id = ? AND norm >= ? AND norm < ? AND length(norm) BETWEEN ? AND ? AND verdict = 'valid'").all(questionId, first, next, min, max) as Row[]) forms.set(r.norm, r.canon_norm)
+    return forms
+  }
+  /** how many forms a question has (answers and valid spellings), counted once per question while the process runs */
+  formCount(questionId: string): number {
+    let n = this.formCounts.get(questionId)
+    if (n === undefined) {
+      n = ((this.st('SELECT COUNT(*) n FROM answers WHERE question_id = ?').get(questionId) as Row).n as number) + ((this.st("SELECT COUNT(*) n FROM spellings WHERE question_id = ? AND verdict = 'valid'").get(questionId) as Row).n as number)
+      this.formCounts.set(questionId, n)
+    }
+    return n
+  }
+  private formCounts = new Map<string, number>()
   fuzzy(questionId: string, norm: string): { kind: 'one'; answer: AnswerRow; loose?: boolean } | { kind: 'ambiguous'; answers: AnswerRow[] } | null {
-    const forms = this.formsOf(questionId)
+    const forms = this.nearForms(questionId, norm)
     const f: Fuzzy = fuzzyFind(norm, forms)
     if (!f) return null
     if (f.kind === 'one') return { kind: 'one', answer: this.getAnswer(questionId, f.canon)!, ...(f.loose ? { loose: true } : {}) }
@@ -255,7 +291,19 @@ export class Repo {
     const args: unknown[] = [questionId]
     if (o.tier !== null) { where.push('tier = ?'); args.push(o.tier) }
     if (o.excludeNorm) { where.push('norm <> ?'); args.push(o.excludeNorm) }
-    if (o.q) {
+    if (o.q && this.formCount(questionId) > BIG_FORMS) {
+      // a list of hundreds of thousands: a search through every name takes seconds and holds up every other player (one process, and
+      // SQLite answers synchronously), so here a search finds the names, and the other spellings, that START with what was typed
+      // (the few matching names are found through the primary keys first and sorted here: asked in one query, SQLite walks the whole
+      // rarity index to sort)
+      const nq = normalize(o.q) || o.q.toLowerCase()
+      const end = nq.slice(0, -1) + String.fromCodePoint(nq.codePointAt(nq.length - 1)! + 1)
+      const norms = (this.st("SELECT norm FROM answers WHERE question_id = ? AND norm >= ? AND norm < ? UNION SELECT canon_norm AS norm FROM spellings WHERE question_id = ? AND norm >= ? AND norm < ? AND verdict = 'valid' AND source = 'alias' LIMIT 5000")
+        .all(questionId, nq, end, questionId, nq, end) as Row[]).map((r) => r.norm as string)
+      const rows = norms.map((n) => this.getAnswer(questionId, n)).filter((a): a is AnswerRow => !!a && (o.tier === null || a.tier === o.tier) && a.norm !== o.excludeNorm)
+        .sort((a, b) => a.tier - b.tier || a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }) || (a.norm < b.norm ? -1 : 1))
+      return { total: rows.length, rows: rows.slice(o.offset, o.offset + o.limit) }
+    } else if (o.q) {
       const like = (t: string) => '%' + t.replace(/[\\%_]/g, (c) => '\\' + c) + '%'
       const nq = like(normalize(o.q) || o.q.toLowerCase())
       where.push("(name LIKE ? ESCAPE '\\' OR norm LIKE ? ESCAPE '\\' OR norm IN (SELECT canon_norm FROM spellings WHERE question_id = ? AND verdict = 'valid' AND source = 'alias' AND norm LIKE ? ESCAPE '\\'))")
@@ -313,10 +361,10 @@ export class Repo {
       return a ? [{ question: toQuestion(r), answer: a, description: r.gdesc as string | null, note: r.gnote as string | null }] : []
     })
   }
-  /** how many gems each category holds, counting approved questions only: what the cabinet shows. No prompts, no answers. */
+  /** how many gems each category holds, counting the questions that are played (approved, General) only: what the cabinet shows. No prompts, no answers. */
   gemSummary(): { total: number; categories: { name: string; total: number }[] } {
     const rows = this.st(`SELECT q.category AS name, COUNT(*) AS n FROM gems g JOIN questions q ON q.id = g.question_id
-      WHERE q.status = 'approved' GROUP BY q.category ORDER BY q.category`).all() as Row[]
+      WHERE q.status = 'approved' AND q.general = 1 GROUP BY q.category ORDER BY q.category`).all() as Row[]
     const categories = rows.map((r) => ({ name: r.name as string, total: r.n as number }))
     return { total: categories.reduce((a, c) => a + c.total, 0), categories }
   }

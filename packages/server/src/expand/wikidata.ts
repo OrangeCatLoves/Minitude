@@ -18,8 +18,39 @@ async function throttle(): Promise<void> {
 
 export type Row = Record<string, string>
 
+/**
+ * With WIKIDATA_FALLBACK=qlever, a query the Wikidata service cannot answer (it timed out, or kept failing) is asked of QLever, a fast
+ * public copy of Wikidata (University of Freiburg) that answers big questions in seconds. QLever needs the prefixes spelled out and
+ * limits each user to about 30 s of query time a minute: when it says "retry in N s", we wait that long.
+ */
+const QLEVER = 'https://qlever.cs.uni-freiburg.de/api/wikidata'
+const PREFIXES = 'PREFIX wd: <http://www.wikidata.org/entity/> PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX wikibase: <http://wikiba.se/ontology#> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> PREFIX skos: <http://www.w3.org/2004/02/skos/core#> PREFIX schema: <http://schema.org/> PREFIX p: <http://www.wikidata.org/prop/> PREFIX ps: <http://www.wikidata.org/prop/statement/> PREFIX pq: <http://www.wikidata.org/prop/qualifier/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> '
+export async function qlever(query: string): Promise<Row[]> {
+  for (let i = 0; ; i++) {
+    const res = await fetch(QLEVER, {
+      method: 'POST',
+      headers: { 'user-agent': UA, accept: 'application/sparql-results+json', 'content-type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ query: PREFIXES + query }).toString(),
+      signal: AbortSignal.timeout(600_000),
+    })
+    const text = await res.text()
+    if (res.ok) {
+      const body = JSON.parse(text.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ' ')) as { results: { bindings: Record<string, { value: string }>[] } }
+      return body.results.bindings.map((b) => Object.fromEntries(Object.entries(b).map(([k, v]) => [k, v.value])))
+    }
+    const wait = /retry in (\d+)s/.exec(text)
+    if (i < 60 && (wait || res.status === 429)) { await sleep(((wait ? Number(wait[1]) : 120) + 2) * 1000); continue }
+    throw new Error(`qlever http ${res.status}: ${text.slice(0, 300)}`)
+  }
+}
+
 /** Runs a SPARQL query and returns each result row as {variable: value}. Retries when the service is busy or times out. */
 export async function sparql(query: string, tries = 5): Promise<Row[]> {
+  if (process.env.WIKIDATA_FALLBACK !== 'qlever') return wdqs(query, tries)
+  try { return await wdqs(query, Math.min(tries, 2)) } catch { return qlever(query) }
+}
+
+async function wdqs(query: string, tries: number): Promise<Row[]> {
   let last: unknown
   for (let i = 0; i < tries; i++) {
     await throttle()

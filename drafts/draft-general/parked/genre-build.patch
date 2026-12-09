@@ -1,0 +1,176 @@
+diff --git a/packages/core/src/index.ts b/packages/core/src/index.ts
+index f267733..d1cd727 100644
+--- a/packages/core/src/index.ts
++++ b/packages/core/src/index.ts
+@@ -13,3 +13,4 @@ export * from './logbook'
+ export * from './gems'
+ export * from './achievements'
+ export * from './rank'
++export * from './genres'
+diff --git a/packages/server/src/app.ts b/packages/server/src/app.ts
+index 1d5c2b9..52e19e4 100644
+--- a/packages/server/src/app.ts
++++ b/packages/server/src/app.ts
+@@ -1,7 +1,7 @@
+ import { Hono, type Context } from 'hono'
+ import { bodyLimit } from 'hono/body-limit'
+ import {
+-  MAX_POINTS, RUN_LENGTH, dayNumber, msToReset, streakOf, utcDay,
++  GENERAL, MAX_POINTS, RUN_LENGTH, cleanGenres, cleanRecent, dayNumber, msToReset, poolFor, streakOf, utcDay, type GenresResponse,
+   type AnswerListItem, type AnswerListPage, type AnswersSummary, type DailyState, type RankResponse, type StartQuestionResponse, type StartRunResponse,
+ } from '@minitude/core'
+ import type { QuestionHead } from './questions'
+@@ -70,6 +70,18 @@ function shuffle<T>(a: T[], rand: () => number): T[] {
+   return b
+ }
+ 
++/** What can be chosen to play: General first, then every genre that has approved questions, with counts (no prompts, no answers). */
++export function genresOf(heads: readonly QuestionHead[]): GenresResponse {
++  const by = new Map<string, number>()
++  for (const h of heads) by.set(h.category, (by.get(h.category) ?? 0) + 1)
++  return {
++    genres: [
++      { name: GENERAL, count: heads.filter((h) => h.general).length },
++      ...[...by].sort((a, b) => a[0].localeCompare(b[0])).map(([name, count]) => ({ name, count })),
++    ],
++  }
++}
++
+ /** Seven questions from seven different categories when the bank allows (never two from the same category if it can be avoided). */
+ export function pickRun<T extends QuestionHead>(questions: T[], rand: () => number): T[] {
+   const byCat = new Map<string, T[]>()
+@@ -183,6 +195,9 @@ export function createApp(deps: AppDeps) {
+   /** how many gems each category holds (for the cabinet). Counts only: no prompts, no answers. */
+   app.get('/api/gems', (c) => c.json(repo.gemSummary()))
+ 
++  /** the genres a player can choose for a solo run or a match (General first), with how many questions each holds */
++  app.get('/api/genres', (c) => c.json(genresOf(repo.approvedHeads())))
++
+   /**
+    * Where a score ranks among every finished solo and Daily run on record (counts only, nothing about anyone). Equal scores share a rank.
+    * `mine=1` says the score is already one of those runs; without it the score is counted as one more (a multiplayer match is not stored).
+@@ -333,11 +348,17 @@ export function createApp(deps: AppDeps) {
+   })
+ 
+   // ------------------------------------------------------------------ a run
+-  app.post('/api/run', (c) => {
++  app.post('/api/run', async (c) => {
+     const ip = clientIp(c)
+     if (limited(ip)) return fail(c, 429, 'Too many requests. Slow down.', 'rate')
+-    const pool = repo.approvedHeads()
+-    if (pool.length < RUN_LENGTH) return fail(c, 503, 'There are not enough questions yet.', 'no_questions')
++    const heads = repo.approvedHeads()
++    if (heads.length < RUN_LENGTH) return fail(c, 503, 'There are not enough questions yet.', 'no_questions')
++    // The player's choice of genres (General when none: also what a page from before the picker sends) and the questions this browser was
++    // asked lately, which are left out while enough others remain. Neither is stored.
++    let body: { genres?: unknown; recent?: unknown } = {}
++    try { body = (await c.req.json()) ?? {} } catch { /* no body: General */ }
++    const genres = cleanGenres(body.genres, genresOf(heads).genres.map((g) => g.name))
++    const pool = poolFor(heads, genres, cleanRecent(body.recent), RUN_LENGTH)
+     // Every solo run is a few rows in the database and anyone may ask for one, so there is a limit for the whole server per day, a limit
+     // for each network (so one person cannot spend everybody's allowance), and a stop when the disk is nearly full: otherwise a script
+     // could fill the disk and take the Daily down with it.
+diff --git a/packages/server/src/bankio.ts b/packages/server/src/bankio.ts
+index ec75e20..efe065f 100644
+--- a/packages/server/src/bankio.ts
++++ b/packages/server/src/bankio.ts
+@@ -16,7 +16,7 @@ export interface ImportOptions {
+ /** Writes one question with its answers, aliases and "does not count" list. Returns false if the id already exists (nothing is changed then). */
+ export function importQuestion(repo: Repo, q: QuestionRecord, o: ImportOptions): boolean {
+   return repo.tx(() => {
+-    const made = repo.insertQuestion({ id: q.id, category: q.category, prompt: q.prompt, rules: q.rules, status: o.status, source: o.source, model: o.model, notes: o.notes, at: o.at })
++    const made = repo.insertQuestion({ id: q.id, category: q.category, prompt: q.prompt, rules: q.rules, general: !!q.general, status: o.status, source: o.source, model: o.model, notes: o.notes, at: o.at })
+     if (!made) return false
+     const canon = new Set<string>()
+     for (const a of q.answers) {
+@@ -66,7 +66,7 @@ export function exportBank(repo: Repo, statuses: QStatus[], note: string): Quest
+     const byMessage = new Map<string, string[]>()
+     for (const r of repo.rejectsOf(row.id)) byMessage.set(r.message, [...(byMessage.get(r.message) ?? []), r.norm])
+     questions.push({
+-      id: row.id, category: row.category, prompt: row.prompt, rules: row.rules,
++      id: row.id, category: row.category, prompt: row.prompt, rules: row.rules, ...(row.general ? { general: true } : {}),
+       answers: repo.answersOf(row.id).map((a) => ({
+         name: a.name, tier: a.tier, ...(a.description ? { desc: a.description } : {}),
+         ...(aliases.get(a.norm)?.length ? { aliases: aliases.get(a.norm) } : {}),
+diff --git a/packages/server/src/db/repo.ts b/packages/server/src/db/repo.ts
+index be8bd02..516ff9c 100644
+--- a/packages/server/src/db/repo.ts
++++ b/packages/server/src/db/repo.ts
+@@ -83,7 +83,7 @@ export function runTotal(run: RunRow): number {
+ 
+ type Row = Record<string, any>
+ const toQuestion = (r: Row): QuestionRow => ({
+-  id: r.id, category: r.category, prompt: r.prompt, rules: r.rules, status: r.status, source: r.source, model: r.model,
++  id: r.id, category: r.category, prompt: r.prompt, rules: r.rules, general: r.general === 1, status: r.status, source: r.source, model: r.model,
+   policyVersion: r.policy_version, notes: r.notes, createdAt: r.created_at, decidedAt: r.decided_at,
+ })
+ const toAnswer = (r: Row): AnswerRow => ({
+@@ -110,8 +110,8 @@ export class Repo {
+   // ---------------------------------------------------------------- questions
+   /** false if a question with this id already exists */
+   insertQuestion(q: QuestionHead & { status: QStatus; source: string; model?: string | null; notes?: string | null; at: number }): boolean {
+-    const r = this.st(`INSERT OR IGNORE INTO questions (id, category, prompt, rules, status, source, model, policy_version, notes, created_at, decided_at)
+-      VALUES (?,?,?,?,?,?,?,?,?,?,?)`).run(q.id, q.category, q.prompt, q.rules, q.status, q.source, q.model ?? null, POLICY_VERSION, q.notes ?? null, q.at, q.status === 'draft' ? null : q.at)
++    const r = this.st(`INSERT OR IGNORE INTO questions (id, category, prompt, rules, status, source, model, policy_version, notes, created_at, decided_at, general)
++      VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`).run(q.id, q.category, q.prompt, q.rules, q.status, q.source, q.model ?? null, POLICY_VERSION, q.notes ?? null, q.at, q.status === 'draft' ? null : q.at, q.general ? 1 : 0)
+     return r.changes > 0
+   }
+   getQuestion(id: string): QuestionRow | undefined {
+@@ -123,7 +123,20 @@ export class Repo {
+     return rows.map(toQuestion)
+   }
+   approvedHeads(): QuestionHead[] {
+-    return (this.st("SELECT id, category, prompt, rules FROM questions WHERE status = 'approved'").all() as Row[]).map((r) => ({ id: r.id, category: r.category, prompt: r.prompt, rules: r.rules }))
++    return (this.st("SELECT id, category, prompt, rules, general FROM questions WHERE status = 'approved'").all() as Row[]).map((r) => ({ id: r.id, category: r.category, prompt: r.prompt, rules: r.rules, general: r.general === 1 }))
++  }
++  /** mark exactly these questions GENERAL and every other one not (one transaction); returns how many changed */
++  setGeneral(ids: string[]): number {
++    return this.tx(() => {
++      const before = new Set((this.st('SELECT id FROM questions WHERE general = 1').all() as Row[]).map((r) => r.id))
++      const want = new Set(ids)
++      this.st('UPDATE questions SET general = 0 WHERE general = 1').run()
++      for (const id of want) this.st('UPDATE questions SET general = 1 WHERE id = ?').run(id)
++      let changed = 0
++      for (const id of want) if (!before.has(id)) changed++
++      for (const id of before) if (!want.has(id)) changed++
++      return changed
++    })
+   }
+   countByStatus(): Record<QStatus, number> {
+     const out: Record<QStatus, number> = { draft: 0, approved: 0, rejected: 0 }
+diff --git a/packages/server/src/db/schema.ts b/packages/server/src/db/schema.ts
+index 1cb8d39..522afa2 100644
+--- a/packages/server/src/db/schema.ts
++++ b/packages/server/src/db/schema.ts
+@@ -207,4 +207,9 @@ export const MIGRATIONS: string[] = [
+   UPDATE run_questions SET points = 20 WHERE result = 'valid' AND tier = 0 AND points = 10;
+   UPDATE daily_plays SET total = (SELECT COALESCE(SUM(points), 0) FROM run_questions WHERE run_id = daily_plays.run_id) WHERE finished_at IS NOT NULL;
+   `,
++  // 7: GENERAL questions (the owner, 4 to 5 Dec 2026): the ones anybody can answer a few of, across all the genres. A solo run or a match
++  //    plays General unless the player picks genres; the owner reviewed the list (`questions general <file>` sets it from a list of prompts).
++  `
++  ALTER TABLE questions ADD COLUMN general INTEGER NOT NULL DEFAULT 0;
++  `,
+ ]
+diff --git a/packages/server/src/questions.ts b/packages/server/src/questions.ts
+index a19d001..e95e449 100644
+--- a/packages/server/src/questions.ts
++++ b/packages/server/src/questions.ts
+@@ -26,6 +26,8 @@ export interface QuestionRecord {
+   prompt: string
+   /** what counts as a valid answer (shown to the judge and to future editors; never to the player) */
+   rules: string
++  /** a GENERAL question as well as one of its genre (`questions import` sets it) */
++  general?: boolean
+   answers: AnswerEntry[]
+   rejects?: RejectEntry[]
+ }
+@@ -36,6 +38,8 @@ export interface QuestionHead {
+   category: string
+   prompt: string
+   rules: string
++  /** a GENERAL question (migration 7): played when a player chooses General, the default */
++  general?: boolean
+ }
+ 
+ export interface QuestionBank {

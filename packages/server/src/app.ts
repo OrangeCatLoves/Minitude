@@ -15,6 +15,7 @@ import { POLICY_VERSION, runTotal, type DailyPlayRow, type Repo, type RunQuestio
 import { VersusError, VersusHub } from './versus'
 import { mountVersus } from './versusRoutes'
 import { mountSite } from './siteRoutes'
+import { retiredQuestionIds } from './retired'
 
 import { GRACE_MS, MAX_ATTEMPTS_PER_QUESTION, QUESTION_SECONDS, START_DELAY_MS } from './clock'
 export { GRACE_MS, MAX_ATTEMPTS_PER_QUESTION, QUESTION_SECONDS, START_DELAY_MS }
@@ -181,7 +182,8 @@ export function createApp(deps: AppDeps) {
   app.get('/api/health', (c) => c.json({ ok: true, questions: repo.countByStatus().approved, policy: POLICY_VERSION }))
 
   /** how many gems each category holds (for the cabinet). Counts only: no prompts, no answers. */
-  app.get('/api/gems', (c) => c.json(repo.gemSummary()))
+  // `retired`: the ids of questions no longer played (their rows are gone from the database), so a gem found on one sits on a shelf of its own
+  app.get('/api/gems', (c) => c.json({ ...repo.gemSummary(), retired: retiredQuestionIds() }))
 
   /**
    * Where a score ranks among every finished solo and Daily run on record (counts only, nothing about anyone). Equal scores share a rank.
@@ -336,7 +338,7 @@ export function createApp(deps: AppDeps) {
   app.post('/api/run', (c) => {
     const ip = clientIp(c)
     if (limited(ip)) return fail(c, 429, 'Too many requests. Slow down.', 'rate')
-    const pool = repo.approvedHeads()
+    const pool = repo.playableHeads()
     if (pool.length < RUN_LENGTH) return fail(c, 503, 'There are not enough questions yet.', 'no_questions')
     // Every solo run is a few rows in the database and anyone may ask for one, so there is a limit for the whole server per day, a limit
     // for each network (so one person cannot spend everybody's allowance), and a stop when the disk is nearly full: otherwise a script
@@ -457,7 +459,7 @@ export function createApp(deps: AppDeps) {
   })
 
   // ------------------------------------------------------------------ multiplayer rooms (see versus.ts)
-  const hub = deps.versus ?? new VersusHub({ judge, heads: () => repo.approvedHeads(), pick: pickRun, now, rand, seconds })
+  const hub = deps.versus ?? new VersusHub({ judge, heads: () => repo.playableHeads(), pick: pickRun, now, rand, seconds })
   mountVersus(app, { hub, guestOf, clientIp, now })
 
   // The same screens for a MULTIPLAYER match: only a player who is in the room, and only once the match is over (before that, the answers

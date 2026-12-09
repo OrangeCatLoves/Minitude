@@ -28,6 +28,21 @@ export interface Cabinet {
 export interface GemSummary {
   total: number
   categories: { name: string; total: number }[]
+  /**
+   * the questions that are no longer played (the bank was cut to the General questions on 9 Dec 2026): a gem found on one of them stays
+   * in the cabinet, on a shelf of its own, but no longer counts toward the total (the owner's choice, 5 Dec 2026). Ids only: these
+   * questions are not asked any more, so nothing about a question still in play is given away.
+   */
+  retired?: string[]
+}
+
+/** the shelf of the gems of questions no longer played */
+export const RETIRED_SHELF = 'Retired questions'
+
+/** the gems that still count: those of questions still played (all of them until the server has listed the retired ones) */
+export function currentGems(cab: Cabinet, summary: GemSummary | null): GemEntry[] {
+  const retired = new Set(summary?.retired ?? [])
+  return retired.size ? cab.gems.filter((g) => !retired.has(g.id)) : cab.gems
 }
 
 export const emptyCabinet = (): Cabinet => ({ gems: [] })
@@ -80,20 +95,27 @@ export interface CabinetCategory {
   locked: number
 }
 export interface CabinetView {
+  /** gems found that still count (retired ones left out) */
   found: number
   total: number
+  /** the categories, then the RETIRED_SHELF when the cabinet holds gems of retired questions */
   categories: CabinetCategory[]
+  /** gems of retired questions */
+  retired: number
 }
 
 /** The cabinet laid out by category. A found gem whose category the summary does not list (an older or newer bank) gets a category of its own, so nothing is lost. */
 export function cabinetView(cab: Cabinet, summary: GemSummary | null): CabinetView {
   const cats: CabinetCategory[] = (summary?.categories ?? []).map((c) => ({ name: c.name, total: c.total, found: [], locked: c.total }))
   const by = new Map(cats.map((c) => [c.name, c]))
-  for (const g of cab.gems) {
+  const current = currentGems(cab, summary)
+  const old = cab.gems.filter((g) => !current.includes(g))
+  for (const g of current) {
     let c = by.get(g.category)
     if (!c) { c = { name: g.category, total: 0, found: [], locked: 0 }; by.set(g.category, c); cats.push(c) }
     c.found.push(g)
   }
   for (const c of cats) { c.total = Math.max(c.total, c.found.length); c.locked = Math.max(0, c.total - c.found.length) }
-  return { found: cab.gems.length, total: Math.max(summary?.total ?? 0, cab.gems.length), categories: cats }
+  if (old.length) cats.push({ name: RETIRED_SHELF, total: old.length, found: old, locked: 0 })
+  return { found: current.length, total: Math.max(summary?.total ?? 0, current.length), categories: cats, retired: old.length }
 }
