@@ -332,7 +332,8 @@ export const GENRE_YELLOW: RGB = [255, 212, 64]
 // the secondary and multiplayer buttons moved up 10 px on 10 Dec 2026 to make room for the genre button under them
 export const TITLE_BOXES: { primary: PlayBox; secondary: PlayBox; multi: PlayBox; genre: PlayBox } = {
   primary: { x: 490, y: 422, w: 300, h: 56 },
-  secondary: { x: 540, y: 516, w: 200, h: 40 },
+  // 300 wide (as PLAY DAILY) since it became UNLIMITED SOLO RUN (the owner, 10 Dec 2026); it was 200 for SOLO RUN
+  secondary: { x: 490, y: 516, w: 300, h: 40 },
   multi: { x: 540, y: 566, w: 200, h: 40 },
   genre: { x: 470, y: 616, w: 340, h: 40 },
 }
@@ -357,7 +358,9 @@ export function introButtons(c: Ctx, t: number, exitT: number, pressedAt: number
     const s = TITLE_BOXES.secondary
     const sc = lerpc(dark, SOFT, a * (pressedAt === null ? 1 : 0.5))
     rect(c, s.x, s.y, s.w, 2, sc); rect(c, s.x, s.y + s.h - 2, s.w, 2, sc); rect(c, s.x, s.y, 2, s.h, sc); rect(c, s.x + s.w - 2, s.y, 2, s.h, sc)
-    drawText(c, v.secondary, 640, s.y + 26, SILF(14), sc, 3, 'c')
+    let ss = 14
+    while (ss > 10 && textWidth(SILF(ss), v.secondary, 3) > s.w - 24) ss--
+    drawText(c, v.secondary, 640, s.y + 26, SILF(ss), sc, 3, 'c')
   }
   if (v.multi) {
     const m = TITLE_BOXES.multi

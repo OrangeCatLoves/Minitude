@@ -436,12 +436,12 @@ export class Game {
     const label = `DAILY #${d.number}`
     const streak = d.streak > 0 ? `STREAK ${d.streak}` : ''
     if (d.status === 'new') {
-      return { label, primary: 'PLAY DAILY', enabled: true, secondary: 'SOLO RUN', line: streak || null, note: 'ONE ATTEMPT A DAY. CLOSING THE PAGE ENDS YOUR RUN.' }
+      return { label, primary: 'PLAY DAILY', enabled: true, secondary: 'UNLIMITED SOLO RUN', line: streak || null, note: 'ONE ATTEMPT A DAY. CLOSING THE PAGE ENDS YOUR RUN.' }
     }
     if (d.status === 'playing') {
-      return { label, primary: 'DAILY IN PROGRESS', enabled: false, secondary: 'SOLO RUN', line: 'IT IS OPEN IN ANOTHER WINDOW. PRESS ENTER TO CHECK AGAIN.', note: null }
+      return { label, primary: 'DAILY IN PROGRESS', enabled: false, secondary: 'UNLIMITED SOLO RUN', line: 'IT IS OPEN IN ANOTHER WINDOW. PRESS ENTER TO CHECK AGAIN.', note: null }
     }
-    return { label, primary: "TODAY'S RESULT", enabled: true, secondary: 'SOLO RUN', line: `NEXT DAILY IN ${formatCountdown(this.msToReset())}${streak ? `  ·  ${streak}` : ''}`, note: null }
+    return { label, primary: "TODAY'S RESULT", enabled: true, secondary: 'UNLIMITED SOLO RUN', line: `NEXT DAILY IN ${formatCountdown(this.msToReset())}${streak ? `  ·  ${streak}` : ''}`, note: null }
   }
   /** the big button on the title screen: what it does depends on the daily's state */
   async pressPrimary(): Promise<void> {

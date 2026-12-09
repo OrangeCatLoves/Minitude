@@ -37,7 +37,7 @@ async function playDaily(t, steps) {
   check(s.daily && s.daily.status === 'new', 'a new guest sees a new daily')
   await a.adv(3.5)
   s = await a.state()
-  check(s.title.primary === 'PLAY DAILY' && s.title.secondary === 'SOLO RUN', 'title offers PLAY DAILY and SOLO RUN')
+  check(s.title.primary === 'PLAY DAILY' && s.title.secondary === 'UNLIMITED SOLO RUN', 'title offers PLAY DAILY and UNLIMITED SOLO RUN')
   await a.shot('daily_title')
 
   const steps = ['1', '3', 'm', '2', '0', '4', '5']
