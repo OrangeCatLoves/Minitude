@@ -149,7 +149,10 @@ describe('gems over the API', () => {
     const body = await (await app.request('/api/gems')).json() as any
     expect(body.total).toBe(1)
     expect(body.categories).toEqual([{ name: repo.getQuestion(Q)!.category, total: 1 }])
-    const text = JSON.stringify(body)
+    // `retired` lists ids, but only of questions that are gone (no question of the bank: compared as whole ids)
+    expect(body.retired).not.toContain(Q)
+    const { retired: _retired, ...rest } = body
+    const text = JSON.stringify(rest)
     expect(text).not.toContain(gem.name)
     expect(text).not.toContain(repo.getQuestion(Q)!.prompt)
     expect(text).not.toContain(Q)

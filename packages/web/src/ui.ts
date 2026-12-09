@@ -324,11 +324,17 @@ export interface TitleView {
   note: string | null
   /** show the MULTIPLAYER button */
   multi: boolean
+  /** the yellow button of a genre ('FOR THE SINGAPOREANS :)'), or null */
+  genre: string | null
 }
-export const TITLE_BOXES: { primary: PlayBox; secondary: PlayBox; multi: PlayBox } = {
+/** the genre button's colour (the owner, 10 Dec 2026: "a different color button, I am thinking of yellow") */
+export const GENRE_YELLOW: RGB = [255, 212, 64]
+// the secondary and multiplayer buttons moved up 10 px on 10 Dec 2026 to make room for the genre button under them
+export const TITLE_BOXES: { primary: PlayBox; secondary: PlayBox; multi: PlayBox; genre: PlayBox } = {
   primary: { x: 490, y: 422, w: 300, h: 56 },
-  secondary: { x: 540, y: 526, w: 200, h: 40 },
-  multi: { x: 540, y: 576, w: 200, h: 40 },
+  secondary: { x: 540, y: 516, w: 200, h: 40 },
+  multi: { x: 540, y: 566, w: 200, h: 40 },
+  genre: { x: 470, y: 616, w: 340, h: 40 },
 }
 export function introButtons(c: Ctx, t: number, exitT: number, pressedAt: number | null, now: number, wobble: number, v: TitleView): void {
   const out = smooth(5.15, 5.75, exitT)
@@ -346,7 +352,7 @@ export function introButtons(c: Ctx, t: number, exitT: number, pressedAt: number
   let fs = 20
   while (fs > 12 && textWidth(SILF(fs), v.primary, 4) > b.w - 40) fs--
   drawText(c, v.primary, 640, 458, SILF(fs), col, 4, 'c')
-  if (pressedAt === null && v.enabled) drawText(c, 'PRESS ENTER', 640, 506, SILF(11), lerpc(dark, [112, 126, 172], a), 3, 'c')
+  if (pressedAt === null && v.enabled) drawText(c, 'PRESS ENTER', 640, 502, SILF(11), lerpc(dark, [112, 126, 172], a), 3, 'c')
   if (v.secondary) {
     const s = TITLE_BOXES.secondary
     const sc = lerpc(dark, SOFT, a * (pressedAt === null ? 1 : 0.5))
@@ -359,8 +365,19 @@ export function introButtons(c: Ctx, t: number, exitT: number, pressedAt: number
     rect(c, m.x, m.y, m.w, 2, mc); rect(c, m.x, m.y + m.h - 2, m.w, 2, mc); rect(c, m.x, m.y, 2, m.h, mc); rect(c, m.x + m.w - 2, m.y, 2, m.h, mc)
     drawText(c, 'MULTIPLAYER', 640, m.y + 26, SILF(14), mc, 3, 'c')
   }
-  if (pressedAt === null && v.line) drawText(c, v.line, 640, 648, SILF(12, false), lerpc(dark, SOFT, a), 3, 'c')
-  if (pressedAt === null && v.note) drawText(c, v.note, 640, 676, SILF(11, false), lerpc(dark, [112, 126, 172], a), 2, 'c')
+  if (v.genre) {
+    // yellow, with a faint yellow fill, so it reads as its own thing
+    const g = TITLE_BOXES.genre
+    const ga = a * (pressedAt === null ? 1 : 0.5)
+    const gc = lerpc(dark, GENRE_YELLOW, ga)
+    rect(c, g.x, g.y, g.w, g.h, lerpc(dark, [44, 38, 12], ga))
+    rect(c, g.x, g.y, g.w, 2, gc); rect(c, g.x, g.y + g.h - 2, g.w, 2, gc); rect(c, g.x, g.y, 2, g.h, gc); rect(c, g.x + g.w - 2, g.y, 2, g.h, gc)
+    let gs = 14
+    while (gs > 10 && textWidth(SILF(gs), v.genre, 3) > g.w - 24) gs--
+    drawText(c, v.genre, 640, g.y + 26, SILF(gs), gc, 3, 'c')
+  }
+  if (pressedAt === null && v.line) drawText(c, v.line, 640, 682, SILF(12, false), lerpc(dark, SOFT, a), 3, 'c')
+  if (pressedAt === null && v.note) drawText(c, v.note, 640, 704, SILF(11, false), lerpc(dark, [112, 126, 172], a), 2, 'c')
 }
 
 // ------------------------------------------------------------------ report

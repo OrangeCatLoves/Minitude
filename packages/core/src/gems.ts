@@ -7,6 +7,8 @@
  * before their question starts, so the cabinet knows only how many gems each category holds.
  */
 
+import { isGenreCategory } from './genres'
+
 export interface GemEntry {
   /** the question's id: one gem per question, so this is also the gem's id */
   id: string
@@ -34,15 +36,29 @@ export interface GemSummary {
    * questions are not asked any more, so nothing about a question still in play is given away.
    */
   retired?: string[]
+  /** the gems of each genre (For Singaporeans :): a shelf of their own, not counted with the General gems (10 Dec 2026) */
+  genres?: { name: string; total: number }[]
 }
 
 /** the shelf of the gems of questions no longer played */
 export const RETIRED_SHELF = 'Retired questions'
 
-/** the gems that still count: those of questions still played (all of them until the server has listed the retired ones) */
+const isGenreGem = (g: GemEntry, summary: GemSummary | null): boolean => isGenreCategory(g.category) || !!summary?.genres?.some((x) => x.name === g.category)
+
+/**
+ * The gems that count (the cabinet's total, the gem achievements): those of General questions still played. A gem of a retired question
+ * (once the server has listed them) and a gem of a genre (its own shelf) are left out.
+ */
 export function currentGems(cab: Cabinet, summary: GemSummary | null): GemEntry[] {
   const retired = new Set(summary?.retired ?? [])
-  return retired.size ? cab.gems.filter((g) => !retired.has(g.id)) : cab.gems
+  return cab.gems.filter((g) => !retired.has(g.id) && !isGenreGem(g, summary))
+}
+
+/** a genre's shelf: how many of its gems the cabinet holds, and how many it has in all (as far as the browser knows) */
+export function genreShelf(cab: Cabinet, summary: GemSummary | null, category: string): { found: number; total: number } {
+  const retired = new Set(summary?.retired ?? [])
+  const found = cab.gems.filter((g) => g.category === category && !retired.has(g.id)).length
+  return { found, total: Math.max(found, summary?.genres?.find((x) => x.name === category)?.total ?? 0) }
 }
 
 export const emptyCabinet = (): Cabinet => ({ gems: [] })
@@ -98,10 +114,12 @@ export interface CabinetView {
   /** gems found that still count (retired ones left out) */
   found: number
   total: number
-  /** the categories, then the RETIRED_SHELF when the cabinet holds gems of retired questions */
+  /** the categories, then each genre's shelf, then the RETIRED_SHELF when the cabinet holds gems of retired questions */
   categories: CabinetCategory[]
   /** gems of retired questions */
   retired: number
+  /** the names of the genre shelves among `categories` */
+  genres: string[]
 }
 
 /** The cabinet laid out by category. A found gem whose category the summary does not list (an older or newer bank) gets a category of its own, so nothing is lost. */
@@ -109,13 +127,22 @@ export function cabinetView(cab: Cabinet, summary: GemSummary | null): CabinetVi
   const cats: CabinetCategory[] = (summary?.categories ?? []).map((c) => ({ name: c.name, total: c.total, found: [], locked: c.total }))
   const by = new Map(cats.map((c) => [c.name, c]))
   const current = currentGems(cab, summary)
-  const old = cab.gems.filter((g) => !current.includes(g))
+  const retiredIds = new Set(summary?.retired ?? [])
+  const old = cab.gems.filter((g) => retiredIds.has(g.id))
   for (const g of current) {
     let c = by.get(g.category)
     if (!c) { c = { name: g.category, total: 0, found: [], locked: 0 }; by.set(g.category, c); cats.push(c) }
     c.found.push(g)
   }
   for (const c of cats) { c.total = Math.max(c.total, c.found.length); c.locked = Math.max(0, c.total - c.found.length) }
+  // the genres: listed by the server, or met in the cabinet
+  const genreNames = [...(summary?.genres ?? []).map((x) => x.name)]
+  for (const g of cab.gems) if (!retiredIds.has(g.id) && isGenreGem(g, summary) && !genreNames.includes(g.category)) genreNames.push(g.category)
+  for (const name of genreNames) {
+    const found = cab.gems.filter((g) => g.category === name && !retiredIds.has(g.id))
+    const total = Math.max(found.length, summary?.genres?.find((x) => x.name === name)?.total ?? 0)
+    cats.push({ name, total, found, locked: total - found.length })
+  }
   if (old.length) cats.push({ name: RETIRED_SHELF, total: old.length, found: old, locked: 0 })
-  return { found: current.length, total: Math.max(summary?.total ?? 0, current.length), categories: cats, retired: old.length }
+  return { found: current.length, total: Math.max(summary?.total ?? 0, current.length), categories: cats, retired: old.length, genres: genreNames }
 }

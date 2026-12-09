@@ -72,3 +72,40 @@ describe('the questions no longer played', () => {
     expect(retiredQuestionIds(join(dir, 'r.json'))).toEqual(['old-a', 'old-b'])
   })
 })
+
+describe('the For the Singaporeans :) button (10 Dec 2026)', () => {
+  const setup = async () => {
+    const { createApp } = await import('../src/app')
+    const repo = testRepo()
+    for (let i = 0; i < 8; i++) {
+      const id = `sg-q${i}`
+      repo.insertQuestion({ id, category: 'For Singaporeans :)', prompt: `Name SG thing ${i}.`, rules: 'Any.', status: 'approved', source: 'import', at: 1 })
+      repo.setGeneral(id, false)
+      repo.insertAnswer({ questionId: id, norm: 'x' + i, name: 'X' + i, tier: 5, source: 'seed', at: 1 })
+      repo.setGem(id, 'x' + i, 'A thing.', null, 1)
+    }
+    const app = createApp({ repo, judge: new PipelineJudge(repo, null), rand: Math.random, now: () => 1_800_000_000_000, rateLimitPerMinute: 10_000, clientIp: () => 'local' })
+    const post = async (body: unknown) => {
+      const r = await app.request('/api/run', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+      return { status: r.status, json: (await r.json()) as { runId: string } }
+    }
+    return { repo, app, post }
+  }
+  it('plays only the genre questions from its button, and never in a normal run', async () => {
+    const { repo, post } = await setup()
+    for (let k = 0; k < 5; k++) {
+      const sg = await post({ genre: 'singapore' })
+      expect(sg.status).toBe(200)
+      expect(repo.getRun(sg.json.runId)!.questions.every((q) => q.id.startsWith('sg-'))).toBe(true)
+      const normal = await post({})
+      expect(repo.getRun(normal.json.runId)!.questions.some((q) => q.id.startsWith('sg-'))).toBe(false)
+    }
+    expect((await post({ genre: 'mars' })).status).toBe(400)
+  })
+  it('counts the genre gems apart from the General ones', async () => {
+    const { app, repo } = await setup()
+    const g = (await (await app.request('/api/gems')).json()) as { total: number; genres: { name: string; total: number }[] }
+    expect(g.genres).toEqual([{ name: 'For Singaporeans :)', total: 8 }])
+    expect(g.total).toBe(repo.gemSummary().total)
+  })
+})

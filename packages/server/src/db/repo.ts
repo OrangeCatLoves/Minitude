@@ -132,6 +132,15 @@ export class Repo {
   playableHeads(): QuestionHead[] {
     return (this.st("SELECT id, category, prompt, rules FROM questions WHERE status = 'approved' AND general = 1").all() as Row[]).map((r) => ({ id: r.id, category: r.category, prompt: r.prompt, rules: r.rules }))
   }
+  /** a genre's own questions (approved, not General, of the genre's category): played only from the genre's button */
+  genreHeads(category: string): QuestionHead[] {
+    return (this.st("SELECT id, category, prompt, rules FROM questions WHERE status = 'approved' AND general = 0 AND category = ?").all(category) as Row[]).map((r) => ({ id: r.id, category: r.category, prompt: r.prompt, rules: r.rules }))
+  }
+  /** how many gems each genre holds (its own shelf in the cabinet, not counted with the General gems). Counts only. */
+  genreGemCounts(): { name: string; total: number }[] {
+    return (this.st(`SELECT q.category AS name, COUNT(*) AS n FROM gems g JOIN questions q ON q.id = g.question_id
+      WHERE q.status = 'approved' AND q.general = 0 GROUP BY q.category ORDER BY q.category`).all() as Row[]).map((r) => ({ name: r.name as string, total: r.n as number }))
+  }
   /** mark a question General (played by everyone) or a genre's own */
   setGeneral(id: string, general: boolean): void {
     this.st('UPDATE questions SET general = ? WHERE id = ?').run(general ? 1 : 0, id)

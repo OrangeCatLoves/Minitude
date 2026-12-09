@@ -1,6 +1,6 @@
 /** The game: state machine (title -> run -> report), input, the server calls, and the frame renderer (port of the design tool's render()). */
 import {
-  buildReport, fmtSize, formatCountdown, GEM_TIER, isPerfect, nextRecord, pickPostFirst, postLines, shareText, sizeOfU, standingsLines, TIERS, utcDay, voidHintLine, RUN_LENGTH,
+  buildReport, fmtSize, formatCountdown, GEM_TIER, GENRES, isPerfect, nextRecord, pickPostFirst, postLines, shareText, sizeOfU, standingsLines, TIERS, utcDay, voidHintLine, RUN_LENGTH,
   type DailyState, type Question, type ReportData, type RunMode, type RunRecord, type StartRunResponse, type VRoundStart,
 } from '@minitude/core'
 import { ApiError, getDaily, sendAbandon, sendAnswer, sendMiss, sendStart, startDaily, startRun } from './api'
@@ -166,6 +166,8 @@ export class Game {
   private L: Layout = layoutFor(W, H, false)
   /** where each text part was drawn in the panel in the last frame, to turn a touch back into its own coordinates */
   private pieces: { logo?: Piece; buttons?: Piece; ask?: Piece; lobby?: Piece; versus?: Piece; report?: Piece } = {}
+  /** the genre of the solo run being played (its id), or null for the General questions: PLAY AGAIN plays the same */
+  private genre: string | null = null
   /** the report column's measurements in the last frame (the panel) */
   private reportGeo: PanelReportGeo | null = null
 
@@ -264,9 +266,14 @@ export class Game {
       if (this.phase === 'lobby') { this.lobbyPointer(inPiece(this.pieces.lobby)); return }
       if (this.phase === 'title') {
         const p = inPiece(this.pieces.buttons)
-        if (near(TITLE_BOXES.primary, p, 40, 30)) void this.pressPrimary()
-        else if (this.titleView().secondary && near(TITLE_BOXES.secondary, p, 30, 14)) void this.press('solo')
-        else if (this.pressedAt === null && near(TITLE_BOXES.multi, p, 30, 14)) this.openLobby()
+        // a button the touch is ON wins over one it is only near (the buttons are 10 px apart, the margins round them are wider)
+        const tv = this.titleView()
+        const acts: [PlayBox, () => void][] = [[TITLE_BOXES.primary, () => void this.pressPrimary()]]
+        if (tv.secondary) acts.push([TITLE_BOXES.secondary, () => void this.press('solo')])
+        if (this.pressedAt === null) acts.push([TITLE_BOXES.multi, () => this.openLobby()])
+        if (tv.genre && this.pressedAt === null) acts.push([TITLE_BOXES.genre, () => void this.press('solo', GENRES[0].id)])
+        const act = acts.find(([b]) => hit(b, p)) ?? acts.find(([b], i) => (i === 0 ? near(b, p, 40, 30) : near(b, p, 30, 14)))
+        if (act) act[1]()
         return
       }
       const p = c
@@ -418,8 +425,8 @@ export class Game {
   private msToReset(): number {
     return this.daily ? this.daily.resetsInMs - (performance.now() - this.dailyAt) : 0
   }
-  titleView(): TitleView { return { ...this.titleViewBase(), multi: true } }
-  private titleViewBase(): Omit<TitleView, 'multi'> {
+  titleView(): TitleView { return { ...this.titleViewBase(), multi: true, genre: GENRES[0].button } }
+  private titleViewBase(): Omit<TitleView, 'multi' | 'genre'> {
     const d = this.daily
     if (!d) {
       return this.dailyFailed
@@ -701,8 +708,9 @@ export class Game {
   }
 
   // ------------------------------------------------------------------ flow
-  async press(mode: RunMode = 'solo'): Promise<void> {
+  async press(mode: RunMode = 'solo', genre: string | null = null): Promise<void> {
     if (this.pressedAt !== null || this.phase !== 'title') return
+    this.genre = mode === 'solo' ? genre : null
     this.pressedAt = this.T
     this.titleError = ''
     this.uiT0 = this.T + (INTRO - PRESS_AT) - 0.4
@@ -777,7 +785,8 @@ export class Game {
     }
   }
   private async begin(minStart: number, mode: RunMode): Promise<void> {
-    const run = mode === 'daily' ? await startDaily() : await startRun()
+    // PLAY AGAIN after a genre's run plays that genre again
+    const run = mode === 'daily' ? await startDaily() : await startRun(this.genre)
     this.run = run
     this.mode = mode
     this.records = []
@@ -1445,7 +1454,7 @@ export class Game {
         // the title: the logo, then the buttons. Sideways, two rows of small buttons (sound, gems, the page links) sit above them.
         const top0 = L.mode === 'side' ? this.sideChromeCss().top * cssToBlock : 14
         const bottom = L.mode === 'tall' ? 44 * cssToBlock : 10
-        const need = 520
+        const need = 540 // 520 until the genre button was added under MULTIPLAYER (10 Dec 2026)
         const sc = Math.min(L.s, (L.s * (bh - top0 - bottom)) / need, (P.w * 0.94) / 760)
         const k = sc / L.s
         // upright: the logo and the buttons sit in the middle of the room between the picture and the page links

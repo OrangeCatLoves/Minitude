@@ -1,7 +1,7 @@
 import { Hono, type Context } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import {
-  MAX_POINTS, RUN_LENGTH, dayNumber, msToReset, streakOf, utcDay,
+  MAX_POINTS, RUN_LENGTH, dayNumber, genreById, msToReset, streakOf, utcDay,
   type AnswerListItem, type AnswerListPage, type AnswersSummary, type DailyState, type RankResponse, type StartQuestionResponse, type StartRunResponse,
 } from '@minitude/core'
 import type { QuestionHead } from './questions'
@@ -183,7 +183,9 @@ export function createApp(deps: AppDeps) {
 
   /** how many gems each category holds (for the cabinet). Counts only: no prompts, no answers. */
   // `retired`: the ids of questions no longer played (their rows are gone from the database), so a gem found on one sits on a shelf of its own
-  app.get('/api/gems', (c) => c.json({ ...repo.gemSummary(), retired: retiredQuestionIds() }))
+  // `genres`: the gems of each genre (their own shelf, not counted with the General ones)
+  // A "retired" id that is in the database again is never listed: an id is only given out for a question nobody can be asked any more.
+  app.get('/api/gems', (c) => c.json({ ...repo.gemSummary(), genres: repo.genreGemCounts(), retired: retiredQuestionIds().filter((id) => !repo.getQuestion(id)) }))
 
   /**
    * Where a score ranks among every finished solo and Daily run on record (counts only, nothing about anyone). Equal scores share a rank.
@@ -335,10 +337,16 @@ export function createApp(deps: AppDeps) {
   })
 
   // ------------------------------------------------------------------ a run
-  app.post('/api/run', (c) => {
+  app.post('/api/run', async (c) => {
     const ip = clientIp(c)
     if (limited(ip)) return fail(c, 429, 'Too many requests. Slow down.', 'rate')
-    const pool = repo.playableHeads()
+    // { genre: 'singapore' } = a run of that genre's own questions (its button on the title screen); anything else = the General questions
+    let asks: unknown = null
+    try { asks = await c.req.json() } catch { /* no body: a General run */ }
+    const asked = asks && typeof asks === 'object' ? (asks as { genre?: unknown }).genre : undefined
+    const genre = asked === undefined || asked === null ? null : genreById(asked)
+    if (asked !== undefined && asked !== null && !genre) return fail(c, 400, 'Bad request.')
+    const pool = genre ? repo.genreHeads(genre.category) : repo.playableHeads()
     if (pool.length < RUN_LENGTH) return fail(c, 503, 'There are not enough questions yet.', 'no_questions')
     // Every solo run is a few rows in the database and anyone may ask for one, so there is a limit for the whole server per day, a limit
     // for each network (so one person cannot spend everybody's allowance), and a stop when the disk is nearly full: otherwise a script

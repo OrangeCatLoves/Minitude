@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  addGem, buildReport, cabinetView, currentGems, RETIRED_SHELF, emptyCabinet, gemsFound, GEM_TIER, isPerfect, MAX_POINTS, MAX_POINTS_DISPLAY, nextRecord, parseCabinet,
+  addGem, buildReport, cabinetView, currentGems, genreShelf, RETIRED_SHELF, emptyCabinet, gemsFound, GEM_TIER, isPerfect, MAX_POINTS, MAX_POINTS_DISPLAY, nextRecord, parseCabinet,
   serializeCabinet, shareText, TIERS, type GemEntry, type RunRecord,
 } from '../src'
 
@@ -122,6 +122,18 @@ describe('the gem cabinet', () => {
     expect(v.categories.map((c) => [c.name, c.found.map((g) => g.id), c.locked])).toEqual([['Science', ['q1'], 1], ['Food', ['q2'], 1], [RETIRED_SHELF, ['old1', 'old2'], 0]])
     expect(currentGems(cab, s).map((g) => g.id)).toEqual(['q1', 'q2'])
     expect(currentGems(cab, null)).toHaveLength(4) // until the server has said which are retired, every gem counts
+  })
+  it('keeps the gems of a genre on its own shelf, out of the General count (10 Dec 2026)', () => {
+    let cab = emptyCabinet()
+    for (const [id, cat] of [['q1', 'Science'], ['sg-1', 'For Singaporeans :)'], ['sg-2', 'For Singaporeans :)']]) cab = addGem(cab, gem(id, cat)).cabinet
+    const s = { total: 2, categories: [{ name: 'Science', total: 2 }], genres: [{ name: 'For Singaporeans :)', total: 60 }], retired: [] }
+    const v = cabinetView(cab, s)
+    expect([v.found, v.total]).toEqual([1, 2])
+    expect(v.genres).toEqual(['For Singaporeans :)'])
+    expect(v.categories.map((c) => [c.name, c.found.length, c.locked])).toEqual([['Science', 1, 1], ['For Singaporeans :)', 2, 58]])
+    expect(genreShelf(cab, s, 'For Singaporeans :)')).toEqual({ found: 2, total: 60 })
+    // known as a genre even before the server has answered
+    expect(currentGems(cab, null).map((g) => g.id)).toEqual(['q1'])
   })
   it('works with no summary at all (the server could not be reached)', () => {
     const v = cabinetView(addGem(emptyCabinet(), gem('q1')).cabinet, null)

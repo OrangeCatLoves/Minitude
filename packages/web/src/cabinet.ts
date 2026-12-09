@@ -6,7 +6,7 @@
  * cabinet can be shown without asking the server anything. Gems that are not found yet are only counted: the questions are not sent to the
  * browser before they are asked, so a hidden slot shows nothing but its category and a question mark.
  */
-import { ACHIEVEMENTS, addGem, cabinetView, currentGems, emptyCabinet, parseCabinet, RETIRED_SHELF, serializeCabinet, type Cabinet, type GemEntry, type GemSummary, type Shelf } from '@minitude/core'
+import { ACHIEVEMENTS, addGem, cabinetView, currentGems, emptyCabinet, genreShelf, isGenreCategory, parseCabinet, RETIRED_SHELF, serializeCabinet, type Cabinet, type GemEntry, type GemSummary, type Shelf } from '@minitude/core'
 import { getGemSummary } from './api'
 import type { AchievementsUi } from './achievements'
 
@@ -70,6 +70,8 @@ export class CabinetUi {
     if (r.isNew) { this.cab = r.cabinet; this.save() }
     this.paintButton()
     if (this.isOpen) this.render()
+    // a genre's gem: the line under the gem speaks of the genre's own shelf
+    if (isGenreCategory(entry.category)) { const g = genreShelf(this.cab, this.summary, entry.category); return { isNew: r.isNew, found: g.found, total: g.total } }
     return { isNew: r.isNew, found: this.count, total: this.total }
   }
 
@@ -86,7 +88,7 @@ export class CabinetUi {
     this.summaryAt = Date.now()
     try {
       const s = await getGemSummary()
-      if (s && typeof s.total === 'number' && Array.isArray(s.categories)) { this.summary = { ...s, retired: Array.isArray(s.retired) ? s.retired.filter((x): x is string => typeof x === 'string').slice(0, 5000) : [] }; this.paintButton(); this.achievements?.sync(this.gemDays, this.knownTotal); if (this.isOpen) this.render() }
+      if (s && typeof s.total === 'number' && Array.isArray(s.categories)) { this.summary = { ...s, retired: Array.isArray(s.retired) ? s.retired.filter((x): x is string => typeof x === 'string').slice(0, 5000) : [], genres: Array.isArray(s.genres) ? s.genres.filter((x) => x && typeof x.name === 'string' && typeof x.total === 'number').slice(0, 20) : [] }; this.paintButton(); this.achievements?.sync(this.gemDays, this.knownTotal); if (this.isOpen) this.render() }
     } catch { /* the cabinet still shows what is in it */ }
   }
 

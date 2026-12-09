@@ -67,7 +67,8 @@ const guestHeader = (): Record<string, string> => ({ 'x-guest': guestId() })
 // ------------------------------------------------------------------ calls
 /** where a score ranks among every finished solo and Daily run. `mine`: the score is already one of those runs (false for a multiplayer match, which is not stored). */
 export const getRank = (points: number, mine: boolean): Promise<RankResponse> => call(`/api/rank?points=${Math.max(0, Math.round(points))}${mine ? '&mine=1' : ''}`, undefined, 8000)
-export const startRun = (): Promise<StartRunResponse> => call('/api/run', {})
+/** a new solo run: of the General questions, or of a genre's own (`genre`: its id, from its yellow button) */
+export const startRun = (genre: string | null = null): Promise<StartRunResponse> => call('/api/run', genre ? { genre } : {})
 /** how many gems each category holds (counts only: no questions, no answers) */
 export const getGemSummary = (): Promise<GemSummary> => call('/api/gems', undefined, 8000)
 export const getDaily = (): Promise<DailyState> => call('/api/daily', undefined, 8000, guestHeader())
